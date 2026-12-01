@@ -1,5 +1,3 @@
 # D2J 시즌7 홈페이지
 
-👉 [홈페이지 열기](https://leetaewoon999-eng.github.io/D1J-Season7/)
-
-👉 [Pages 설정 열기](https://github.com/leetaewoon999-eng/D1J-Season7/settings/pages)
+D2J 연맹 라스트 워 시즌 7 대비 자료 모음입니다.
