@@ -122,7 +122,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .thumb.sq img{height:160px}
 .thumb:hover img{transform:translateY(-3px)}
 .thumb span{display:block;font-size:14px;font-weight:500;line-height:1.35;margin-top:6px}
-.thumb em{position:absolute;top:6px;left:6px;font-style:normal;font-size:12px;font-weight:700;background:#12307f;color:#fff;border-radius:6px;padding:1px 7px}
 .gnav{display:flex;gap:6px}
 .gnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:18px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -239,26 +238,14 @@ footer .cta a,footer .cta button{border-color:var(--line);color:var(--ink);backg
 .lbbar b{flex:1 1 140px;font-size:15px;line-height:1.3}
 .lbbar span{font-size:13px;opacity:.75;white-space:nowrap}
 .lbbar button,.lbnav{min-width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:700;padding:0 12px}
-.lbbar button[aria-pressed=true]{background:#ffd166;color:#12307f;border-color:#ffd166}
-.lbbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);min-height:0}
-#lb.notr .lbbody{grid-template-columns:minmax(0,1fr)}
-#lb.notr .lbtr{display:none}
-.lbimg{overflow:auto;display:grid;justify-items:center;align-items:start;padding:6px 6px calc(70px + env(safe-area-inset-bottom,0px))}
+.lbimg{flex:1;overflow:auto;display:grid;justify-items:center;align-items:start;padding:6px 6px calc(70px + env(safe-area-inset-bottom,0px))}
 .lbimg img{width:min(100%,920px);height:auto;border-radius:6px;cursor:zoom-in}
 .lbimg.z img{width:max(200%,1500px);max-width:none;cursor:zoom-out}
-.lbtr{overflow:auto;background:var(--bg);color:var(--ink);padding:16px 18px calc(80px + env(safe-area-inset-bottom,0px));border-left:1px solid #1b2756}
-.lbtr h3{margin:14px 0 4px;font-size:18px}
-.lbtr h3:first-child{margin-top:0}
-.lbtr .tlabel{display:inline-block;font-size:12px;font-weight:700;background:var(--lapis);color:#fff;border-radius:6px;padding:1px 8px;margin-bottom:8px}
-.lbtr .item p{margin-left:19px}
 .lbnav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:48px;font-size:22px;z-index:2}
 .lbnav.p{left:max(14px,env(safe-area-inset-left,0px))}.lbnav.n{right:max(14px,env(safe-area-inset-right,0px))}
-@media(min-width:901px){#lb:not(.notr) .lbnav.n{right:calc(420px + 14px)}}
 @media(max-width:600px){.lbbar{flex-wrap:nowrap;gap:6px}.lbbar b{flex:1 1 auto;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbbar span{display:none}.lbbar button{padding:0 10px;min-width:40px;height:40px;font-size:14px}}
-.mob{display:none}
 @media(max-width:1000px){.ops{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.hgrid,.mapwrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.insp{position:static}.fan{height:330px;max-width:440px;margin:0 auto;width:100%}
- .lbbody{grid-template-columns:minmax(0,1fr)}.lbtr{border-left:0}#lb:not(.notr) .lbimg{display:none}.mob{display:inline-flex}}
+@media(max-width:900px){.hgrid,.mapwrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.insp{position:static}.fan{height:330px;max-width:440px;margin:0 auto;width:100%}}
 @media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.brand span,.hbtn .lbl{display:none}table{font-size:13px}th,td{padding:6px 4px}.tl{--lw:128px}.pri{grid-template-columns:auto minmax(0,1fr) 60px}.fan{height:330px}.fan button{width:46%}.fan button:nth-child(2){left:27%}.fan button:nth-child(3){left:54%}.thumb{flex-basis:132px}.thumb img{width:132px;height:176px}.thumb.sq img{height:132px}.tcard{grid-template-columns:56px minmax(0,1fr)}.tcard .ic{width:56px;height:56px}.whead{grid-template-columns:72px minmax(0,1fr) auto}.whead img{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -294,11 +281,9 @@ footer .cta a,footer .cta button{border-color:var(--line);color:var(--ink);backg
 
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="lbbar"><b id="lbcap"></b><span id="lbcount"></span>
-    <button class="mob" data-act="lbview" id="lbview">🖼</button>
-    <button id="lbtrbtn" data-act="lbtr" aria-pressed="true">가</button>
     <button data-act="lbzoom" aria-label="Zoom">🔍</button>
     <button data-act="lbclose" aria-label="Close">✕</button></div>
-  <div class="lbbody"><div class="lbimg" id="lbimg"><img id="lbpic" alt=""></div><div class="lbtr" id="lbtr"></div></div>
+  <div class="lbimg" id="lbimg"><img id="lbpic" alt=""></div>
   <button class="lbnav p" data-act="lbprev" aria-label="Previous">‹</button>
   <button class="lbnav n" data-act="lbnext" aria-label="Next">›</button>
 </div>
@@ -313,11 +298,13 @@ let L=load('d1j-lang','ko');
 let START=load('d1j-start','');
 let DAY=load('d1j-day',1);
 let LAB=load('d1j-lab',6);
-let CF='all',MF=null,TRON=load('d1j-tr',true);
+let CF='all',MF=null;
 const T=a=>Array.isArray(a)?(L==='en'?a[0]:a[1]):a;
 const UL=a=>'<ul class="bl">'+T(a).split('|').map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const WD=[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['월','화','수','목','금','토','일']];
-const IMGF=id=>`img/${id}.webp`,IMGT=id=>`img/${id}_t.webp`;
+/* Korean versions: put img/ko/<id>.webp and img/ko/<id>_t.webp, then add the id here */
+const KO=new Set([]);
+const IMGF=id=>`img/${L==='ko'&&KO.has(id)?'ko/':''}${id}.webp`,IMGT=id=>`img/${L==='ko'&&KO.has(id)?'ko/':''}${id}_t.webp`;
 const ic=(k,cls)=>`<img class="ic ${cls||''}" src="ico/${k}.webp" alt="" loading="lazy" width="64" height="64">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function autoDay(){if(!START)return null;const s=new Date(START+'T00:00:00');if(isNaN(s))return null;const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5)+1}
@@ -336,10 +323,10 @@ const META=[
 const CAP=Object.fromEntries(META.map(m=>[m[0],m[2]]));
 const grp=g=>META.filter(m=>m[1]===g).map(m=>m[0]);
 const FAN=['73ddf957','4946cd17','cefb8923'];
-const th=(id,group,cls)=>`<button class="thumb ${cls||''}" data-img="${id}" data-grp="${group}"><img src="${IMGT(id)}" alt="" loading="lazy"><em>${T(['EN · text','EN · 한글 번역'])}</em><span>${T(CAP[id])}</span></button>`;
+const th=(id,group,cls)=>`<button class="thumb ${cls||''}" data-img="${id}" data-grp="${group}"><img src="${IMGT(id)}" alt="" loading="lazy"><span>${T(CAP[id])}</span></button>`;
 function gal(g,title,sq){
  const ids=grp(g);
- return `<div class="galhead"><h2>${T(title||['Original guide images','원본 가이드 이미지'])}</h2><div class="gnav"><button data-gs="-1" aria-label="Scroll left">‹</button><button data-gs="1" aria-label="Scroll right">›</button></div></div><div class="thumbs">${ids.map(id=>th(id,g,sq?'sq':'')).join('')}</div><p class="note">${T(['The original images are in English. Tap one to see it large with its text version beside it.','원본 이미지는 영어입니다. 누르면 크게 열리고 옆에 한글 번역이 함께 나옵니다.'])}</p>`;
+ return `<div class="galhead"><h2>${T(title||['Original guide images','원본 가이드 이미지'])}</h2><div class="gnav"><button data-gs="-1" aria-label="Scroll left">‹</button><button data-gs="1" aria-label="Scroll right">›</button></div></div><div class="thumbs">${ids.map(id=>th(id,g,sq?'sq':'')).join('')}</div><p class="note">${T(['Tap to enlarge. 🔍 zooms in for small text.','눌러서 크게 보기. 글씨가 작으면 🔍로 확대.'])}</p>`;
 }
 
 const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
@@ -442,7 +429,6 @@ const SS=[
  [['Reminders & heroes','기타 알림·영웅'],['Save Hero Return Tickets until the season starts.|Prioritize Seasonal Skills and Double Exchange.|Confirm your Win-Win partner.|Check alliance markers often.|Awakening heroes: Murphy, Carlie, McGregor. Awakening needs a Lv20 Exclusive Weapon. Focus on one hero.','영웅 복귀 티켓은 시즌 시작까지 보관.|시즌 스킬과 더블 교환 우선.|윈윈 파트너 확인.|연맹 마커 자주 확인.|각성 영웅: 머피, 칼리, 맥그리거. 각성에는 전용 무기 Lv20 필요. 한 명에 집중 추천.']]
 ];
 const sec=(n,t,b)=>`<div class="panel sec"><h3><span class="num">${n}</span>${T(t)}</h3>${b}</div>`;
-const ssH=i=>`<h3>${T(SS[i][0])}</h3>${UL(SS[i][1])}`;
 
 const G=['TP1 SST1 1 1 1 1 1 1 1 1 SST1 GC','SST1 TP1 ST1 2 2 2 2 2 2 ST1 GC SST1','1 ST1 TP2 FT2 3 3 3 3 TT2 LT3 ST1 1','1 2 FT2 TP3 4 4 4 4 IT3 TT2 2 1','1 2 3 4 TP4 5 5 MT4 4 3 2 1','1 2 3 4 5 6 6 5 4 3 2 1','1 2 3 4 5 6 6 5 4 3 2 1','1 2 3 4 MT4 5 5 TP4 4 3 2 1','1 2 TT2 IT3 4 4 4 4 TP3 FT2 2 1','1 ST1 LT3 TT2 3 3 3 3 FT2 TP2 ST1 1','SST1 GC ST1 2 2 2 2 2 2 ST1 TP1 SST1','GC SST1 1 1 1 1 1 1 1 1 SST1 TP1'].map(r=>r.split(' '));
 const CITYC=['#f3e3b3','#e8c66e','#d9a42a','#b97d12','#8a5a0c','#5a3a08'];
@@ -465,7 +451,6 @@ const SKILLS=[
  {k:'IT',cd:['6 days','6일'],d:['Launches a fireball at a designated area. Once preparation completes, blasts away all Commander Bases in range.|Leaves Contaminated Land for a time and damages Alliance Center durability.','지정 지역에 화염구 발사. 준비가 끝나면 범위 내 모든 지휘관 기지를 날려 보냄.|일정 시간 오염된 땅을 남기고 동맹 센터 내구도에도 피해.']},
  {k:'MT',cd:['6 days','6일'],d:['Instantly refreshes one Alliance Skill that is on cooldown, so a key skill can be used again in battle.|Cannot reset itself.','쿨타임 중인 동맹 스킬 하나를 즉시 초기화해 핵심 스킬을 다시 사용.|자기 자신은 초기화 불가.']}
 ];
-const skillH=s=>{const t=TMP[s.k];return `<div style="display:flex;gap:10px;align-items:center;margin-top:12px">${ic('t'+s.k,'s')}<div><b>${T(t.sk)}</b> · ${T(t.n)}<div class="note">Lv${t.lv} · ×${t.ct} · ${T(['cooldown ','쿨타임 '])}${T(s.cd)}</div></div></div>${UL(s.d)}`};
 const TRULES=['Maximum 3 temples per alliance, separate from the city cap.|You cannot hold a Sandworm and an Inferno Temple at the same time (reported).|Temples do not need connected territory (reported).|Temples produce no resources. All values are subject to in-game confirmation.','연맹당 최대 3개, 도시 상한과 별도.|샌드웜 신전과 인페르노 신전 동시 보유 불가(보고됨).|신전은 연결된 영토가 필요 없음(보고됨).|신전은 자원을 생산하지 않음. 모든 수치는 인게임 확인 필요.'];
 
 const CARDS=[
@@ -558,46 +543,15 @@ const cmpTable=()=>`<div class="scroll"><table class="cmp"><tr><th></th><th>${T(
 const COSM=[[['Warriors Monument (decoration)','전사 기념비 (장식)'],["Upgrade Taylor to at least 1★. Taylor's shards are sold only in the VIP section.|Complete Radar Tasks: 1★ gives an Exquisite Adventure Chest, 4★ a Deluxe Adventure Chest. Both can contain pieces.|Each chest has a <b>2.0%</b> chance to contain a monument piece. Drops are random, not guaranteed.",'테일러(Taylor)를 최소 1★로. 테일러 조각은 VIP 상점에서만 구매 가능.|레이더 임무 완료: 1★ = 정교한 모험 상자, 4★ = 고급 모험 상자. 둘 다 조각이 나올 수 있음.|상자마다 기념비 조각 <b>2.0%</b> 확률. 무작위이며 보장 없음.']],[['DJ Cat Base (skin)','DJ 캣 기지 (스킨)'],['Option 1: collect 4,000 Gift Coupons by receiving gifts. 14 gifts × 300 = 4,200 is enough; 13 = 3,900 is just short.|Option 2: buy with 4,000 Cosmetic Tokens.|Coupon values: Romance Rocket 150, Royal Racer 300, Royal Crown 300. Other UR gifts (excluding free ones) give 300 each.','방법 1: 선물을 받아 선물 쿠폰 4,000장 모으기. 300짜리 14개 = 4,200 충분, 13개 = 3,900 부족.|방법 2: 코스튬 토큰 4,000개로 구매.|쿠폰 값: 로맨스 로켓 150, 로열 레이서 300, 로열 크라운 300. 기타 UR 선물(무료 제외) 각 300.']]];
 const NOTES=['Week 5 Goldust: the image says Day 31 and Day 33; the Wed/Sat pattern points to Day 34.|Temple tiers: one guide numbers the 7 skills 1–7, but temples open in tiers 1–4 (Days 15, 22, 29, 36).|Starshimmer Temple = Starlit Temple = Stars Mirror. Sandworm Hive = Sandworm Nest. Targeted Strike = Targeted Breakthrough.|Mummy Army: article says up to 3 teams and 4 s; the in-game Guardian Army card says up to 5 troops and 30 s.|Sandworm Bomb repeat-hit immunity and Prisoner distribution: the article differs from earlier screenshots. The card says 10 min immunity and 5 nearby allies.|City buff %: the source table lists Lv5 at 25% and Lv6 at 20%.|The early Season 3 vs 7 preview names alliance skills (Tesla Coil, Tranquil Rewind) that do not appear in the later temple data.','5주차 금가루: 이미지엔 31·33일차, 수·토 규칙상 34일차가 맞아 보임.|신전 등급: 한 가이드는 스킬 7종을 1~7로 번호를 매겼지만 개방은 1~4등급(15·22·29·36일차).|스타시머 신전 = Starlit Temple = Stars Mirror. 샌드웜 둥지 = Sandworm Nest. 표적 공격 = Targeted Breakthrough.|미라 군단: 기사는 최대 3팀·4초, 인게임 수호 군단 카드는 최대 5부대·30초.|샌드웜 폭탄 재피격 면역과 포로 분배: 기사와 이전 스크린샷이 다름. 카드 기준 면역 10분, 근처 아군 5명.|도시 버프 %: 원본 표에 Lv5 25%, Lv6 20%로 표기.|초기 시즌 3 vs 7 예고의 연맹 스킬(테슬라 코일, 평온한 되감기)은 이후 신전 자료에 없음.'];
 
-/* ---------- text version of each original image ---------- */
-function TR(id){
- const wi=WIMG.indexOf(id);
- if(wi>=0)return `<h3>${wkName(wi+1)} · D${wi*7+1}–${wi*7+7}</h3>${weekItems(wi)}`;
- const cards=c=>CARDS.filter(x=>x[0]===c).map(x=>cardH(x,false)).join('');
- const plans=k=>PLANS[k].map(plan).join('');
- switch(id){
-  case '3c7d8125':return `<h3>${T(['Day 1 checklist','1일차 체크리스트'])}</h3>${UL([CHECK.map(c=>c[0]).join('|'),CHECK.map(c=>c[1]).join('|')])}<p class="flag" style="margin-top:10px">${T(['Important: on Day 1, focus on seasonal resource production and Curse Resistance, not combat power!','중요: 1일차에는 전투력이 아니라 시즌 자원 생산과 저주 저항에 집중!'])}</p>`;
-  case '73ddf957':return `<p><b>${T(['Main goal: quickly boost seasonal resource production and Curse Resistance.','핵심 목표: 시즌 자원 생산과 저주 저항을 빠르게 올리기.'])}</b></p>${[0,1,2,3,4,5].map(ssH).join('')}<h3>${T(['Speed-up usage','가속 사용 우선순위'])}</h3>${priHTML()}${ssH(8)}`;
-  case '2f45d0de':return `${ssH(6)}<h3>${T(['Seasonal resources','시즌 자원'])}</h3>${FLOW()}${UL(FLOWB)}${ssH(8)}${ssH(3)}${ssH(5)}${ssH(7)}`;
-  case '70070ffe':return `<p class="note">${T(CODES)}</p><h3>${T(['Cities → Gold Dust','도시 → 금가루'])}</h3>${cityTable()}<h3>${T(['Dig sites → Mithril','발굴지 → 미스릴'])}</h3>${shTable()}<p class="note">${T(['Trade posts, game consoles and temples do not generate resources.','무역소·게임기·신전은 자원을 생산하지 않습니다.'])}</p>`;
-  case '5c8f8673':return `<h3>${T(['Building inventory','건물 목록'])}</h3>${invTable()}<h3>${T(['Holding limits','보유 상한'])}</h3>${LIMITS()}${UL(LIMB)}<h3>${T(['Temples','신전'])}</h3>${SKILLS.map(skillH).join('')}<h3>${T(['Leadership strategy','운영진 전략'])}</h3>${UL(STRAT)}`;
-  case '19d9b3c1':return `<h3>${T(['Cities: 100','도시: 100'])}</h3>${cityTable()}<h3>${T(['Strongholds: 168','거점: 168'])}</h3>${shTable()}<h3>${T(['Temples: 30','신전: 30'])}</h3><table>${Object.keys(TMP).map(k=>`<tr><td>${T(TMP[k].n)}</td><td class="n">${TMP[k].ct}</td></tr>`).join('')}</table><h3>${T(['Trade posts: 10 · Special','무역소: 10 · 특수'])}</h3><table><tr><td>Lv1</td><td class="n">4</td></tr><tr><td>Lv2</td><td class="n">2</td></tr><tr><td>Lv3</td><td class="n">2</td></tr><tr><td>Lv4</td><td class="n">2</td></tr><tr><td>${T(['Lv7 Capitol','Lv7 수도'])}</td><td class="n">1</td></tr><tr><td>${T(['Game consoles','게임기'])}</td><td class="n">4</td></tr></table>`;
-  case 'cefb8923':case 'bc722a03':return SKILLS.map(skillH).join('')+UL(TRULES);
-  case 'f6d4fc7b':return LS.map(s=>`<h3>${T(s[0])}</h3>${UL(s[1])}`).join('')+`<h3>${T(['Types & star unlocks','종류·별 해금'])}</h3><p>${T(['Three plan types: Red = Combat, Green = Support, Blue = Farming. Upgrade the lab to unlock more plans; at certain levels plans gain stars.','세 종류: 빨강 = 전투, 초록 = 지원, 파랑 = 육성. 연구소를 올리면 계획이 늘고, 특정 레벨에서 별이 올라 효과가 강해짐.'])}</p>${starTable()}`;
-  case '35c7af93':return `<h3>${T(['Combat Lab basics','전투 연구소 기본'])}</h3>${UL(['Unlocks gradually during Season 7. Combat Plans refresh daily to match seasonal content and scheduled activities.|Upgrade the lab to unlock more plans, raise daily obtain/use limits and plan star levels.|Targeted Swap unlocks later: choose a better-fit plan from those already unlocked.','시즌 7 동안 단계적으로 해금. 전투 계획은 시즌 콘텐츠와 일정에 맞춰 매일 갱신.|연구소를 올리면 계획 해금, 일일 획득·사용 한도와 별 등급 증가.|지정 교체는 나중에 해금: 이미 해금된 계획 중 더 맞는 것을 선택.'])}<h3>${T(['Choose your role','역할 선택'])}</h3>${ROLES.map(([n,d])=>`<p><b>${T(n)}</b>: ${T(d)}</p>`).join('')}<h3>${T(['Featured combat plans','추천 전투 계획'])}</h3>${FEAT.map(([n,d])=>`<p><b>${T(n)}</b>: ${T(d)}</p>`).join('')}<h3>${T(['Build a team combination','팀 조합 만들기'])}</h3>${UL(COMBO)}`;
-  case '4c33f143':return cards('r');
-  case 'f5dbf835':return cards('g');
-  case '112f1650':return cards('b');
-  case 'c8474c14':return plans('a');
-  case '73e1c593':return plans('d');
-  case 'ab484a38':return plans('s')+`<h3>${T(['Engineer coordination','엔지니어 협동'])}</h3>${UL(ENG)}`;
-  case '5ea63449':return OASIS.map(s=>`<h3>${T(s[0])}</h3>${UL(s[1])}`).join('');
-  case 'bef3d5ec':return cmpTable();
-  case 'cb32b5cb':return cmpTable()+`<h3>${T(['Factions & Goldust','진영·금가루'])}</h3>${UL(GOLD2)}${UL(GOLD1)}`;
-  case 'ef356b5c':return `<h3>${T(COSM[0][0])}</h3>${UL(COSM[0][1])}`;
-  case '303bb899':return `<h3>${T(COSM[1][0])}</h3>${UL(COSM[1][1])}`;
- }
- return '';
-}
-
 /* ---------- views ---------- */
 const V={};
-const TILE={schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original images with translations','원본 이미지 29장 + 한글 번역']]};
+const TILE={schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
 V.home=()=>`
 <section class="band hero"><div class="bgimg"></div><div class="wrap">
  <div class="hgrid">
   <div>
    <h1>${T(['D1J Season 7 war room','D1J 시즌 7 작전 본부'])}</h1>
-   <p class="lede">${T(['Everything our alliance needs for Last War Season 7, Return to the Golden Realm: the 8-week schedule, Day 1 priorities, the map, temple skills and Combat Lab plans, with the original guide images.','라스트 워 시즌 7 「황금의 땅으로의 귀환」 대비 자료를 한곳에 모았습니다. 8주 일정, 1일차 우선순위, 지도, 신전 스킬, 전투 연구소 계획과 원본 가이드 이미지(한글 번역 포함)까지 확인하세요.'])}</p>
+   <p class="lede">${T(['Everything our alliance needs for Last War Season 7, Return to the Golden Realm: the 8-week schedule, Day 1 priorities, the map, temple skills and Combat Lab plans, with the original guide images.','라스트 워 시즌 7 「황금의 땅으로의 귀환」 대비 자료를 한곳에 모았습니다. 8주 일정, 1일차 우선순위, 지도, 신전 스킬, 전투 연구소 계획과 원본 가이드 이미지까지 확인하세요.'])}</p>
    <div class="figs">
     <div class="fig1"><b>8${T([' weeks','주'])}</b><span>${T(['Season length, 56 days','시즌 기간 56일'])}</span></div>
     <div class="fig1"><b>144</b><span>${T(['Buildings on a 12×12 grid','12×12 격자 건물 수'])}</span></div>
@@ -606,7 +560,7 @@ V.home=()=>`
    </div>
    <div class="cta"><a class="pri" href="#schedule">${T(["This week's schedule →",'이번 주 일정 보기 →'])}</a><a href="#start">${T(['Day 1 checklist','1일차 체크리스트'])}</a><button data-act="share">${T(['Share link','링크 공유'])}</button></div>
   </div>
-  <div class="fan">${FAN.map(id=>`<button data-img="${id}" data-grp="fan" aria-label="${T(CAP[id])}"><img src="${IMGT(id)}" alt="" width="240" height="320"></button>`).join('')}<p>${T(['Tap a poster to open it with its text version','포스터를 누르면 한글 번역과 함께 열려요'])}</p></div>
+  <div class="fan">${FAN.map(id=>`<button data-img="${id}" data-grp="fan" aria-label="${T(CAP[id])}"><img src="${IMGT(id)}" alt="" width="240" height="320"></button>`).join('')}<p>${T(['Tap a poster to open it','포스터를 눌러 크게 보기'])}</p></div>
  </div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -635,7 +589,7 @@ V.home=()=>`
 V.schedule=()=>{
  const wk=Math.ceil(DAY/7);
  return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['8-week schedule','8주 일정'])}</h1><p class="lede">${T(['Week by week, from the community posters. Tap a poster to see the original with its translation. Your current week is outlined in red.','커뮤니티 포스터 기준 주차별 일정입니다. 포스터를 누르면 원본과 한글 번역이 함께 열립니다. 현재 주차는 빨간 테두리로 표시됩니다.'])}</p></div><a class="tag" href="#home">${T(['Current: ','현재: '])}D${DAY} · W${wk}</a></div>
+ <div class="pagehead"><div><h1>${T(['8-week schedule','8주 일정'])}</h1><p class="lede">${T(['Week by week, from the community posters. Tap a poster to see the original. Your current week is outlined in red.','커뮤니티 포스터 기준 주차별 일정입니다. 포스터를 누르면 원본이 열립니다. 현재 주차는 빨간 테두리로 표시됩니다.'])}</p></div><a class="tag" href="#home">${T(['Current: ','현재: '])}D${DAY} · W${wk}</a></div>
  <div class="grid2">${W.map((_,i)=>`<article class="panel week ${i+1===wk?'cur':''}" id="w${i+1}"><div class="whead"><button data-img="${WIMG[i]}" data-grp="schedule" aria-label="${wkName(i+1)}"><img src="${IMGT(WIMG[i])}" alt="" loading="lazy"></button><h3>${wkName(i+1)}<small>D${i*7+1}–${i*7+7}</small></h3>${i+1===wk?`<span class="now">${T(['Now','이번 주'])}</span>`:''}</div>${weekItems(i)}</article>`).join('')}</div>
  </div></section>`;
 };
@@ -727,6 +681,7 @@ V.lab=()=>`<section class="band"><div class="wrap">
  <div class="cards" id="cards"></div>
  <p class="note" style="margin-top:10px">${T(['Effects shown at 1★. Higher star levels strengthen plan effects. Korean names are our translations; the English name matches the in-game card.','효과는 1★ 기준이며 별이 오르면 강화됩니다. 한글 이름은 번역이며, 영문 이름이 인게임 카드명입니다.'])}</p>
  <div class="grid3" style="margin-top:20px">${LS.map((s,i)=>sec(i+1,s[0],UL(s[1]))).join('')}${sec(6,['Star unlocks by lab level','연구소 레벨별 별 해금'],starTable()+`<p class="note" style="margin-top:8px">${T(['Featured plan not in the card lists: Double Drops doubles rewards for a few trucks, secret tasks or radar tasks.','카드 목록에 없는 추천 계획: 더블 드롭(트럭·비밀 임무·레이더 보상 일정 횟수 2배).'])}</p>`)}</div>
+ <div class="grid2" style="margin-top:18px"><div class="panel"><h3>${T(['Featured combat plans','추천 전투 계획'])}</h3>${FEAT.map(([n,d])=>`<p><b>${T(n)}</b>: ${T(d)}</p>`).join('')}</div><div class="panel"><h3>${T(['Build a team combination','팀 조합 만들기'])}</h3>${UL(COMBO)}</div></div>
  ${gal('lab')}
 </div></section>`;
 V.tactics=()=>`<section class="band"><div class="wrap">
@@ -756,7 +711,7 @@ V.more=()=>`<section class="band"><div class="wrap">
 </div></section>`;
 const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
 V.gallery=()=>`<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['Image library','자료실'])}</h1><p class="lede">${T(['All original guide images, unchanged, grouped by topic. Tap to enlarge with the text version beside it; use 🔍 to read small text.','원본 가이드 이미지를 주제별로 모았습니다. 누르면 크게 열리고 옆에 한글 번역이 함께 나옵니다. 글씨가 작으면 🔍로 확대하세요.'])}</p></div><span class="tag">${META.length} ${T(['images','장'])}</span></div>
+ <div class="pagehead"><div><h1>${T(['Image library','자료실'])}</h1><p class="lede">${T(['All original guide images, unchanged, grouped by topic. Tap to enlarge; use 🔍 to read small text.','원본 가이드 이미지를 주제별로 모았습니다. 눌러서 크게 보고, 글씨가 작으면 🔍로 확대하세요.'])}</p></div><span class="tag">${META.length} ${T(['images','장'])}</span></div>
  ${Object.keys(GN).map(g=>`<h2 style="margin:26px 0 12px">${T(GN[g])}</h2><div class="galgrid">${grp(g).map(id=>th(id,g)).join('')}</div>`).join('')}
  <p class="note" style="margin-top:20px">${T(['Images by @Squidneyy, Opramax and the #335Strong map guide.','이미지 제작: @Squidneyy, Opramax, #335Strong 지도 가이드.'])}</p>
 </div></section>`;
@@ -768,16 +723,6 @@ function showLB(){
  const id=LB.ids[LB.i];
  $('#lbpic').src=IMGF(id);$('#lbcap').textContent=T(CAP[id]);$('#lbcount').textContent=(LB.i+1)+' / '+LB.ids.length;
  $('#lbimg').classList.remove('z');$('#lbimg').scrollTo(0,0);
- $('#lbtr').innerHTML=`<span class="tlabel">${T(['Text version of this image','이 이미지 한글 번역'])}</span>`+TR(id);$('#lbtr').scrollTo(0,0);
- syncLB();
-}
-function syncLB(){
- const lb=$('#lb'),mobile=matchMedia('(max-width:900px)').matches;
- if(mobile){lb.classList.toggle('notr',!lb.dataset.tr)}else lb.classList.toggle('notr',!TRON);
- $('#lbtrbtn').setAttribute('aria-pressed',mobile?!!lb.dataset.tr:TRON);
- $('#lbtrbtn').textContent=T(['Text','한글 번역']);
- $('#lbview').textContent=T(['Image','이미지']);
- $('#lbview').setAttribute('aria-pressed',mobile&&!lb.dataset.tr);
 }
 function stepLB(d){LB.i=(LB.i+d+LB.ids.length)%LB.ids.length;showLB()}
 function closeLB(){$('#lb').hidden=true;document.body.classList.remove('lock');$('#lbpic').removeAttribute('src')}
@@ -847,9 +792,7 @@ document.addEventListener('click',e=>{
  if(a==='lbclose')closeLB();
  if(a==='lbprev')stepLB(-1);
  if(a==='lbnext')stepLB(1);
- if(a==='lbzoom'){const lb=$('#lb');if(matchMedia('(max-width:900px)').matches){delete lb.dataset.tr;syncLB()}$('#lbimg').classList.toggle('z')}
- if(a==='lbtr'){const lb=$('#lb');if(matchMedia('(max-width:900px)').matches){lb.dataset.tr='1'}else{TRON=!TRON;save('d1j-tr',TRON)}syncLB()}
- if(a==='lbview'){delete $('#lb').dataset.tr;syncLB()}
+ if(a==='lbzoom')$('#lbimg').classList.toggle('z');
  if(a==='menu')openMenu();
  if(a==='menuclose')closeMenu();
  if(a==='share')share();
@@ -887,7 +830,6 @@ document.addEventListener('change',e=>{
  $('#pcount').textContent=`${done} / ${CHECK.length} ${T(['done · saved on this device','완료 · 이 기기에 저장'])}`;
 });
 addEventListener('scroll',()=>{$('#totop').hidden=scrollY<700},{passive:true});
-addEventListener('resize',()=>{if(!$('#lb').hidden)syncLB()});
 addEventListener('hashchange',()=>{closeLB();closeMenu();render();const w=route()==='schedule'?document.getElementById('w'+Math.ceil(DAY/7)):null;if(w&&DAY>7)w.scrollIntoView();else scrollTo(0,0)});
 render();
 }
