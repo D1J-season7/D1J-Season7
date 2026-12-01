@@ -82,7 +82,7 @@ nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:
 .fan button:hover{z-index:3;transform:scale(1.05)}
 .fan p{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:13px;color:#cfd7ee;margin:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.lede{font-size:17px;color:var(--mute);max-width:62ch;margin-top:10px}
+.lede{overflow-wrap:anywhere;font-size:17px;color:var(--mute);max-width:62ch;margin-top:10px}
 .note{font-size:13px;color:var(--mute)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:22px}
 .fig1{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -211,6 +211,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .role{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .colhead{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .colhead i{width:16px;height:16px;border-radius:4px;background:var(--c)}
+.tier{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 6px;border-radius:8px;font-family:"Black Han Sans",sans-serif;font-size:17px;color:#fff;background:var(--c)}
+tr.us td{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+tr.us td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+.hbar{height:10px;border-radius:99px;background:var(--panel2);margin-top:4px;overflow:hidden}
+.hbar div{height:100%;border-radius:99px;background:var(--c,var(--gold))}
+.wh{padding:10px 0;border-top:1px solid var(--line)}
+.wh:first-of-type{border-top:0}
+.wh .whr{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wh b.rk{font-family:"Black Han Sans",sans-serif;font-size:20px;color:var(--gold);min-width:34px}
+.wh .v{margin-left:auto;font-weight:700;white-space:nowrap}
+.wh .v small{font-weight:400;color:var(--mute)}
 .cmp td:first-child{font-weight:700;white-space:nowrap}
 .galgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .galgrid .thumb img{width:100%;height:auto;aspect-ratio:3/4}
@@ -321,6 +332,7 @@ const META=[
  ['f6d4fc7b','lab',['Combat Lab quick guide','전투 연구소 빠른 가이드']],['35c7af93','lab',['Combat Lab: roles & featured plans','전투 연구소: 역할·추천 계획']],['4c33f143','lab',['Red cards: Combat','빨강 카드: 전투']],['f5dbf835','lab',['Green cards: Support','초록 카드: 지원']],['112f1650','lab',['Blue cards: Farming','파랑 카드: 육성']],['c86ef283','lab',['In-game guide 1: refresh & swap','인게임 안내 1: 갱신·교체']],['8979a63a','lab',['In-game guide 2: using plans','인게임 안내 2: 계획 사용']],['857f88e8','lab',['In-game guide 3: types & upgrades','인게임 안내 3: 종류·업그레이드']],
  ['c8474c14','tactics',['Combat plans: Attack','전투 계획: 공격']],['73e1c593','tactics',['Combat plans: Defense','전투 계획: 방어']],['ab484a38','tactics',['Combat plans: Support','전투 계획: 지원']],
  ['ac1c0881','heroes',['Hero Awakening guide','영웅 각성 가이드']],['67b5de13','heroes',['Season rewards · trophy 1','시즌 보상 · 트로피 1']],['2039605e','heroes',['Season rewards · trophy 2','시즌 보상 · 트로피 2']],['72c1d892','heroes',['Season rewards · trophy 3','시즌 보상 · 트로피 3']],['b6125603','heroes',['Season rewards · trophy 4','시즌 보상 · 트로피 4']],['96ac427d','heroes',['Faction member rewards','진영 멤버 보상']],
+ ['905bdb50','intel',['8-server power analysis report','8개 서버전 전력 분석 리포트']],
  ['5ea63449','more',['Build an Oasis (greening)','오아시스 만들기 (녹화)']],['bef3d5ec','more',['Season 3 vs 7: differences','시즌 3 vs 7: 차이점']],['cb32b5cb','more',['Season 3 vs 7: fighting & factions','시즌 3 vs 7: 전투·진영']],['ef356b5c','more',['Warriors Monument','전사 기념비']],['303bb899','more',['DJ Cat Base','DJ 캣 기지']]
 ];
 const CAP=Object.fromEntries(META.map(m=>[m[0],m[2]]));
@@ -332,7 +344,7 @@ function gal(g,title,sq){
  return `<div class="galhead"><h2>${T(title||['Original guide images','원본 가이드 이미지'])}</h2><div class="gnav"><button data-gs="-1" aria-label="Scroll left">‹</button><button data-gs="1" aria-label="Scroll right">›</button></div></div><div class="thumbs">${ids.map(id=>th(id,g,sq?'sq':'')).join('')}</div><p class="note">${T(['Tap to enlarge. 🔍 zooms in for small text.','눌러서 크게 보기. 글씨가 작으면 🔍로 확대.'])}</p>`;
 }
 
-const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['heroes',['Heroes & Rewards','영웅·보상'],'ac1c0881_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
+const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['heroes',['Heroes & Rewards','영웅·보상'],'ac1c0881_t'],['intel',['Server Analysis','서버 분석'],'905bdb50_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
 const TABN=Object.fromEntries(TABS.map(t=>[t[0],t[1]]));
 
 /* ---------- season events ---------- */
@@ -549,7 +561,7 @@ const NOTES=['Week 5 Goldust: the image says Day 31 and Day 33; the Wed/Sat patt
 
 /* ---------- views ---------- */
 const V={};
-const TILE={schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
+const TILE={schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],intel:['905bdb50',['8-server tiers, whales, counters, #794 strategy','8개 서버 티어·고래·상성·#794 전략']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
 V.home=()=>`
 <section class="band hero"><div class="bgimg"></div><div class="wrap">
  <div class="hgrid">
@@ -715,6 +727,42 @@ V.more=()=>`<section class="band"><div class="wrap">
  ${gal('more')}
 </div></section>`;
 
+/* ---------- server analysis ---------- */
+const SRV=[
+ ['S','#c42a1c','#777','125.7B','114.5B','3,105M',1,'22.12M',2,['Missile 80%','미사일 80%'],['Two super-whales, all-in on [Joy7]','초고래 2명 [Joy7] 몰빵']],
+ ['S','#c42a1c','#794','129.9B','110.9B','3,075M',2,'19.92M',4,['Missile 56% + balanced','미사일 56%+균형'],['Mid rankers (3rd–9th) #1 overall','허리 랭커(3~9위) 전체 1위']],
+ ['S-','#d9661f','#769','206.5B','137.6B','2,707M',3,'14.80M',5,['Missile 70%','미사일 70%'],['Japan · densest volume in ranks 1–10','일본·1~10위 최강 물량 밀도']],
+ ['S-','#d9661f','#749','204.1B','147.8B','2,468M',4,'14.41M',5,['Aircraft 50%','항공 50%'],['Europe · four 30B alliances · Top 5 #1','유럽 30B급 4연맹·Top5 1위']],
+ ['A','#1f8fb3','#707','170.8B','129.1B','2,308M',6,'13.93M',4,['Tank 70%','탱크 70%'],['North America · [QD4] holds 8 rankers','북미·[QD4] 랭커 8명 독점']],
+ ['A','#1f8fb3','#698','149.4B','130.2B','2,328M',5,'13.97M',5,['Aircraft 70%','항공 70%'],['Even ranks 1–5 · [Assa] Korean core','1~5위 균등·[Assa] 한인 핵심']],
+ ['B','#6b7280','#758','120.1B','103.3B','1,800M',8,'12.32M',3,['Aircraft 50 / Tank 50','항공50/탱크50'],['No missile users · low firepower overall','미사일 0명·전반적 저화력']],
+ ['B','#6b7280','#693','93.5B','83.6B','1,973M',7,'12.45M',1,['Tank 50%','탱크 50%'],['Weakest in Europe · relies on [FFr] alone','유럽 최약체·[FFr] 단독 의존']]
+];
+const WHALE=[['#777','[Joy7]','—SORA—',551.7,['DVA','DVA'],'22.1M'],['#777','[Joy7]','JOY World',548.4,['Tesla','테슬라'],'21.9M'],['#794','[WAT]','1Jason R6',489.9,['Tesla','테슬라'],'19.9M'],['#794','[D1j]','Ganzi so',450.2,['DVA','DVA'],'18.8M'],['#794','[WAT]','하 마 HIPPO',343.5,['Kimberly','킴벌리'],'15.4M'],['#794','[WAT]','기유Kiyu',331.2,['Tesla','테슬라'],'15.2M']];
+const MID=[['#794',2135],['#769',2061],['#777',2005],['#749',1864]];
+const META7=['Missile-heavy: #777 (80%), #769 (70%) → tank counters favored.|Aircraft-heavy: #698 (70%), #749 (50%) → #794 missiles dominate.|Tank-heavy: #707 (70%), #693 (50%) → aircraft attacks favored.','미사일 편중: #777(80%)·#769(70%) → 탱크 카운터 유효.|항공 편중: #698(70%)·#749(50%) → #794 미사일 압도.|탱크 편중: #707(70%)·#693(50%) → 항공 공략 유리.'];
+const STR7=[
+ [['Top variable: handling #777','최우선 변수: #777 대응'],['[Joy7] has two 550M whales and 7 of its server Top 9.|A head-on fight alone is costly; hit the weaker alliances around 6th place.|If hostile: build a multi-front with #769 and #749.|If allied: the 6 super-whales make the strongest faction.','[Joy7] 5.5억 2명 + Top9 중 7명 집중.|단독 정면전 부담, 6위권 연맹 물량 약점 공략.|적대 시 #769·#749 연합으로 다중 전선 형성.|동맹 성사 시 초고래 6명 독점·최강 전영.']],
+ [['Two volume powers (#769, #749)','물량 2강 (#769·#749) 공략'],['#769 (Japan, same time zone): beware a volume war of nine 10B+ alliances.|#749 (Europe, 7 h apart): watch four 30B alliances cooperating.|Neither has a 350M+ whale → #794 ranks 1–5 firepower favors frontal breakthroughs and holding key points.','#769(일본·동시간대): 10B+ 연맹 9개 물량전 주의.|#749(유럽·시차 7시간): 30B급 4연맹 협공 경계.|두 서버 모두 3.5억+ 고래 부재 → #794 1~5위 화력으로 요충지 정면 돌파·수성 우위.']],
+ [['#794 internal ops & diplomacy','#794 내부 운영 & 외교'],['[WAT] and [D1j] hold 100% of the Top 9; [HoBf] and [TVL] support the midline.|No split fights: maximize efficiency with simultaneous rallies from the Top 4 alliances.|Ranks 3–5 Kimberly users are the core counter to #777 and #769 missiles.|Use #698 [Assa] (Korean alliance) as a diplomacy and intel channel.','[WAT]·[D1j] Top9 100% 집중 / [HoBf]·[TVL] 중견 지원.|분산전 금지: Top 4 연맹 동시 집결 효율 극대화.|3~5위 킴벌리로 #777·#769 미사일 핵심 카운터.|#698 [Assa] 한인 연맹 외교·정보 창구 활용.']]
+];
+V.intel=()=>`<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['8-server power analysis','8개 서버전 전력 분석'])}</h1><p class="lede">${T(['Servers #794 · #777 · #769 · #749 · #707 · #698 · #758 · #693, compared on alliance and hero Top 9. Our server #794 is highlighted.','대상: #794 · #777 · #769 · #749 · #707 · #698 · #758 · #693. 기준: 연맹·영웅 Top 9 통합 비교. 우리 서버 #794는 강조 표시.'])}</p></div></div>
+ <div class="panel"><h3>${T(['Overall tiers and key metrics','종합 티어 및 핵심 지표'])}</h3>
+  <div class="scroll"><table style="min-width:860px"><tr><th>${T(['Tier','티어'])}</th><th>${T(['Server','서버'])}</th><th class="n">${T(['Alliance Top 9 (Top 5)','연맹 Top9 (Top5)'])}</th><th class="n">${T(['Hero Top 9 total','총영웅 Top9'])}</th><th class="n">${T(['Strongest #1','최강 1위'])}</th><th class="n">${T(['20B+ alliances','20B+ 연맹'])}</th><th>${T(['Main troop','주력 병종'])}</th><th>${T(['Key trait','핵심 특징'])}</th></tr>${SRV.map(s=>`<tr class="${s[2]==='#794'?'us':''}"><td><span class="tier" style="--c:${s[1]}">${s[0]}</span></td><td><b>${s[2]}</b></td><td class="n">${s[3]} <span class="note">(${s[4]})</span></td><td class="n">${s[5]} <span class="note">(${T(['#','']) }${s[6]}${T(['','위'])})</span></td><td class="n">${s[7]}</td><td class="n">${s[8]}</td><td>${T(s[9])}</td><td>${T(s[10])}</td></tr>`).join('')}</table></div></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>${T(['Top 6 whales across all 8 servers','통합 최상위 핵과금 TOP 6'])}</h3>${WHALE.map((w,i)=>`<div class="wh"><div class="whr"><b class="rk">${i+1}</b><span><b>${w[0]}</b> ${esc(w[1])} ${esc(w[2])}</span><span class="v">${w[3]}M <small>(${T(w[4])} ${w[5]})</small></span></div><div class="hbar" style="--c:${w[0]==='#794'?'var(--gold)':'var(--red)'}"><div style="width:${(w[3]/551.7*100).toFixed(1)}%"></div></div></div>`).join('')}<p class="note" style="margin-top:8px">${T(['No 15M+ heroes on the other 6 servers (highest: #769 at 14.8M).','타 6개 서버 15M+ 0명 (최고 #769 14.8M).'])}</p></div>
+  <div style="display:grid;gap:18px;align-content:start">
+   <div class="panel"><h3>${T(['Troop counter meta','병종 상성 메타'])}</h3><div class="flow"><span>${T(['Missile','미사일'])}</span><i>&gt;</i><span>${T(['Aircraft','항공'])}</span><i>&gt;</i><span>${T(['Tank','탱크'])}</span><i>&gt;</i><span>${T(['Missile','미사일'])}</span></div>${UL(META7)}</div>
+   <div class="panel"><h3>${T(['Mid rankers (3rd–9th) hero total','3~9위 허리 랭커 총영웅 합계'])}</h3><p class="note">${T(['Real second-line firepower.','실전 2선 화력.'])}</p>${MID.map((m,i)=>`<div class="wh"><div class="whr"><b class="rk">${i+1}</b><b>${m[0]}</b><span class="v">${m[1].toLocaleString()}M</span></div><div class="hbar" style="--c:${m[0]==='#794'?'var(--gold)':'var(--blue)'}"><div style="width:${(m[1]/2135*100).toFixed(1)}%"></div></div></div>`).join('')}</div>
+  </div>
+ </div>
+ <h2 style="margin:28px 0 12px">${T(['#794 strategy, factions and diplomacy','#794 서버 핵심 전략 및 진영·외교 가이드'])}</h2>
+ <div class="grid3">${STR7.map((s,i)=>sec(i+1,s[0],UL(s[1]))).join('')}</div>
+ <p class="note" style="margin-top:14px">${T(['From a community analysis report; numbers reflect the time of the snapshot and will change.','커뮤니티 분석 리포트 기준이며, 수치는 작성 시점 기준이라 변동됩니다.'])}</p>
+ ${gal('intel',['Original report','원본 리포트'])}
+</div></section>`;
+
 /* ---------- heroes & rewards ---------- */
 const HSK=[
  ['hm',['Pinning Fire (Missile)','핀닝 파이어 (미사일)'],['Energy damage','에너지 피해'],['Taunts the highest-ATK enemy and gains 25% Tactics Damage Reduction for 5 s.|Extra reduction for allied Missile heroes.|Grants All Damage Reduction to low-HP allies.|Grants a Shield to low-HP allies.','공격력이 가장 높은 적을 도발하고 5초간 전술 피해 감소 25%.|아군 미사일 영웅에게 추가 피해 감소.|체력이 낮은 아군에게 모든 피해 감소 부여.|체력이 낮은 아군에게 보호막 부여.']],
@@ -749,7 +797,7 @@ V.heroes=()=>`<section class="band"><div class="wrap">
   <div class="scroll"><table style="min-width:420px"><tr><th></th>${icoRow('fa',6)}</tr>${FW.map((r,i)=>`<tr><td><b>${T(['Reward ','보상 '])}${i+1}</b></td>${r.map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('')}</table></div></div>
  ${gal('heroes')}
 </div></section>`;
-const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],heroes:['Heroes & rewards','영웅·보상'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
+const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],heroes:['Heroes & rewards','영웅·보상'],intel:['Server analysis','서버 분석'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
 V.gallery=()=>`<section class="band"><div class="wrap">
  <div class="pagehead"><div><h1>${T(['Image library','자료실'])}</h1><p class="lede">${T(['All original guide images, unchanged, grouped by topic. Tap to enlarge; use 🔍 to read small text.','원본 가이드 이미지를 주제별로 모았습니다. 눌러서 크게 보고, 글씨가 작으면 🔍로 확대하세요.'])}</p></div><span class="tag">${META.length} ${T(['images','장'])}</span></div>
  ${Object.keys(GN).map(g=>`<h2 style="margin:26px 0 12px">${T(GN[g])}</h2><div class="galgrid">${grp(g).map(id=>th(id,g)).join('')}</div>`).join('')}
@@ -780,6 +828,7 @@ function buildIdx(){
  Object.values(PLANS).flat().forEach(p=>add('tactics',p[0],p[3]));
  OASIS.forEach(s=>add('more',s[0],s[1]));COSM.forEach(s=>add('more',s[0],s[1]));add('more',['Goldust Conquest','금가루 정복전'],GOLD1);add('more',['Notes','정보 차이 참고'],NOTES);
  HSK.forEach(h=>add('heroes',h[1],h[3]));add('heroes',['Hero Awakening','영웅 각성'],HWHAT);add('heroes',['Awakening tips','각성 팁'],HTIP);add('heroes',['Season rewards','시즌 보상'],['Alliance ranking rewards, faction member rewards','연맹 순위 보상, 진영 멤버 보상']);
+ SRV.forEach(s=>add('intel',[s[2]+' · '+s[0]+' tier',s[2]+' · '+s[0]+' 티어'],[s[9][0]+' · '+s[10][0],s[9][1]+' · '+s[10][1]]));STR7.forEach(s=>add('intel',s[0],s[1]));add('intel',['Troop counter meta','병종 상성 메타'],META7);
  add('map',['Alliance hold limits','연맹 보유 상한'],LIMB);add('map',['Leadership strategy','운영진 전략'],STRAT);
  return a;
 }
