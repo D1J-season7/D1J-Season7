@@ -316,7 +316,7 @@ const T=a=>Array.isArray(a)?(L==='en'?a[0]:a[1]):a;
 const UL=a=>'<ul class="bl">'+T(a).split('|').map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const WD=[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['월','화','수','목','금','토','일']];
 /* Korean versions: put img/ko/<id>.webp and img/ko/<id>_t.webp, then add the id here */
-const KO=new Set(['4946cd17','cd81f2e5','d42b4e1f','5b386dd0','9c54f13b','ec741f85','ef94bdde','3c4d8454','3c7d8125','2f45d0de','19d9b3c1','cefb8923','bc722a03','f6d4fc7b','35c7af93','4c33f143','f5dbf835','112f1650','c8474c14','73e1c593','ab484a38','5ea63449','ef356b5c','303bb899']);
+const KO=new Set(['4946cd17','cd81f2e5','d42b4e1f','5b386dd0','9c54f13b','ec741f85','ef94bdde','3c4d8454','3c7d8125','2f45d0de','19d9b3c1','cefb8923','bc722a03','f6d4fc7b','35c7af93','4c33f143','f5dbf835','112f1650','c8474c14','73e1c593','ab484a38','5ea63449','ef356b5c','303bb899','73ddf957','ac1c0881']);
 const IMGF=id=>`img/${L==='ko'&&KO.has(id)?'ko/':''}${id}.webp`,IMGT=id=>`img/${L==='ko'&&KO.has(id)?'ko/':''}${id}_t.webp`;
 const ic=(k,cls)=>`<img class="ic ${cls||''}" src="ico/${k}.webp" alt="" loading="lazy" width="64" height="64">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
