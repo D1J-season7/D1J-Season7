@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="D2J 연맹 라스트 워 시즌 7 대비 홈페이지">
+<title>D2J Season 7 Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: an alliance field manual for one game season
+   IDEA a war-room briefing board: lapis command banner over desert-gold sand, the ops calendar pinned on top
+   PICTURE the 56-day operations chart (every event on one time axis) with a movable "today" line; the map tab draws the 12x12 realm
+   COLOUR sand ground, lapis banner (dominant), gold support, signal red for today and PvP
+   TYPE Black Han Sans display + Noto Sans KR text
+   LAYOUT laptop: banner+tabs, title left / day control right, full-width ops chart, cards below; phone: stacked, chart scrolls sideways */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe2c2,#0c1430);--panel:light-dark(#fffaee,#151f47);--panel2:light-dark(#f7ecd2,#1b2756);
+--ink:light-dark(#1d1810,#f3ead6);--mute:light-dark(#5f5440,#b4ab98);--line:light-dark(#dcc89c,#2c3870);
+--lapis:light-dark(#1838a8,#7d96ff);--gold:light-dark(#a66f00,#f2b632);--red:light-dark(#c42a1c,#ff6b5b);
+--green:light-dark(#1f7a3a,#5fd384);--blue:light-dark(#1d5fc2,#6fa8ff);--violet:light-dark(#7a3bb8,#c49bff);--teal:light-dark(#0e7f8c,#4fd0dc);
+--band:#12307f;--band2:#0b2160}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:30}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,30px)}
+h3{font-size:20px}
+p{margin:0 0 .6em}
+a{color:var(--lapis)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--band);color:#fff;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-top:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.brand b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:26px;letter-spacing:.02em;color:#ffd166}
+.brand span{font-size:14px;opacity:.85;line-height:1.2}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:7px 14px;font-size:14px;font-weight:700;min-height:36px}
+.lang button[aria-pressed=true]{background:#ffd166;color:#12307f}
+nav.tabs{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:#dfe6ff;text-decoration:none;padding:9px 14px 11px;font-size:15px;font-weight:500;border-radius:10px 10px 0 0;white-space:nowrap}
+nav.tabs a:hover{background:rgba(255,255,255,.08)}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin-top:10px}
+.note{font-size:13px;color:var(--mute)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:22px}
+.fig1{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fig1 b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:28px;color:var(--lapis);line-height:1.1;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.dayctl{position:relative}
+.dayrow{display:flex;align-items:center;gap:10px}
+.dayrow button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:22px;font-weight:700}
+.daybig{flex:1;text-align:center}
+.daybig b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;color:var(--red);line-height:1}
+.daybig span{font-size:14px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4px}
+.ev{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.ev i{flex:none;width:11px;height:11px;border-radius:3px;background:var(--c);transform:translateY(1px)}
+.ev em{font-style:normal;color:var(--mute);margin-left:auto;white-space:nowrap;font-size:14px}
+.sub{font-weight:700;font-size:14px;margin:14px 0 2px;color:var(--mute)}
+.tlwrap{margin-top:24px;padding:16px 16px 10px}
+.tlhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.scroll{overflow-x:auto}
+.tl{position:relative;min-width:720px;--lw:178px}
+.tl-row{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.tl-lab{font-size:14px;font-weight:500;padding-right:10px;line-height:1.25}
+.tl-trk{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),var(--line) calc(12.5% - 1px) 12.5%)}
+.sp{position:absolute;top:6px;height:18px;border-radius:5px;background:var(--c);color:#fff;font-size:12px;font-weight:700;line-height:18px;padding-left:6px;overflow:hidden;white-space:nowrap}
+.pt{position:absolute;top:8px;width:13px;height:13px;margin-left:-6.5px;transform:rotate(45deg);background:var(--c);border:2px solid var(--panel);box-sizing:content-box}
+.tl-wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mute);font-weight:700}
+.tl-wk div{padding:2px 0 6px 6px;border-left:1px solid var(--line)}
+.tl-wk div.cur{color:var(--red)}
+.tl-now{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:calc(var(--lw) + (100% - var(--lw)) * var(--p));pointer-events:none}
+.tl-now::before{content:attr(data-d);position:absolute;top:-2px;left:4px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:0 5px;border-radius:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bl{margin:6px 0 0;padding-left:1.1em}
+.bl li{margin:3px 0}
+.bl li::marker{color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile:hover{border-color:var(--lapis)}
+.tile b{display:block;font-size:17px;color:var(--lapis)}
+.tile span{font-size:14px;color:var(--mute)}
+.warn{background:color-mix(in srgb,var(--red) 10%,var(--panel));border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.warn h3{color:var(--red)}
+.pagehead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.week{display:flex;flex-direction:column;gap:2px}
+.week.cur{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 30%,transparent)}
+.week h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.week h3 small{font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--mute);font-weight:500}
+.item{padding:9px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item b{display:flex;gap:8px;align-items:center;font-size:16px}
+.item b i{flex:none;width:11px;height:11px;border-radius:3px;background:var(--c)}
+.item b em{font-style:normal;margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap;font-weight:500}
+.item p{margin:2px 0 0 19px;font-size:15px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.flag{font-size:13px;color:var(--red);font-weight:700}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:16px}
+.check input{width:22px;height:22px;accent-color:var(--green);flex:none;margin:1px 0 0}
+.check:has(input:checked) span{color:var(--mute);text-decoration:line-through}
+.prog{height:10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.prog div{height:100%;background:var(--green);transition:width .2s}
+.pri{display:grid;grid-template-columns:auto minmax(0,1fr) 92px;gap:8px 12px;align-items:center;font-size:15px}
+.pri .mtr{height:10px;border-radius:99px;background:var(--panel2)}
+.pri .mtr div{height:100%;border-radius:99px;background:var(--c)}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lapis);color:#fff;font-weight:700;font-size:14px;flex:none}
+.sec h3{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
+.flow i{font-style:normal;color:var(--gold);font-weight:700}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:20px;align-items:start}
+.map{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-width:560px;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.cell{aspect-ratio:1;padding:12%;background:var(--z)}
+.cell button{width:100%;height:100%;border:1px solid rgba(0,0,0,.35);border-radius:5px;background:var(--c);color:var(--t,#fff);font-weight:700;font-size:13px;padding:0;transition:opacity .15s,transform .15s}
+.cell button:hover,.cell button:focus-visible{transform:scale(1.12);outline:2px solid var(--ink)}
+.map.filt .cell button{opacity:.15}
+.map.filt .cell button.on{opacity:1}
+.cap{position:absolute;left:50%;top:50%;width:6.5%;aspect-ratio:1;transform:translate(-50%,-50%);background:#b3262e;color:#fff;border:2px solid #fff;border-radius:8px;font-family:"Black Han Sans",sans-serif;font-size:22px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.legend button{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.legend button i{width:12px;height:12px;border-radius:3px;background:var(--c);border:1px solid rgba(0,0,0,.3)}
+.legend button[aria-pressed=true]{border-color:var(--ink);background:var(--panel2);font-weight:700}
+.insp{position:sticky;top:120px}
+.insp h3{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tcard{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px}
+.tico{width:56px;height:56px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:#fff;font-family:"Black Han Sans",sans-serif;font-size:22px;grid-row:span 3}
+.tcard h3{font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.labctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.lvl{font-family:"Black Han Sans",sans-serif;font-size:44px;color:var(--lapis);line-height:1}
+.stars{font-size:24px;color:var(--gold);letter-spacing:2px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card.lock{opacity:.5}
+.card header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card h4{margin:0;font-size:17px;flex:1 1 auto}
+.card small{display:block;color:var(--mute);font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.role{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.plan{border-top:1px solid var(--line);padding:12px 0}
+.plan:first-of-type{border-top:0;padding-top:4px}
+.plan h4{margin:0;font-size:17px}
+.plan .bl{font-size:15px}
+.colhead{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.colhead i{width:16px;height:16px;border-radius:4px;background:var(--c)}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:900px){.hgrid,.mapwrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.insp{position:static}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.brand span{display:none}table{font-size:13px}th,td{padding:6px 4px}.tl{--lw:130px}.pri{grid-template-columns:auto minmax(0,1fr) 60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home">
+      <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 32 6v12c0 9-6.5 15.5-15 19C8.5 33.5 2 27 2 18V6z" fill="#ffd166"/><path d="M17 5 28 9v9c0 7-4.8 12-11 15-6.2-3-11-8-11-15V9z" fill="#12307f"/><path d="M9 24 17 10l8 14z" fill="#ffd166"/><path d="M13 24l4-7 4 7z" fill="#12307f"/></svg>
+      <b>D2J</b><span id="brandsub">Season 7 · Golden Realm</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="ko" aria-pressed="false">한국어</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" id="nav" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let L=load('d2j-lang','ko');
+let DAY=load('d2j-day',1);
+let LAB=load('d2j-lab',6);
+let CF='all';
+let MF=null;
+const T=a=>Array.isArray(a)?(L==='en'?a[0]:a[1]):a;
+const UL=a=>'<ul class="bl">'+T(a).split('|').map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const WD=[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['월','화','수','목','금','토','일']];
+
+const TABS=[['home',['Overview','개요']],['schedule',['8-Week Schedule','8주 일정']],['start',['Day 1 & Start','시작 가이드']],['map',['Map','지도']],['temples',['Temples & Skills','신전·연맹 스킬']],['lab',['Combat Lab','전투 연구소']],['tactics',['Combat Plans','전투 운용']],['more',['Greening & More','녹화·기타']]];
+
+/* ---------- season events ---------- */
+const EV=[
+ {id:'purge',n:['Purge Action','숙청 작전'],c:'var(--green)',sp:[[1,7]]},
+ {id:'dig',n:['Stronghold (Digsite) Conquest','거점(발굴지) 점령전'],c:'var(--gold)',sp:[[1,14]]},
+ {id:'merit',n:['War Merit Shop','전공 상점'],c:'var(--gold)',sp:[[1,56,['Open all season','시즌 내내']]]},
+ {id:'green',n:['Greening (Oasis)','녹화 (오아시스)'],c:'var(--green)',sp:[[1,28,['Phase 1','1단계']],[29,56,['Phase 2','2단계']]]},
+ {id:'ge',n:['Global Expedition','글로벌 원정'],c:'var(--teal)',sp:[[4,17,'P1'],[18,31,'P2'],[32,49,'P3']]},
+ {id:'hero',n:['Hero Awakening','영웅 각성'],c:'var(--violet)',pt:[[1,['1st hero pick','첫 영웅 선택']],[15,['2nd hero available','두 번째 영웅']],[29,['Final hero pick','마지막 영웅 선택']]]},
+ {id:'city',n:['City Clash','도시 쟁탈전'],c:'var(--red)',pt:[[3,'Lv1'],[6,'Lv2'],[10,'Lv3'],[13,'Lv4'],[17,'Lv5'],[20,'Lv6']]},
+ {id:'rotd',n:['Return of the Dead','망자의 귀환'],c:'var(--green)',pt:[[9,['Attack 1','1차 공격']],[12,['Attack 2','2차 공격']],[16,['Attack 3','3차 공격']],[19,['Attack 4','4차 공격']],[23,['Attack 5','5차 공격']],[26,['Attack 6 (last)','6차 공격 (마지막)']]]},
+ {id:'trade',n:['Trade Posts','무역소'],c:'var(--violet)',pt:[[14,['Lv1–2 open','Lv1–2 개방']],[18,['Lv3–4 open','Lv3–4 개방']],[21,'Lv1–2'],[25,'Lv3–4'],[28,'Lv1–2'],[32,'Lv3–4'],[35,'Lv1–2'],[39,'Lv3–4'],[42,'Lv1–2'],[46,['Lv3–4 (last)','Lv3–4 (마지막)']]]},
+ {id:'temple',n:['Temple Conquest','신전 정복전'],c:'var(--lapis)',pt:[[15,['Lv1 opens','Lv1 개방']],[22,['Lv1–2 open','Lv1–2 개방']],[29,['Lv1–3 open','Lv1–3 개방']],[36,['Lv1–4 open (final week)','Lv1–4 개방 (마지막 주)']]]},
+ {id:'worm',n:['Worm Slayer','웜 슬레이어'],c:'var(--gold)',sp:[[15,49,['5 weeks','5주간']]]},
+ {id:'faction',n:['Faction Awards / Duel','진영 선택·결투'],c:'var(--red)',sp:[[15,21,['Choose','선택']]],pt:[[49,['Faction Duel: final showdown','진영 결투: 최종전']]]},
+ {id:'gold',n:['Goldust Conquest','금가루 정복전'],c:'var(--red)',pt:[[24,['Wed 12:00 ST','수 12:00 서버']],[27,['Sat 12:00 ST','토 12:00 서버']],[31,['Wed 12:00 ST','수 12:00 서버']],[34,['Sat 12:00 ST (image says D33)','토 12:00 서버 (이미지엔 D33)']],[38,['Wed 12:00 ST','수 12:00 서버']],[41,['Sat 12:00 ST','토 12:00 서버']],[45,['Wed 12:00 ST','수 12:00 서버']],[48,['Sat 12:00 ST','토 12:00 서버']]]},
+ {id:'capitol',n:['Capitol Conquest','수도 정복전'],c:'var(--red)',pt:[[28,['Sunday of week 4','4주차 일요일']]]},
+ {id:'final',n:['Rankings & Rewards','순위 확정·보상'],c:'var(--gold)',sp:[[50,56,'W8']]}
+];
+const EVM=Object.fromEntries(EV.map(e=>[e.id,e]));
+const pct=d=>((d-1)/56*100).toFixed(3)+'%';
+
+function timeline(){
+ const wk=Math.ceil(DAY/7);
+ let h='<div class="tl" id="tl"><div class="tl-row" style="border-top:0"><div></div><div class="tl-wk">';
+ for(let w=1;w<=8;w++)h+=`<div class="${w===wk?'cur':''}">W${w} · D${w*7-6}–${w*7}</div>`;
+ h+='</div></div>';
+ EV.forEach(e=>{
+  h+=`<div class="tl-row" style="--c:${e.c}"><div class="tl-lab">${T(e.n)}</div><div class="tl-trk">`;
+  (e.sp||[]).forEach(s=>{h+=`<div class="sp" style="left:${pct(s[0])};width:${((s[1]-s[0]+1)/56*100).toFixed(3)}%" title="${T(e.n)} D${s[0]}–${s[1]}">${s[2]?T(s[2]):''}</div>`});
+  (e.pt||[]).forEach(p=>{h+=`<div class="pt" style="left:${((p[0]-.5)/56*100).toFixed(3)}%" title="D${p[0]} · ${T(e.n)} · ${T(p[1])}"></div>`});
+  h+='</div></div>';
+ });
+ h+=`<div class="tl-now" id="now" data-d="D${DAY}" style="--p:${(DAY-.5)/56}"></div></div>`;
+ return h;
+}
+function onDay(d){
+ const now=[],next=[];
+ EV.forEach(e=>{
+  (e.sp||[]).forEach(s=>{if(d>=s[0]&&d<=s[1])now.push([e,`D${s[0]}–${s[1]}`+(s[2]?' · '+T(s[2]):'')])});
+  (e.pt||[]).forEach(p=>{if(p[0]===d)now.unshift([e,T(p[1]),1]);else if(p[0]>d&&p[0]<=d+7)next.push([p[0],e,T(p[1])])});
+ });
+ next.sort((a,b)=>a[0]-b[0]);
+ let h=`<p class="sub">${T(['Happening today','오늘 진행'])}</p>`;
+ h+=now.map(([e,t,hot])=>`<div class="ev" style="--c:${e.c}"><i></i><span>${hot?'<b>'+T(e.n)+'</b>':T(e.n)}</span><em>${t}</em></div>`).join('');
+ h+=`<p class="sub">${T(['Next 7 days','다음 7일'])}</p>`;
+ h+=next.length?next.map(([dd,e,t])=>`<div class="ev" style="--c:${e.c}"><i></i><span><b>D${dd}</b> ${T(e.n)}</span><em>${t}</em></div>`).join(''):`<p class="note">${T(['No scheduled events.','예정된 이벤트 없음.'])}</p>`;
+ return h;
+}
+function dayMeta(d){return `${T(['Week','주차'])==='주차'?Math.ceil(d/7)+'주차':'Week '+Math.ceil(d/7)} · ${WD[L==='en'?0:1][(d-1)%7]}`}
+function setDay(d){
+ DAY=Math.max(1,Math.min(56,d));save('d2j-day',DAY);
+ const n=$('#now');if(n){n.style.setProperty('--p',(DAY-.5)/56);n.dataset.d='D'+DAY}
+ const r=$('#day');if(r&&+r.value!==DAY)r.value=DAY;
+ if($('#dnum'))$('#dnum').textContent='D'+DAY;
+ if($('#dmeta'))$('#dmeta').textContent=dayMeta(DAY);
+ if($('#today'))$('#today').innerHTML=onDay(DAY);
+ const wk=Math.ceil(DAY/7);
+ document.querySelectorAll('.tl-wk div').forEach((el,i)=>el.classList.toggle('cur',i+1===wk));
+}
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>`
+<section class="band"><div class="wrap">
+ <div class="hgrid">
+  <div>
+   <h1>${T(['D2J Season 7 war room','D2J 시즌 7 작전 본부'])}</h1>
+   <p class="lede">${T(['Everything our alliance needs for Last War Season 7, Return to the Golden Realm: the 8-week schedule, Day 1 priorities, the map, temple skills and Combat Lab plans, in one place.','라스트 워 시즌 7 「황금의 땅으로의 귀환」 대비 자료를 한곳에 모았습니다. 8주 일정, 1일차 우선순위, 지도, 신전 스킬, 전투 연구소 계획까지 확인하세요.'])}</p>
+   <div class="figs">
+    <div class="fig1"><b>8${T([' weeks','주'])}</b><span>${T(['Season length, 56 days','시즌 기간 56일'])}</span></div>
+    <div class="fig1"><b>144</b><span>${T(['Buildings on a 12×12 grid','12×12 격자 건물 수'])}</span></div>
+    <div class="fig1"><b>8 · 8 · 3</b><span>${T(['Hold caps: cities, strongholds, temples','보유 상한: 도시·거점·신전'])}</span></div>
+    <div class="fig1"><b>+10%</b><span>${T(['March speed for the Capitol holder','수도 점령 시 행군 속도'])}</span></div>
+   </div>
+  </div>
+  <div class="panel dayctl">
+   <div class="dayrow">
+    <button data-act="dm" aria-label="Previous day">−</button>
+    <div class="daybig"><b id="dnum">D${DAY}</b><span id="dmeta">${dayMeta(DAY)}</span></div>
+    <button data-act="dp" aria-label="Next day">+</button>
+   </div>
+   <label class="note" for="day">${T(['Set today\'s season day','오늘이 시즌 며칠째인지 선택'])}</label>
+   <input type="range" id="day" min="1" max="56" value="${DAY}">
+   <div id="today">${onDay(DAY)}</div>
+  </div>
+ </div>
+ <div class="panel tlwrap">
+  <div class="tlhead"><h2>${T(['56-day operations chart','56일 작전 일정표'])}</h2><span class="note">${T(['Bars run for days, diamonds are single-day events. Hover for details. Day 1 is a Monday.','막대는 기간, 마름모는 하루 이벤트. 마우스를 올리면 상세. 1일차 = 월요일.'])}</span></div>
+  <div class="scroll">${timeline()}</div>
+ </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+ <div class="panel warn"><h3>${T(['Alliance rules','연맹 규칙'])}</h3>${UL(['Always follow R4/R5 instructions.|<b>Do NOT</b> kill a digsite boss without R4 instructions.|<b>Do NOT</b> enter a digsite without R4 approval.|Switch to Engineer only if leadership approves.|Check alliance markers and chat for the teleport location often.|Day 1: boost seasonal resource production and Curse Resistance, not combat power.','항상 R4/R5 지시를 따르세요.|R4 지시 없이 발굴지 보스를 <b>잡지 마세요</b>.|R4 승인 없이 발굴지에 <b>들어가지 마세요</b>.|엔지니어 전환은 운영진 승인 후에만.|연맹 마커와 채팅의 텔레포트 위치를 자주 확인하세요.|1일차: 전투력보다 시즌 자원 생산과 저주 저항(Curse Resistance)에 집중.'])}</div>
+ <div class="tiles">${TABS.slice(1).map(([id,n])=>`<a class="tile" href="#${id}"><b>${T(n)}</b><span>${T(TILE[id])}</span></a>`).join('')}</div>
+</div></section>`;
+const TILE={schedule:['Week-by-week events, days 1–56','주차별 이벤트, 1~56일'],start:['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서'],map:['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한'],temples:['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일'],lab:['All 30 plans with your lab level','연구소 레벨별 계획 30종'],tactics:['Attack, defense and support roles','공격·방어·지원 역할 운용'],more:['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']};
+
+/* ---------- schedule ---------- */
+const W=[
+ [['purge','D1–7',['Build resistance and climb the ranks for first bloods.','저항을 올리고 순위를 올려 퍼스트 블러드 보상을 노리세요.']],['dig','D1–14',['Use your resistance to occupy digging sites and climb the ranks. Alliance Center expected to open on Day 2.','저항으로 발굴지를 점령하고 순위를 올리세요. 동맹 센터는 2일차 개방 예정.']],['city','D3 · D6',['Day 3: Lv1 cities open. Day 6: Lv2 cities open.','3일차 Lv1 도시, 6일차 Lv2 도시 개방.']],['merit','D1–56',['War Merit Shop opens and lasts the entire 8 weeks.','전공 상점 개방, 8주 내내 유지.']],['hero','W1',['Pick your first hero to awaken: Carlie, McGregor or Murphy.','첫 각성 영웅 선택: 칼리(Carlie), 맥그리거(McGregor), 머피(Murphy).']],['ge','D4–17',['Phase 1 active.','1단계 진행.']]],
+ [['dig','D8–14',['Stronghold Conquest continues: occupy digging sites, climb the ranks.','거점 점령전 계속: 발굴지 점령, 순위 경쟁.']],['rotd','D9 · D12',['Defend the Alliance Center against mummy attacks. Day 9: 1st attack. Day 12: 2nd attack.','미라의 공격으로부터 동맹 센터 방어. 9일차 1차, 12일차 2차.']],['city','D10 · D13',['Day 10: Lv3 cities open. Day 13: Lv4 cities open.','10일차 Lv3, 13일차 Lv4 도시 개방.']],['trade','D14',['Lv1 & 2 trade posts open.','Lv1·2 무역소 개방.']]],
+ [['worm','D15–49',['Kill sandworms and complete missions for rewards. Lasts 5 weeks.','샌드웜 처치·미션 완료로 보상. 5주간 진행.']],['temple','D15',['Lv1 temples open. Win temples to gain alliance skills.','Lv1 신전 개방. 신전을 점령해 연맹 스킬 획득.']],['rotd','D16 · D19',['3rd attack on Day 16, 4th attack on Day 19.','16일차 3차, 19일차 4차 공격.']],['city','D17 · D20',['Day 17: Lv5 cities open. Day 20: Lv6 cities open.','17일차 Lv5, 20일차 Lv6 도시 개방.']],['trade','D18 · D21',['Day 18: Lv3 & 4 trade posts open. Day 21: Lv1 & 2 contest.','18일차 Lv3·4 개방, 21일차 Lv1·2 쟁탈.']],['hero','W3',['Second hero available for awakening.','두 번째 영웅 각성 가능.']],['ge','D18–31',['Phase 2.','2단계.']],['faction','W3',['Choose your faction and duel for invasion rights to gain control of Gold Dust.','진영을 선택하고 침공권을 걸고 결투해 금가루 지배권을 얻으세요.']]],
+ [['temple','D22',['Lv1 & 2 temples open.','Lv1·2 신전 개방.']],['rotd','D23 · D26',['5th attack on Day 23, 6th attack on Day 26. Final week.','23일차 5차, 26일차 6차 공격. 마지막 주.']],['gold','D24 · D27',['Every Wednesday and Saturday, 12:00 server time. Factions switch between attacking and defending; the attacking faction declares war on a defending faction\'s Alliance Center. Win battles to secure Goldust.','매주 수·토 서버 시간 12:00. 진영이 공격·수비를 번갈아 맡고, 공격 진영이 수비 진영의 동맹 센터에 선전포고. 승리해 금가루 확보.']],['trade','D25 · D28',['Day 25: Lv3 & 4 contest. Day 28: Lv1 & 2 contest.','25일차 Lv3·4, 28일차 Lv1·2 쟁탈.']],['capitol','D28',['Capitol Conquest on Sunday of week 4.','4주차 일요일 수도 정복전.']],['worm','W4',['Worm Slayer continues.','웜 슬레이어 계속.']]],
+ [['temple','D29',['Lv1–3 temples open.','Lv1~3 신전 개방.']],['gold','D31 · D34',['Wednesday and Saturday. The source image lists Day 33; the Wed/Sat pattern points to Day 34. Confirm in-game.','수·토 진행. 원본 이미지엔 33일차로 적혀 있지만 수·토 규칙상 34일차가 맞아 보입니다. 인게임 확인.']],['trade','D32 · D35',['Day 32: Lv3 & 4 contest. Day 35: Lv1 & 2 contest.','32일차 Lv3·4, 35일차 Lv1·2 쟁탈.']],['ge','D32–49',['Phase 3.','3단계.']],['hero','W5',['Pick your final hero to awaken.','마지막 각성 영웅 선택.']],['green','W5',['Greening Phase 2 starts: progress region by region toward the Capitol.','녹화 2단계 시작: 지역 레벨을 올리며 수도까지 진행.']],['worm','W5',['Worm Slayer continues.','웜 슬레이어 계속.']]],
+ [['temple','D36',['Lv1–4 temples open. Final week of Temple Conquest.','Lv1~4 신전 개방. 신전 정복전 마지막 주.']],['gold','D38 · D41',['Wednesday and Saturday Goldust battles.','수·토 금가루 전투.']],['trade','D39 · D42',['Day 39: Lv3 & 4 contest. Day 42: Lv1 & 2 contest.','39일차 Lv3·4, 42일차 Lv1·2 쟁탈.']],['worm','W6',['Worm Slayer continues.','웜 슬레이어 계속.']]],
+ [['gold','D45 · D48',['Last Goldust battles of the season.','시즌 마지막 금가루 전투.']],['trade','D46',['Lv3 & 4 contest. Final trade post day.','Lv3·4 쟁탈. 무역소 마지막 날.']],['faction','D49',['Faction Duel: the final showdown.','진영 결투: 최종 결전.']],['ge','D49',['Global Expedition ends.','글로벌 원정 종료.']],['worm','W7',['Worm Slayer final week.','웜 슬레이어 마지막 주.']]],
+ [['merit','W8',['War Merit Shop ends this week. Spend your merits.','전공 상점이 이번 주 종료. 전공을 모두 사용하세요.']],['final','W8',['Rankings are finalized and rewards distributed.','순위 확정 및 보상 지급.']]]
+];
+V.schedule=()=>{
+ const wk=Math.ceil(DAY/7);
+ return `<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['8-week schedule','8주 일정'])}</h1><p class="lede">${T(['Week by week, as published by community guides. Your current week (set on Overview) is outlined in red.','커뮤니티 가이드 기준 주차별 일정입니다. 개요에서 설정한 현재 주차는 빨간 테두리로 표시됩니다.'])}</p></div><a class="tag" href="#home">${T(['Current: ','현재: '])}D${DAY} · W${wk}</a></div>
+ <div class="grid2">${W.map((items,i)=>`<article class="panel week ${i+1===wk?'cur':''}"><h3>${T(['Week ','주차 '])==='주차 '?(i+1)+'주차':'Week '+(i+1)} <small>D${i*7+1}–${i*7+7}</small></h3>${items.map(([id,dd,tx])=>`<div class="item" style="--c:${EVM[id].c}"><b><i></i>${T(EVM[id].n)}<em>${dd}</em></b><p>${T(tx)}</p></div>`).join('')}</article>`).join('')}</div>
+ </div></section>`;
+};
+
+/* ---------- start ---------- */
+const CHECK=[['Claim in-game mail rewards (including the Battle Pass voucher).','인게임 우편 보상 수령 (배틀패스 교환권 포함).'],['Teleport to the alliance location.','연맹 위치로 텔레포트.'],['Switch to Engineer and set your season skills (if approved).','엔지니어로 전환하고 시즌 스킬 설정 (승인 시).'],['Upgrade the Blessing Fountain to Lv10.','축복의 샘(Blessing Fountain) Lv10까지 업그레이드.'],['Upgrade the Curse Research Lab.','저주 연구소(Curse Research Lab) 업그레이드.'],['Upgrade the Protector\'s Field.','수호자 필드(Protector\'s Field) 업그레이드.'],['Build and upgrade the Combat Lab.','전투 연구소(Combat Lab) 건설·업그레이드.'],['Activate your Combat Plan.','전투 계획 발동.'],['Claim First Kill rewards.','첫 처치(First Kill) 보상 수령.'],['Join or start Elite Rallies.','엘리트 집결 참여 또는 개설.'],['Capture a Stronghold.','거점 점령.'],['Keep upgrading seasonal buildings.','시즌 건물 계속 업그레이드.']];
+let CK=load('d2j-check',[]);
+const PRI=[['Blessing Fountain','축복의 샘',5,'var(--green)',['Very high','매우 높음']],['Curse Research Lab','저주 연구소',5,'var(--green)',['Very high','매우 높음']],['Combat Lab','전투 연구소',4,'var(--gold)',['High','높음']],["Protector's Field",'수호자 필드',3,'var(--gold)',['Medium','보통']],['Regular base buildings','일반 기지 건물',1,'var(--red)',['Low','낮음']]];
+const sec=(n,t,b)=>`<div class="panel sec"><h3><span class="num">${n}</span>${T(t)}</h3>${b}</div>`;
+V.start=()=>{
+ const done=CHECK.filter((_,i)=>CK[i]).length;
+ return `<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['Day 1 and season start','1일차·시즌 시작 가이드'])}</h1><p class="lede">${T(['Main goal: boost seasonal resource production and Curse Resistance fast. A fast start sets up every following week.','핵심 목표: 시즌 자원 생산과 저주 저항을 빠르게 올리기. 초반 속도가 이후 모든 주차를 좌우합니다.'])}</p></div></div>
+ <div class="hgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div class="panel"><h2>${T(['Day 1 checklist','1일차 체크리스트'])}</h2>
+   <div class="prog"><div id="pbar" style="width:${done/CHECK.length*100}%"></div></div><p class="note" id="pcount">${done} / ${CHECK.length} ${T(['done · saved on this device','완료 · 이 기기에 저장'])}</p>
+   ${CHECK.map((c,i)=>`<label class="check"><input type="checkbox" data-ck="${i}" ${CK[i]?'checked':''}><span>${T(c)}</span></label>`).join('')}
+   <button class="tag" data-act="ckreset" style="margin-top:10px;min-height:34px">${T(['Reset checklist','체크리스트 초기화'])}</button>
+  </div>
+  <div style="display:grid;gap:18px">
+   <div class="panel"><h2>${T(['Speed-up priority','가속 사용 우선순위'])}</h2><div class="pri" style="margin-top:12px">${PRI.map((p,i)=>`<span class="num">${i+1}</span><span>${L==='en'?p[0]:p[1]}</span><span style="--c:${p[3]}"><div class="mtr"><div style="width:${p[2]*20}%"></div></div><span class="note">${T(p[4])}</span></span>`).join('')}</div><p class="note" style="margin-top:10px">${T(["Don't burn every speed-up, but get seasonal resource production up as soon as possible.",'가속을 낭비하지는 말되, 시즌 자원 생산은 최대한 빨리 올리세요.'])}</p></div>
+   <div class="panel"><h3>${T(['Season resource flow','시즌 자원 흐름'])}</h3><div class="flow"><span>${T(['Mithril','미스릴'])}</span><i>→</i><span>${T(['Blessing Fountains','축복의 샘'])}</span><i>→</i><span>${T(['Sacred Water','성수'])}</span><i>→</i><span>${T(['Curse Research Lab','저주 연구소'])}</span></div>${UL(['Earn Mithril from seasonal tasks (strongholds produce it) and spend it on fountains.|Fountains produce Sacred Water; the lab turns it into seasonal resistance.|After a profession reset, max the Seasonal Skill first, then use Double Exchange to turn excess Mithril into Sacred Water.|Turn off “Shake to Collect” to avoid accidental collection.','시즌 임무(거점 생산)로 미스릴을 얻어 샘 업그레이드에 사용.|샘이 성수를 생산하고, 연구소에서 성수로 시즌 저항을 올림.|직업 초기화 후 시즌 스킬을 먼저 최대로, 그다음 더블 교환으로 남는 미스릴을 성수로 전환.|실수 방지를 위해 “흔들어서 수집”은 꺼 두세요.'])}</div>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  ${sec(1,['Right after reset','리셋 직후'],UL(['Claim mail rewards and the Battle Pass voucher.|Claim Profession rewards.|Check alliance chat for the teleport location.|Switch to Engineer (if approved by leadership).|Set up seasonal Profession skills.|Activate available seasonal bonuses.','우편 보상·배틀패스 교환권 수령.|직업 보상 수령.|연맹 채팅에서 텔레포트 위치 확인.|엔지니어 전환 (운영진 승인 시).|시즌 직업 스킬 설정.|사용 가능한 시즌 보너스 활성화.']))}
+  ${sec(2,['Building upgrade order','건물 업그레이드 순서'],UL(['<b>Blessing Fountain</b>: produces Sacred Water. First fountain to Lv10 to unlock more fountains. Top priority.|<b>Curse Research Lab</b>: upgrade continuously. Higher resistance lets you beat stronger monsters. Lv20 matters for faction rewards.|<b>Protector\'s Field</b>: more Desert Protectors. Save them for important battles.|<b>Combat Lab</b>: build on Day 1. Lv3 Targeted Swap, Lv6 Support plans, Lv11 Attack plans. Careful with Quick Select when dismantling cards.','<b>축복의 샘</b>: 성수 생산. 첫 샘 Lv10 달성 시 추가 샘 해금. 최우선.|<b>저주 연구소</b>: 꾸준히 업그레이드. 저항이 높을수록 강한 몬스터 처치 가능. 진영 보상에 Lv20이 중요.|<b>수호자 필드</b>: 사막 수호자 수 증가. 중요한 전투에 아껴 두세요.|<b>전투 연구소</b>: 1일차 건설. Lv3 지정 교체, Lv6 지원 계획, Lv11 공격 계획. 카드 분해 시 빠른 선택 주의.']))}
+  ${sec(3,['Profession','직업'],UL(['Engineer is recommended for the first two weeks (if approved).|Priority skills: seasonal resource production, building time reduction, Curse Resistance, seasonal progression bonuses.|Consider switching to War Leader before major PvP battles.','첫 2주는 엔지니어 추천 (승인 시).|우선 스킬: 시즌 자원 생산, 건설 시간 단축, 저주 저항 증가, 시즌 진행 보너스.|큰 PvP 전투 전에는 전쟁 지도자(War Leader) 전환 고려.']))}
+  ${sec(4,['Combat Plan & Tactic Cards','전투 계획·전술 카드'],UL(['Priorities: Curse Resistance, monster damage bonuses, march speed.|Save your Desert Protectors.|PvP bonuses are secondary for now.|Some purple Tactic Cards help in World Boss, PvE and PvP. Unsure? Ask in alliance chat.','우선: 저주 저항, 몬스터 피해 보너스, 행군 속도.|사막 수호자는 아껴 두세요.|PvP 보너스는 당분간 후순위.|일부 보라색 전술 카드는 월드 보스·PvE·PvP에 유용. 모르면 연맹 채팅에 질문.']))}
+  ${sec(5,['Monsters & stamina','몬스터·체력'],UL(['Claim First Kill rewards.|Move to higher-level monsters as resistance rises.|Join Elite Rallies.|Hunt monsters around Strongholds for Profession EXP.|Collect War Merit.|Don\'t waste Desert Protectors on regular zombies.|Use stamina mainly for seasonal progression.|Doom Walker: reach Lv190+ for the max daily seasonal resource reward on your first kill.','첫 처치 보상 수령.|저항이 오르면 더 높은 레벨 몬스터로 이동.|엘리트 집결 참여.|거점 주변 몬스터 사냥으로 직업 경험치 획득.|전공(War Merit) 수집.|일반 좀비에 사막 수호자 낭비 금지.|체력은 시즌 진행 위주로 사용.|둠 워커: Lv190 이상이면 첫 처치 시 일일 시즌 자원 보상 최대.']))}
+  ${sec(6,['Strongholds & digsites','거점·발굴지'],UL(['The alliance can capture 2 Strongholds per day and hold up to 8.|The first Stronghold captured must be Lv1.|Move early once your resistance is high enough.|Check alliance markers for digsite targets.|We may need to kill bosses with the strongest squads only. Follow instructions.|<b>Do NOT</b> kill a digsite boss or enter a digsite without R4 approval.','연맹은 하루 거점 2개 점령, 최대 8개 보유.|첫 점령 거점은 반드시 Lv1.|저항이 충분하면 빠르게 이동.|발굴지 목표는 연맹 마커 확인.|필요 시 최강 부대만 보스를 잡을 수 있으니 지시를 따르세요.|R4 승인 없이 발굴지 보스 처치·진입 <b>금지</b>.']))}
+  ${sec(7,['Blessing Fountains & pass','축복의 샘·시즌 패스'],UL(['Season Pass is recommended but optional.|5 fountains: 4 through progression + 1 from the Weekly Pass.|Upgrade each of the first 3 only enough to unlock the next.|Unlock all 4 default fountains before upgrading the Weekly Pass fountain. <b>Weekly Pass fountain last.</b>','시즌 패스는 추천하지만 선택.|샘 5개: 진행으로 4개 + 주간 패스 1개.|처음 3개는 다음 샘 해금에 필요한 만큼만 업그레이드.|기본 샘 4개를 모두 연 뒤 주간 패스 샘 업그레이드. <b>주간 패스 샘은 마지막.</b>']))}
+  ${sec(8,['Protector\'s Field','수호자 필드'],UL(['Upgrade to Lv10, then pause.|Upgrades past Lv10 need seasonal resources.|Max all seasonal resource buildings before going past Lv10.','Lv10까지 올린 뒤 멈춤.|Lv10 이후는 시즌 자원 필요.|시즌 자원 건물을 모두 최대로 올린 뒤 Lv10 이상 진행.']))}
+  ${sec(9,['Reminders & heroes','기타 알림·영웅'],UL(['Save Hero Return Tickets until the season starts.|Prioritize Seasonal Skills and Double Exchange.|Confirm your Win-Win partner.|Awakening heroes: Murphy, Carlie, McGregor. Awakening needs a Lv20 Exclusive Weapon. Focus on one hero.','영웅 복귀 티켓은 시즌 시작까지 보관.|시즌 스킬과 더블 교환 우선.|윈윈 파트너 확인.|각성 영웅: 머피, 칼리, 맥그리거. 각성에는 전용 무기 Lv20 필요. 한 명에 집중 추천.']))}
+ </div>
+ </div></section>`;
+};
+
+/* ---------- map ---------- */
+const G=['TP1 SST1 1 1 1 1 1 1 1 1 SST1 GC','SST1 TP1 ST1 2 2 2 2 2 2 ST1 GC SST1','1 ST1 TP2 FT2 3 3 3 3 TT2 LT3 ST1 1','1 2 FT2 TP3 4 4 4 4 IT3 TT2 2 1','1 2 3 4 TP4 5 5 MT4 4 3 2 1','1 2 3 4 5 6 6 5 4 3 2 1','1 2 3 4 5 6 6 5 4 3 2 1','1 2 3 4 MT4 5 5 TP4 4 3 2 1','1 2 TT2 IT3 4 4 4 4 TP3 FT2 2 1','1 ST1 LT3 TT2 3 3 3 3 FT2 TP2 ST1 1','SST1 GC ST1 2 2 2 2 2 2 ST1 TP1 SST1','GC SST1 1 1 1 1 1 1 1 1 SST1 TP1'].map(r=>r.split(' '));
+const CITYC=['#f3e3b3','#e8c66e','#d9a42a','#b97d12','#8a5a0c','#5a3a08'];
+const TMP={SST:{c:'#4b4f5c',n:['Starshimmer Temple','스타시머 신전'],sk:['Wormhole','웜홀'],lv:1,ct:8},ST:{c:'#8a4a1c',n:['Sandworm Temple','샌드웜 신전'],sk:['Sandworm Hive','샌드웜 둥지'],lv:1,ct:8},FT:{c:'#f0782a',n:['Fountain Temple','샘 신전'],sk:['Building Maintenance','건물 정비'],lv:2,ct:4},TT:{c:'#1fb0cf',n:['Tempest Temple','폭풍 신전'],sk:['Targeted Strike','표적 공격'],lv:2,ct:4},LT:{c:'#2448e0',n:['Lightning Temple','번개 신전'],sk:['Thunder Pulse','천둥 파동'],lv:3,ct:2},IT:{c:'#c24e14',n:['Inferno Temple','인페르노 신전'],sk:['Flame Storm','화염 폭풍'],lv:3,ct:2},MT:{c:'#f28fb0',n:['Moonlight Temple','달빛 신전'],sk:['Lunar Inversion','달의 역전'],lv:4,ct:2}};
+const BUFF=[7.5,7.5,15,15,25,20],CDAY=[3,6,10,13,17,20],TDAY=[[14,21,28,35,42],[18,25,32,39,46]];
+function kind(code){if(/^\d$/.test(code))return'city';if(code==='GC')return'gc';if(code.startsWith('TP'))return'tp';return'tmp'}
+function info(code){
+ const k=kind(code);
+ if(code==='CAP')return `<h3>${T(['Capitol · Lv7','수도 · Lv7'])}</h3><p>${T(['Center of the map. The holder gets +10% march speed. Its slot is separate from the city cap. Capitol Conquest is on Day 28.','지도 중앙. 점령 연맹은 행군 속도 +10%. 도시 보유 상한과 별도. 수도 정복전은 28일차.'])}</p><p class="note">${T(['Four Lv6 cities surround it.','Lv6 도시 4개가 둘러싸고 있습니다.'])}</p>`;
+ if(k==='city'){const n=+code;return `<h3>${T(['Lv'+n+' City','Lv'+n+' 도시'])}</h3><table><tr><td>${T(['Gold Dust / hour','금가루/시간'])}</td><td class="n">${n*100}</td></tr><tr><td>${T(['Buff','버프'])}</td><td class="n">${BUFF[n-1]}%</td></tr><tr><td>${T(['City Clash opens','쟁탈전 개방'])}</td><td class="n">D${CDAY[n-1]}</td></tr><tr><td>${T(['On the map','지도 내 수'])}</td><td class="n">${[32,24,16,16,8,4][n-1]}</td></tr></table><p class="note" style="margin-top:8px">${T(['Capturing a city greens the land around it (Greening phase 1). Alliance cap: 8 cities.','도시를 점령하면 주변 땅이 녹화됩니다(녹화 1단계). 연맹 보유 상한 8개.'])}</p>`}
+ if(k==='gc')return `<h3>${T(['Game Console','게임기'])}</h3><p>${T(['4 on the map, on the opposite corner diagonal from the trade posts. Cannot be alliance-owned; function not yet confirmed.','지도에 4개, 무역소와 반대 대각선 모서리. 연맹 소유 불가, 기능 미확인.'])}</p>`;
+ if(k==='tp'){const n=+code.slice(2);return `<h3>${T(['Lv'+n+' Trade Post','Lv'+n+' 무역소'])}</h3><p>${T(['Cannot be alliance-owned and does not produce resources. Contest days:','연맹 소유 불가, 자원 생산 없음. 쟁탈일:'])}</p><p><b>${TDAY[n<=2?0:1].map(d=>'D'+d).join(' · ')}</b></p><p class="note">${T(['10 trade posts sit on the top-left / bottom-right diagonal.','무역소 10개는 좌상–우하 대각선에 위치.'])}</p>`}
+ const t=TMP[code.replace(/\d/g,'')],s=SKILLS.find(x=>x.k===code.replace(/\d/g,''));
+ return `<h3>${T(t.n)}</h3><div class="meta"><span class="tag">${T(['Temple tier ','신전 등급 '])}Lv${t.lv}</span><span class="tag">×${t.ct}</span><span class="tag">${T(['Opens ','개방 '])}D${[15,22,29,36][t.lv-1]}</span></div><p style="margin-top:8px"><b>${T(t.sk)}</b> · ${T(['cooldown ','쿨타임 '])}${T(s.cd)}</p>${UL(s.d)}<p><a href="#temples">${T(['All temples →','신전 전체 보기 →'])}</a></p>`;
+}
+V.map=()=>{
+ let cells='';
+ G.forEach((row,i)=>row.forEach((code,j)=>{
+  const ring=Math.max(Math.abs(i-5.5),Math.abs(j-5.5)),zl=6-Math.floor(ring);
+  const k=kind(code);let c,t='#fff',f;
+  if(k==='city'){c=CITYC[+code-1];t=+code<=3?'#2a1d00':'#fff';f='c'+code}else if(k==='gc'){c='#47c93a';t='#0c2a08';f='gc'}else if(k==='tp'){c='#b54fd6';f='tp'}else{const b=code.replace(/\d/g,'');c=TMP[b].c;f='tmp';if(b==='MT')t='#3a0b1c'}
+  cells+=`<div class="cell" style="--z:color-mix(in srgb,var(--gold) ${zl*5}%,var(--panel))"><button data-cell="${code}" data-f="${f}" style="--c:${c};--t:${t}" aria-label="${code}">${code}</button></div>`;
+ }));
+ const LG=[['c1',CITYC[0],['City Lv1','도시 Lv1']],['c2',CITYC[1],['Lv2','Lv2']],['c3',CITYC[2],['Lv3','Lv3']],['c4',CITYC[3],['Lv4','Lv4']],['c5',CITYC[4],['Lv5','Lv5']],['c6',CITYC[5],['Lv6','Lv6']],['tmp','#2448e0',['Temples','신전']],['tp','#b54fd6',['Trade posts','무역소']],['gc','#47c93a',['Consoles','게임기']]];
+ return `<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['A 12×12 grid of 144 buildings around the Lv7 Capitol, with 180° point symmetry. Tap any building. Background shading shows the stronghold ring: levels rise from 1 at the edge to 6 at the center.','Lv7 수도를 중심으로 건물 144개가 12×12 격자에 배치되어 있고, 180° 점대칭입니다. 건물을 눌러 보세요. 배경 음영은 거점 링으로, 가장자리 Lv1에서 중앙 Lv6으로 올라갑니다.'])}</p></div></div>
+ <div class="mapwrap">
+  <div><div class="scroll"><div class="map" id="map">${cells}<button class="cap" data-cell="CAP" aria-label="Capitol">7</button></div></div>
+   <div class="legend" id="legend">${LG.map(([f,c,n])=>`<button data-mf="${f}" aria-pressed="${MF===f}" style="--c:${c}"><i></i>${T(n)}</button>`).join('')}</div>
+   <p class="note" style="margin-top:6px">${T(['Codes: SST Starshimmer, ST Sandworm, FT Fountain, TT Tempest, LT Lightning, IT Inferno, MT Moonlight, TP Trade Post, GC Game Console. The number is the level.','약어: SST 스타시머, ST 샌드웜, FT 샘, TT 폭풍, LT 번개, IT 인페르노, MT 달빛, TP 무역소, GC 게임기. 숫자는 레벨.'])}</p></div>
+  <div class="panel insp" id="insp">${info('CAP')}</div>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>${T(['Cities → Gold Dust','도시 → 금가루'])}</h3><div class="scroll"><table><tr><th>Lv</th><th class="n">${T(['Count','수'])}</th><th class="n">${T(['Per hour','시간당'])}</th><th class="n">${T(['Buff','버프'])}</th><th class="n">${T(['Opens','개방'])}</th></tr>${[1,2,3,4,5,6].map(n=>`<tr><td>Lv${n}</td><td class="n">${[32,24,16,16,8,4][n-1]}</td><td class="n">${n*100}</td><td class="n">${BUFF[n-1]}%</td><td class="n">D${CDAY[n-1]}</td></tr>`).join('')}</table></div><p class="note" style="margin-top:8px">${T(['Total 100 cities. Buff % as listed in the source map (Lv6 shows 20%).','도시 총 100개. 버프 %는 원본 지도 기준 (Lv6은 20%로 표기).'])}</p></div>
+  <div class="panel"><h3>${T(['Strongholds → Mithril','거점 → 미스릴'])}</h3><div class="scroll"><table><tr><th>Lv</th><th class="n">${T(['Count','수'])}</th><th class="n">${T(['Per hour','시간당'])}</th><th class="n">${T(['Buff','버프'])}</th></tr>${[1,2,3,4,5,6].map(n=>`<tr><td>Lv${n}</td><td class="n">${[48,40,32,24,16,8][n-1]}</td><td class="n">${80+n*20}</td><td class="n">${n}%</td></tr>`).join('')}</table></div><p class="note" style="margin-top:8px">${T(['168 strongholds (digsites) sit between the buildings, Lv1 on the outer ring rising toward the center.','거점(발굴지) 168개가 건물 사이에 있으며 바깥 Lv1에서 중앙으로 갈수록 높아짐.'])}</p></div>
+  <div class="panel"><h3>${T(['Alliance hold limits','연맹 보유 상한'])}</h3><table><tr><td>${T(['Cities','도시'])}</td><td class="n">8</td></tr><tr><td>${T(['Strongholds','거점'])}</td><td class="n">8</td></tr><tr><td>${T(['Temples','신전'])}</td><td class="n">3</td></tr><tr><td>${T(['Capitol','수도'])}</td><td class="n">${T(['separate','별도'])}</td></tr><tr><td>${T(['Trade posts, consoles','무역소·게임기'])}</td><td class="n">${T(['not ownable','소유 불가'])}</td></tr></table>${UL(['Published maximums. Whether the first stronghold allowance grows with cities is not confirmed.|Temples have their own cap; you cannot hold a Sandworm and an Inferno Temple at the same time (reported).|Trade posts, consoles and temples do not produce resources.','공개된 최대치입니다. 도시 점령에 따라 초기 거점 허용량이 늘어나는지는 미확인.|신전은 별도 상한, 샌드웜 신전과 인페르노 신전은 동시 보유 불가(보고됨).|무역소·게임기·신전은 자원 생산 없음.'])}</div>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>${T(['Leadership strategy','운영진 전략'])}</h3>${UL(['Secure a corridor toward the Capitol early.|Compare Gold Dust and Mithril output when choosing targets.|Keep separate holding slots for cities, strongholds and temples.|Choose temples that match the alliance\'s role and strategy.|The map returns to a square desert similar to Season 3; higher-level cities concentrate toward the middle.','수도로 향하는 통로를 일찍 확보.|목표 선정 시 금가루·미스릴 생산량 비교.|도시·거점·신전 보유 슬롯을 각각 관리.|연맹 역할과 전략에 맞는 신전 선택.|시즌 3과 비슷한 정사각형 사막 지도로, 높은 레벨 도시가 중앙에 몰려 있음.'])}<p class="note">${T(['Provisional: compiled from community sources (#335Strong map guide). Verify in-game.','잠정 정보: 커뮤니티 자료(#335Strong 지도 가이드) 기반. 인게임 확인 필요.'])}</p></div>
+ </div></section>`;
+};
+
+/* ---------- temples ---------- */
+const SKILLS=[
+ {k:'SST',ab:'SS',c:'#4b4f5c',cd:['1 day','1일'],d:['All allies can teleport to the designated area up to 5 times while active, 60 s between teleports.|Troops away from Base are instantly recalled before teleporting.|Use: fast rallies, relocation and redeployment.','활성 중 모든 아군이 지정 지역으로 최대 5회 텔레포트, 텔레포트 간격 60초.|기지 밖 부대는 텔레포트 전 즉시 귀환.|용도: 빠른 집결·이전·재배치.']},
+ {k:'ST',ab:'SW',c:'#8a4a1c',cd:['6 days','6일'],d:['Turns the target area into Contaminated Land and periodically summons Sandworms.|Blasts away lower-Power enemy faction Commanders in range, leaving plots only your faction can teleport into.|Contaminated Land can break shields.','대상 지역을 오염된 땅으로 만들고 주기적으로 샌드웜 소환.|범위 내 전투력이 낮은 적 진영 지휘관을 날려 보내고, 우리 진영만 텔레포트할 수 있는 자리를 남김.|오염된 땅은 보호막을 깰 수 있음.']},
+ {k:'FT',ab:'FT',c:'#f0782a',cd:['6 days','6일'],d:['Continuously restores the corresponding Alliance Center\'s Durability.|Ends if the Alliance Center\'s Durability reaches zero during the skill.','해당 동맹 센터의 내구도를 지속 회복.|스킬 중 동맹 센터 내구도가 0이 되면 종료.']},
+ {k:'TT',ab:'TP',c:'#1fb0cf',cd:['6 days','6일'],d:['Mark a world target: allies marching to it gain march Speed, Morale there, and reduced troop losses.|Helps the alliance focus its assault.','월드 목표를 지정: 그곳으로 행군하는 아군의 속도·사기 증가, 병력 손실 감소.|연맹의 집중 공격에 유용.']},
+ {k:'LT',ab:'LT',c:'#2448e0',cd:['6 days','6일'],d:['Deals 5,000 Durability Damage to enemy Bases around the teleport area.|Then periodically strikes nearby enemy faction Bases with lightning for more Durability Damage.','텔레포트 지역 주변 적 기지에 내구도 피해 5,000.|이후 주변 적 진영 기지에 주기적으로 번개 피해.']},
+ {k:'IT',ab:'IF',c:'#c24e14',cd:['6 days','6일'],d:['After preparation, blasts away all Commander Bases in the target area.|Leaves Contaminated Land for a time and damages Alliance Center durability.','준비 완료 후 대상 지역의 모든 지휘관 기지를 날려 보냄.|일정 시간 오염된 땅을 남기고 동맹 센터 내구도에도 피해.']},
+ {k:'MT',ab:'MN',c:'#d4688f',cd:['6 days','6일'],d:['Instantly refreshes one Alliance Skill\'s cooldown, making it usable again.|Cannot reset itself.','동맹 스킬 하나의 쿨타임을 즉시 초기화해 다시 사용 가능.|자기 자신은 초기화 불가.']}
+];
+V.temples=()=>`<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['Temples and alliance skills','신전과 연맹 스킬'])}</h1><p class="lede">${T(['30 temples of 7 types grant active alliance skills. Temples open in four tiers during Temple Conquest; an alliance holds at most 3.','7종 30개의 신전이 연맹 액티브 스킬을 줍니다. 신전 정복전 동안 4단계로 개방되며, 연맹당 최대 3개 보유.'])}</p></div></div>
+ <div class="grid2" style="margin-bottom:18px">
+  <div class="panel"><h3>${T(['Unlock calendar','개방 일정'])}</h3><table><tr><th>${T(['Tier','등급'])}</th><th>${T(['Temples','신전'])}</th><th class="n">${T(['First day','첫 개방'])}</th></tr>${[[1,'SST ST'],[2,'FT TT'],[3,'LT IT'],[4,'MT']].map(([lv,ks])=>`<tr><td>Lv${lv}</td><td>${ks.split(' ').map(k=>T(TMP[k].n)).join(', ')}</td><td class="n">D${[15,22,29,36][lv-1]}</td></tr>`).join('')}</table></div>
+  <div class="panel warn"><h3>${T(['Rules and restrictions','규칙·제한'])}</h3>${UL(['Maximum 3 temples per alliance, separate from the city cap.|You cannot hold a Sandworm and an Inferno Temple at the same time (reported).|Temples do not need connected territory (reported).|Temples produce no resources. All values are subject to in-game confirmation.','연맹당 최대 3개, 도시 상한과 별도.|샌드웜 신전과 인페르노 신전 동시 보유 불가(보고됨).|신전은 연결된 영토가 필요 없음(보고됨).|신전은 자원을 생산하지 않음. 모든 수치는 인게임 확인 필요.'])}</div>
+ </div>
+ <div class="grid2">${SKILLS.map(s=>{const t=TMP[s.k];return `<article class="panel tcard" style="--c:${s.c}"><div class="tico">${s.ab}</div><h3>${T(t.sk)}</h3><div class="meta"><span class="tag">${T(t.n)}</span><span class="tag">${T(['Tier ','등급 '])}Lv${t.lv}</span><span class="tag">×${t.ct}</span><span class="tag">${T(['Cooldown ','쿨타임 '])}${T(s.cd)}</span></div><div>${UL(s.d)}</div></article>`}).join('')}</div>
+ <p class="note" style="margin-top:14px">${T(['The Starshimmer Temple also appears as “Starlit Temple” or “Stars Mirror” in different guides. One guide numbers the skills 1–7; the in-game tiers are 1–4.','스타시머 신전은 가이드마다 “Starlit Temple”, “Stars Mirror”로도 표기됩니다. 한 가이드는 스킬을 1~7로 번호를 매겼지만 실제 등급은 1~4입니다.'])}</p>
+</div></section>`;
+
+/* ---------- combat lab ---------- */
+const CARDS=[
+ ['r',11,['Preemptive Strike','선제 타격'],['5-min window · next 3 attacks on neutral buildings or Alliance Centers.|Counter effect +20%. Engages troops you counter first if their Power differs from yours by less than 30%.|If none qualify: normal battle, no bonus, no use consumed.','5분 · 중립 건물/동맹 센터 다음 3회 공격.|상성 효과 +20%. 전투력 차이 30% 미만의 상성 우위 부대와 먼저 교전.|대상 없으면 일반 전투, 보너스·횟수 소모 없음.']],
+ ['r',12,['Targeted Blast','표적 폭파'],['5-min window · selected troop attacking a player Base or Alliance Center.|Defeat 5 player troops in a row on the same march: +1,000 Durability Damage to the building.|Triggers up to 3 times. Rallies do not trigger it.','5분 · 선택 부대가 플레이어 기지/동맹 센터 공격.|한 출정에서 플레이어 부대 5연속 격파 시 내구도 피해 +1,000.|최대 3회 발동. 집결 공격은 미발동.']],
+ ['r',13,['Precision Strike','정밀 타격'],['10-min window · next 5 attacks on neutral buildings or Alliance Centers.|Engages lower-Power enemy troops first if the gap is no more than 30%.|If none qualify: normal order, no use consumed.','10분 · 중립 건물/동맹 센터 다음 5회 공격.|전투력 차이 30% 이내의 더 약한 적 부대와 먼저 교전.|대상 없으면 일반 순서, 횟수 소모 없음.']],
+ ['r',14,['Siege Specialist','공성 전문가'],['For 5 min, +500 Durability Damage.|+5% Morale on the first 3 attacks on burning enemy Bases.|If the target has under 4,000 Durability after damage, it is blasted away immediately.','5분간 내구도 피해 +500.|불타는 적 기지 첫 3회 공격에 사기 +5%.|피해 후 내구도 4,000 미만이면 즉시 날려 보냄.']],
+ ['r',18,['Bugle Call','돌격 나팔'],['5-min window · attack a neutral building or Alliance Center.|Defeat 5 player troops in a row: +1% Morale for 5 min to you and allies attacking the same building.|Triggering again refreshes the duration.','5분 · 중립 건물/동맹 센터 공격.|플레이어 부대 5연속 격파 시 같은 건물을 공격하는 나와 아군 5분간 사기 +1%.|재발동 시 지속시간 갱신.']],
+ ['r',20,['Guardian Army','수호 군단 (미라 군단)'],['5-min window. If your troop falls attacking a building, it forms a Guardian Army nearby or joins an allied one.|Contributes 50% of its original unit count and 10% of its Durability Damage.|Up to 5 troops per army. After 30 s, if the building is attackable, it rallies it and disappears.','5분 · 건물 공격 중 쓰러진 부대가 근처에 군단을 만들거나 아군 군단에 합류.|원래 병력 50%, 내구도 피해 10%로 참여.|군단당 최대 5부대. 30초 후 공격 가능하면 집결 공격 후 소멸.']],
+ ['g',6,['Defense Counterstrike','방어 반격'],['For 3 min, your own Base defenders gain +30% Morale.|Allied reinforcements do not get the bonus.','3분간 내 기지 수비 부대 사기 +30%.|아군 지원 병력은 미적용.']],
+ ['g',6,['Garrisoned Troops','주둔 부대'],['5-min window. Selected formation gets +20% Morale for its next 3 Defense Support battles at allied Bases, neutral or Alliance buildings.|Not applied vs troops with Power 30% below yours; those battles don\'t use a charge.','5분 · 선택 부대가 아군 기지/중립·동맹 건물 지원 방어 다음 3회 사기 +20%.|나보다 전투력 30% 낮은 적에겐 미적용, 횟수 소모 없음.']],
+ ['g',11,['Combat First Aid','전투 응급처치'],['10-min window. The selected troop\'s first 5 battles against players have a 10% lower Death Rate.','10분 · 선택 부대의 플레이어 상대 첫 5회 전투 사망률 10% 감소.']],
+ ['g',12,['Trench Warfare','참호전'],['10-min window. In your next 3 successful defenses of a neutral building or Alliance Center, 30% of wounded or killed units return to combat immediately.','10분 · 중립 건물/동맹 센터 방어 성공 다음 3회 동안 경상·중상·전사 병력의 30%가 즉시 복귀.']],
+ ['g',13,['Demolition Expert','철거 전문가'],['For 10 min, each hit demolishing Ruins deals +1,000 Durability Damage.|After demolition, you and allies who teleport into the Teleport Territory gain +0.5% Hero Attack for 5 min.','10분간 잔해 철거 타격마다 내구도 피해 +1,000.|철거 후 텔레포트 영역으로 들어온 나와 아군 5분간 영웅 공격력 +0.5%.']],
+ ['g',14,['Prisoner Camp','포로 수용소'],['5-min window. In your next 3 battles attacking Alliance Centers, neutral buildings or player Bases, 30% of enemy units killed become Prisoners.|Only Lv9+ units and Protectors count; a fallen Protector counts as 10.|Prisoners go to you and 5 nearby allies when your troop returns.|Up to 1,000 Prisoners per player per day.','5분 · 동맹 센터/중립 건물/플레이어 기지 공격 다음 3회 전투에서 처치한 적의 30%가 포로.|Lv9 이상 병력과 수호자만 해당, 수호자 1 = 10.|부대 귀환 시 나와 근처 아군 5명에게 분배.|1인당 하루 최대 1,000명.']],
+ ['g',16,['United Bastion','연합 보루'],['For 3 min, each allied troop garrisoning your Base for at least 1 s restores 10 Base Durability.|Up to 5 troops.','3분간 내 기지에 1초 이상 주둔한 아군 부대마다 내구도 10 회복.|최대 5부대.']],
+ ['g',17,['Sandworm Bomb','샌드웜 폭탄'],['Plant on your Base or an allied Base within 6 tiles. 1 bomb per Base.|After 3 min: 1,000 Durability Damage to each enemy Base within 3 tiles.|Removed if the host is blasted away or teleports.|A Base that was hit is immune for 10 min.','내 기지 또는 6칸 내 아군 기지에 설치, 기지당 1개.|3분 후 3칸 내 적 기지마다 내구도 1,000 피해.|설치 기지가 날아가거나 이동하면 제거.|피격 기지는 10분간 면역.']],
+ ['g',19,['Transposition','위치 교환'],['Invite an alliance member to swap Base locations.|If accepted within 120 s, your Bases swap.','동맹원에게 기지 위치 교환 요청.|120초 안에 수락하면 교환.']],
+ ['g',19,['Emergency Recovery','긴급 회복'],['Immediately heal 3,000 Wounded Units in the Hospital.','병원 부상병 3,000명 즉시 치료.']],
+ ['b',0,['Season Resource Supply','시즌 자원 보급'],['Immediately gain 30,000 Mithril.','미스릴 30,000 즉시 획득.']],
+ ['b',0,['Sacred Water Supply','성수 보급'],['60-min window. Your next 5 attacks on Mummies give +6,000 Sacred Water per victory.','60분 · 미라 공격 다음 5회 승리마다 성수 +6,000.']],
+ ['b',0,['Temporary Resistance Boost','임시 저항 강화'],['All troops gain +250 Temporary Resistance for 60 min.','60분간 전 부대 임시 저항 +250.']],
+ ['b',3,['Bounty Squad','현상금 부대'],['Within 60 min, the next Doom Elite rally you launch and win gives every participant +200 Diamonds.|Rally Participant Rewards: up to 5 per day.|Failed or canceled rallies don\'t use the attempt.','60분 내 내가 연 둠 엘리트 집결 승리 시 참가자 전원 다이아 +200.|참가 보상은 하루 5회까지.|실패·취소 집결은 횟수 소모 없음.']],
+ ['b',4,['Protector Supplies','수호자 보급'],['Immediately gain 50 Protector Horns.','수호자 뿔피리 50개 즉시 획득.']],
+ ['b',7,['Intercity Trade Supplies','도시 간 무역 보급'],['Immediately gain 1 Truck dispatch and 5 Trade Contracts.','트럭 출발 1회 + 무역 계약서 5장.']],
+ ['b',7,['Training Speed-up Supplies','훈련 가속 보급'],['20 × 1-hour Training Speed-ups.','훈련 가속 1시간 ×20.']],
+ ['b',8,['Radar Supplies','레이더 보급'],['Immediately gain 10 Radar Task attempts.','레이더 임무 10회 즉시 획득.']],
+ ['b',9,['Building Speed-up Supplies','건설 가속 보급'],['20 × 1-hour Construction Speed-ups.','건설 가속 1시간 ×20.']],
+ ['b',9,['Research Speed-up Supplies','연구 가속 보급'],['20 × 1-hour Research Speed-ups.','연구 가속 1시간 ×20.']],
+ ['b',10,['Arms Race Point Supplies','군비경쟁 포인트 보급'],['Add 30,000 points to the current Arms Race stage. Excess does not carry over.','현재 군비경쟁 단계에 30,000점 추가. 초과분 이월 안 됨.']],
+ ['b',14,['Secret Task Supplies','비밀 임무 보급'],['2 Secret Mobile Squad task attempts and 4 Secret Orders.','비밀 기동대 임무 2회 + 비밀 명령서 4장.']],
+ ['b',16,["Golden Sandworm's Bounty",'황금 샌드웜의 보물'],['After claiming 10 Radar rewards today, summon a Golden Sandworm near your Base.|85% Small: defeat solo for 400 Diamonds.|15% Large: needs a rally; chest with 10 claims of 400 Diamonds.|Up to 5 claims per player per day.','오늘 레이더 보상 10회 수령 후 기지 근처에 황금 샌드웜 소환.|85% 소형: 단독 처치 시 다이아 400.|15% 대형: 집결 필요, 다이아 400 상자 10회 수령.|1인당 하루 5회.']],
+ ['b',18,['Temporary Protector Boost','임시 수호자 강화'],['Within 5 min, your next 3 Protector Troop deployments gain +5% Morale.','5분 내 수호자 부대 다음 3회 출전 사기 +5%.']]
+];
+const CC={r:['var(--red)',['Attack','공격'],'red'],g:['var(--green)',['Support','지원'],'green'],b:['var(--blue)',['Farming','육성'],'blue']};
+const stars=lv=>lv>=20?5:lv>=15?4:lv>=10?3:lv>=6?2:1;
+function labCards(){
+ const list=CARDS.filter(c=>CF==='all'||c[0]===CF);
+ const un=CARDS.filter(c=>c[1]<=LAB).length;
+ $('#labsum').innerHTML=`<b>${un}</b> / ${CARDS.length} ${T(['plans unlocked','개 계획 해금'])} · ${T(['Targeted Swap','지정 교체'])} ${LAB>=3?'✓':'✗'} · ${T(['Support plans','지원 계획'])} ${LAB>=6?'✓':'✗'} · ${T(['Attack plans','공격 계획'])} ${LAB>=11?'✓':'✗'}`;
+ $('#lvl').textContent='Lv'+LAB;$('#stars').textContent='★'.repeat(stars(LAB))+'☆'.repeat(5-stars(LAB));
+ $('#cards').innerHTML=list.map(([c,lv,n,d])=>`<article class="card ${lv>LAB?'lock':''}" style="--c:${CC[c][0]}"><header><span class="dot"></span><h4>${T(n)}${L==='ko'?`<small>${n[0]}</small>`:''}</h4><span class="tag">${lv?'Lv'+lv:T(['Available','기본'])}</span></header>${lv>LAB?`<p class="flag" style="margin:6px 0 0">${T(['Unlocks at Lab Lv','해금: 연구소 Lv'])}${lv}</p>`:''}${UL(d)}</article>`).join('');
+ document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===CF));
+}
+V.lab=()=>`<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['Combat Lab','전투 연구소'])}</h1><p class="lede">${T(['Combat Plans refresh daily and work alongside Tactic Cards and Alliance Skills. Set your lab level to see what you have.','전투 계획은 매일 갱신되며 전술 카드·연맹 스킬과 함께 작동합니다. 연구소 레벨을 맞춰 보유 계획을 확인하세요.'])}</p></div></div>
+ <div class="panel labctl">
+  <div><label for="labr" class="note">${T(['Your Combat Lab level','내 전투 연구소 레벨'])}</label><input type="range" id="labr" min="1" max="20" value="${LAB}"><p class="note" id="labsum" style="margin:0"></p></div>
+  <div style="text-align:right"><div class="lvl" id="lvl">Lv${LAB}</div><div class="stars" id="stars"></div></div>
+ </div>
+ <div class="chips" style="margin:16px 0 12px">${[['all',['All 30','전체 30']],['r',['Red · Attack','빨강 · 공격']],['g',['Green · Support','초록 · 지원']],['b',['Blue · Farming','파랑 · 육성']]].map(([k,n])=>`<button data-cf="${k}" aria-pressed="${CF===k}">${T(n)}</button>`).join('')}</div>
+ <div class="cards" id="cards"></div>
+ <p class="note" style="margin-top:10px">${T(['Effects shown at 1★. Higher star levels strengthen plan effects. Korean names are our translations; the English name matches the in-game card.','효과는 1★ 기준이며 별이 오르면 강화됩니다. 한글 이름은 번역이며, 영문 이름이 인게임 카드명입니다.'])}</p>
+ <div class="grid3" style="margin-top:20px">
+  ${sec(1,['Daily refresh','매일 갱신'],UL(['Plans refresh randomly every day at 00:00 server time, aiming to match your play style.|Unused plans are replaced at refresh and do not carry over.','매일 서버 시간 00:00에 무작위 갱신, 플레이 성향에 맞춰 제시.|사용하지 않은 계획은 갱신 시 교체, 이월 없음.']))}
+  ${sec(2,['Targeted Swap · Lv3','지정 교체 · Lv3'],UL(['Unlocks at Combat Lab Lv3.|Once per day, swap an unused plan from today\'s refresh for an unlocked plan that did not appear today.','연구소 Lv3에서 해금.|하루 1회, 오늘 나온 미사용 계획을 오늘 안 나온 해금 계획으로 교체.']))}
+  ${sec(3,['Compute Power','연산력'],UL(['Using plans costs Compute Power, which replenishes at the daily refresh.|Unused power carries over up to the storage limit.|Storage capacity and daily spending have separate limits; lab upgrades raise both.','계획 사용 시 연산력 소모, 매일 갱신 때 충전.|남은 연산력은 저장 한도까지 이월.|저장 한도와 일일 사용 한도는 별개이며 연구소 업그레이드로 증가.']))}
+  ${sec(4,['Using plans','계획 사용'],UL(['Each plan can be used once per day.|Check its description for duration and trigger count.|The daily refresh does not end active effects early.|You cannot reuse a plan while its effect is active.','각 계획은 하루 1회.|지속시간과 발동 횟수는 설명 확인.|매일 갱신이 진행 중인 효과를 끊지 않음.|효과 진행 중에는 같은 계획 재사용 불가.']))}
+  ${sec(5,['Active plan limits','동시 활성 제한'],UL(['One Support plan + one Attack plan can be active together.|Only one of each type at a time.|Using a new plan of the same type replaces the previous effect.','지원 1개 + 공격 1개 동시 활성 가능.|같은 종류는 1개만.|같은 종류의 새 계획을 쓰면 이전 효과가 교체됨.']))}
+  ${sec(6,['Star unlocks by lab level','연구소 레벨별 별 해금'],`<table style="margin-top:6px"><tr>${['1★','2★','3★','4★','5★'].map(s=>`<th class="n">${s}</th>`).join('')}</tr><tr><td class="n">${T(['Base','기본'])}</td><td class="n">Lv6</td><td class="n">Lv10</td><td class="n">Lv15</td><td class="n">Lv20</td></tr></table><p class="note" style="margin-top:8px">${T(['Featured plan not in the card lists above: Double Drops doubles rewards for a few trucks, secret tasks or radar tasks.','위 목록에 없는 추천 계획: 더블 드롭(트럭·비밀 임무·레이더 보상 일정 횟수 2배).'])}</p>`)}
+ </div>
+</div></section>`;
+
+/* ---------- tactics ---------- */
+const RO={core:['Core Main Force','핵심 주력'],back:['Backbone / Cooperative','중견·협력'],eng:['Engineers','엔지니어'],all:['All players','전원']};
+const PLANS={
+ a:[[['Point Demolition','거점 파괴'],'Targeted Blast',['core'],['Five consecutive wins against player teams trigger extra building Durability Damage.|Best when enough beatable defenders remain and a faster breakthrough matters.|Clear streak-breaking threats first, but leave enough opponents for five wins.','플레이어 부대 상대 5연승 시 건물 내구도 추가 피해.|이길 수 있는 수비대가 충분하고 빠른 돌파가 필요할 때.|연승을 끊을 강적은 먼저 처리하되, 5연승할 상대는 남겨 두기.']],
+  [['Preemptive Counter','선제 상성'],'Preemptive Strike',['all'],['Within 5 min, your next 3 attacks on neutral structures or Alliance Centers prioritize unit types you counter.|Use after identifying the garrison and preparing the matching squad.|Reassess if defenders change. A type advantage may not beat a large Power gap.','5분 내 중립 건물·동맹 센터 공격 3회 동안 상성 우위 병종 우선 교전.|수비 병종 확인 후 맞는 부대를 준비하고 사용.|수비대가 바뀌면 재판단. 전투력 차이가 크면 상성으로 못 이김.']],
+  [['Precision Strike','정밀 타격'],'Precision Strike',['back','core'],['Prioritizes eligible defenders at or below your Power; very weak targets may not qualify.|Best for mixed garrisons with teams you can beat next to stronger ones.|Normal engagement if no target qualifies. Assess the Power gap first.|Low value if every defender is easy; avoid if all are too strong.','내 전투력 이하 수비대 우선 공격(너무 약한 대상은 제외될 수 있음).|이길 수 있는 부대와 강한 부대가 섞인 수비에 최적.|대상이 없으면 일반 교전. 전투력 차이 먼저 확인.|모두 약하면 효과 적고, 모두 강하면 사용 금지.']],
+  [['Siege Expert','공성 전문가'],'Siege Specialist',['back','core'],['Use on burning enemy Bases you can defeat, especially to open a position or clear the frontline.|Within 10 min, up to 3 attacks gain Morale and stronger durability removal.|After victory, a Base below 4,000 Durability is knocked away.|Not for Alliance Centers. Recovery, defensive buffs or Position Swap can spoil the finish.','이길 수 있는 불타는 적 기지에 사용 — 자리 확보·전선 정리용.|10분 내 최대 3회 공격 사기 증가·내구도 제거 강화.|승리 후 내구도 4,000 미만 기지는 날아감.|동맹 센터엔 미적용. 회복·방어 버프·위치 교환으로 마무리가 무산될 수 있음.']],
+  [['Mummy Army','미라 군단'],'Guardian Army',['back'],['For 5 min, teams defeated attacking a structure can form or join an army.|Projections use 50% of troop strength and 10% of Durability Damage.|Article: up to 3 teams, assembles after 4 s. In-game card: up to 5 troops, 30 s.|Use in necessary coordinated assaults with allies ready to follow up.|Never sacrifice winning squads just to trigger it.','5분간 건물 공격 중 패배한 부대가 군단을 만들거나 합류.|투영체는 병력 50%, 내구도 피해 10%.|기사: 최대 3팀, 4초 후 집결. 인게임 카드: 최대 5부대, 30초.|후속 아군이 준비된 필수 합동 공격에서 사용.|발동시키려고 이기는 부대를 희생하지 마세요.']],
+  [['Engineer follow-up','엔지니어 후속'],'Demolition Expert',['eng'],['Once a Base is knocked away, check whether clearing its rubble improves attack distance or access to the center.|When the Core Main Force is ready to relocate, Engineers use Demolition Expert to secure the final hit.|On Saturdays, prioritize frontline-clearing Siege Expert assignments for defenders when needed.','기지가 날아가면 잔해 철거가 공격 거리·중앙 접근에 도움 되는지 판단.|핵심 주력이 이전 준비되면 엔지니어가 철거 전문가로 막타 확보.|토요일엔 필요 시 수비 측 전선 정리용 공성 전문가 배정 우선.']]],
+ d:[[['Defensive Counterattack','방어 반격'],'Defense Counterstrike / Garrisoned Troops',['core','back'],['Raises Morale in qualifying defensive battles, with a bonus at your own Base.|Some low-Power attacks do not consume a use.|Activate before key garrison duty or repeated engagements you can hold.|Cannot overcome a huge Power gap or block Sandworm Bomb damage.','조건 충족 방어전 사기 증가, 내 기지에서 추가 보너스.|저전투력 공격 일부는 횟수 미소모.|버틸 수 있는 주요 주둔·반복 교전 전에 발동.|큰 전투력 차이·샌드웜 폭탄 피해는 못 막음.']],
+  [['Defensive Casualty Recovery','방어 병력 회복'],'Trench Warfare',['core','back'],['Within 10 min, qualifying defensive battles restore part of killed and severely wounded soldiers for follow-up battles.|Best when you survive the first wave but repeated attacks wear the garrison down.|It extends resistance; it may not save a squad overwhelmed in one round.','10분 내 방어전에서 전사·중상 병력 일부 복귀.|첫 공세는 버티지만 반복 공격에 소모될 때 최적.|버티는 시간을 늘릴 뿐, 한 번에 압도당하면 못 살림.']],
+  [['Charge Horn','돌격 나팔'],'Bugle Call (likely)',['core'],['Within 5 min, a streak of wins vs player teams boosts your attributes and gives Morale to you and allies inside the structure for 3 min.|Best when enemies keep attacking and you can keep winning.|The buff does not stack. Coordinate activations.|Skip it when attacks have stopped or a streak is unlikely.','5분 내 플레이어 부대 연승 시 능력치 증가 + 건물 안 아군 3분간 사기.|적이 계속 공격하고 연승 가능할 때 최적.|중첩 안 됨 — 발동 순서 조율.|공격이 멈췄거나 연승이 어려우면 사용 금지.']],
+  [['Call for Help','구원 요청'],'United Bastion',['back','eng'],['Within 10 min, up to 5 allied garrisons restore your Base Durability over time.|Best for a valuable position under durability pressure, with allies ready.|Recovery can break the enemy Siege Expert finishing window.|Confirm reinforcements first and judge whether the position is worth keeping.','10분간 아군 주둔(최대 5명)이 내 기지 내구도 점차 회복.|내구도 압박 받는 중요 위치, 지원군 준비 시 최적.|회복으로 적 공성 전문가 마무리를 끊을 수 있음.|지원군 확인 후, 지킬 가치가 있는지 판단.']],
+  [['Engineer · defensive position seizure','엔지니어 · 방어 위치 확보'],'Demolition Expert',['eng'],['Use Demolition Expert to clear rubble left by an enemy forward Base.|The final hit decides who owns the relocation point. Assign the finisher and the incoming player beforehand.|Allies must relocate within the exclusive time limit to reinforce or counterattack.|Plan garrison and replacement duties; prepare Call for Help, Position Swap or recovery.','철거 전문가로 적 전진 기지 잔해 철거.|막타가 이전 지점 소유를 결정 — 막타 담당·입주자 사전 지정.|아군은 전용 시간 안에 이전해 전선 보강·반격.|주둔·교대 계획 후 구원 요청·위치 교환·회복 준비.']]],
+ s:[[['Sandworm Bomb','샌드웜 폭탄'],'Sandworm Bomb',['back','eng'],['Place on your Base or an allied Base within 6 tiles.|After 3 min, damages enemy Bases within 3 tiles.|Pick dense enemy positions; the carrier must stay put for the countdown.|Relocating or losing the carrier removes the bomb.','내 기지 또는 6칸 내 아군 기지에 설치.|3분 후 3칸 내 적 기지 피해.|적 밀집 지역 선택, 카운트다운 동안 설치 기지 이동 금지.|설치 기지가 이전·소멸하면 폭탄 제거.']],
+  [['Position Swap','위치 교환'],'Transposition',['back','eng'],['Exchange Base locations with an alliance member.|Hand a key spot to a ready, better-suited holder; the outgoing holder initiates.|Coordinate early. The swap does not restore durability.','동맹원과 기지 위치 교환.|핵심 자리를 준비된 적임자에게 — 나가는 사람이 요청.|미리 조율. 교환해도 내구도 회복 안 됨.']],
+  [['Demolition Expert','철거 전문가'],'Demolition Expert',['eng'],['Temporarily boosts rubble clearing.|The alliance with the final hit gets a time-limited exclusive relocation chance.|Assign the final hitter and incoming player before clearing.|The relocation buff helps other members, not the casting Engineer.','일시적으로 잔해 철거 효율 증가.|막타를 친 연맹이 한정 시간 독점 이전 기회.|철거 전에 막타 담당·입주자 지정.|이전 버프는 시전 엔지니어가 아닌 다른 동맹원에게 이득.']],
+  [['Battlefield First Aid','전장 응급처치'],'Combat First Aid',['all'],['Reduces troop losses in a limited number of upcoming player encounters.|Activate before an important PvP mission.|It prevents losses; it does not heal hospital units.','다가오는 플레이어 교전 몇 회 손실 감소.|중요한 PvP 임무 전에 발동.|손실 예방용이며 병원 병력 회복은 아님.']],
+  [['Emergency Recovery','긴급 회복'],'Emergency Recovery',['all'],['Immediately restores hospitalized units.|Use when recovery lets you attack or garrison right away.|Check the hospital first.','병원 부상병 즉시 회복.|회복 후 바로 공격·주둔할 수 있을 때 사용.|병원 상태 먼저 확인.']],
+  [['Temporary Guardian Enhancement','임시 수호자 강화'],'Temporary Protector Boost',['back'],['Raises Morale for a limited number of Guardian deployments.|Prepare Guardians and a suitable mission first.|Do not assume it boosts Mummy Army projections.','수호자 출전 몇 회 사기 증가.|수호자와 임무를 먼저 준비.|미라 군단 투영체엔 적용 안 된다고 보세요.']],
+  [['Prisoner Camp','포로 수용소'],'Prisoner Camp',['core'],['Turns eligible kills into Prisoner resources, with a daily cap. Each Guardian counts as 10.|Use before a productive march while recipients still have capacity.|Main objectives come first.','조건 맞는 처치를 포로 자원으로 전환(일일 상한). 수호자 1 = 10.|받는 아군이 여유 있을 때 성과 좋은 출정 전에 사용.|주 목표가 우선.']]]
+};
+const plan=p=>`<div class="plan"><h4>${T(p[0])}</h4><div class="role">${p[2].map(r=>`<span class="tag">${T(RO[r])}</span>`).join('')}<span class="tag" title="In-game card">🃏 ${p[1]}</span></div>${UL(p[3])}</div>`;
+V.tactics=()=>`<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['Combat plans by role','역할별 전투 운용'])}</h1><p class="lede">${T(['Pick a plan by mission. Combine Tactic Cards + Combat Plans + Alliance Skills + team roles; there is no single best setup.','임무에 맞춰 계획을 고르세요. 전술 카드 + 전투 계획 + 연맹 스킬 + 팀 역할 조합이며, 정답은 하나가 아닙니다.'])}</p></div></div>
+ <div class="panel" style="margin-bottom:18px"><h3>${T(['Team roles','팀 역할'])}</h3><div class="grid3" style="margin-top:8px;gap:12px">${[['farm',['Farm','육성'],['Resources, monsters and daily tasks. Build faster and prepare for battle.','자원·몬스터·일일 임무. 빠르게 성장하고 전투 준비.']],['sup',['Support','지원'],['Hold positions, heal wounded troops and coordinate battlefield movement.','위치 사수, 부상병 회복, 전장 이동 조율.']],['atk',['Attack','공격'],['Choose targets, sustain combat, counter troop types and assault buildings.','목표 선정, 지속 전투, 병종 상성, 건물 공격.']]].map(([k,n,d])=>`<div><b>${T(n)}</b><p class="note">${T(d)}</p></div>`).join('')}</div><p class="note">${T(['Non-combat days: prioritize growth. Combat days: match offense, defense or support to your role.','비전투일엔 성장 우선, 전투일엔 역할에 맞춰 공격·방어·지원.'])}</p></div>
+ <div class="grid3">
+  <div class="panel"><div class="colhead" style="--c:var(--red)"><i></i><h2>${T(['Attack','공격'])}</h2></div>${PLANS.a.map(plan).join('')}</div>
+  <div class="panel"><div class="colhead" style="--c:var(--lapis)"><i></i><h2>${T(['Defense','방어'])}</h2></div>${PLANS.d.map(plan).join('')}</div>
+  <div class="panel"><div class="colhead" style="--c:var(--green)"><i></i><h2>${T(['Support','지원'])}</h2></div>${PLANS.s.map(plan).join('')}</div>
+ </div>
+ <div class="panel warn" style="margin-top:18px"><h3>${T(['Engineer coordination checklist','엔지니어 협동 체크리스트'])}</h3>${UL(['Assign separate players for Base clearance, the rubble final hit and occupation.|Chain Siege Expert, demolition and relocation. Use Position Swap for a handover.|Protect the Sandworm Bomb carrier for 3 minutes.|Confirm troop availability, planned uses and follow-up assignments.','기지 제거·잔해 막타·점령 담당을 각각 다른 사람으로.|공성 전문가 → 철거 → 이전을 연계. 인계는 위치 교환으로.|샌드웜 폭탄 설치 기지를 3분간 보호.|병력 상태·계획 사용·후속 임무 확인.'])}<p class="note">${T(['Plan names come from a translated article and differ from in-game card names; the 🃏 tag shows the matching card. Check in-game descriptions for exact values.','계획 이름은 번역 기사 기준이라 인게임 카드명과 다릅니다. 🃏 태그가 해당 카드입니다. 정확한 수치는 인게임 설명 확인.'])}</p></div>
+</div></section>`;
+
+/* ---------- more ---------- */
+V.more=()=>`<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['Greening, Goldust and more','녹화·금가루·기타'])}</h1><p class="lede">${T(['Build an Oasis, faction warfare, how Season 7 differs from Season 3, cosmetics, and the notes we found while compiling.','오아시스 만들기, 진영전, 시즌 3과의 차이, 꾸미기 아이템, 정리하며 발견한 참고 사항.'])}</p></div></div>
+ <h2 style="margin-bottom:12px">${T(['Build an Oasis (Greening)','오아시스 만들기 (녹화)'])}</h2>
+ <div class="grid2">
+  ${sec(1,['How greening works','녹화 방식'],UL(['Greenify sand next to land that is already green.|Available areas expand as the event progresses.|At <b>80%</b> a region counts as complete and adds to your Warzone\'s progress.','이미 녹화된 땅과 붙어 있는 모래를 녹화.|이벤트 진행에 따라 가능 지역 확대.|<b>80%</b> 달성 시 지역 완료, 서버 진행도에 반영.']))}
+  ${sec(2,['Phase 1 · weeks 1–4','1단계 · 1~4주'],UL(['Capture a City to unlock greening.|Capturing a City greens the Contaminated Land around it, giving you a starting point.|Strongholds, Trade Posts, Temples, Mini-Games and the Capitol cannot be greened in this phase.','도시를 점령해야 녹화 해금.|도시 점령 시 주변 오염된 땅이 자동 녹화되어 시작점 확보.|이 단계에선 거점·무역소·신전·미니게임·수도 녹화 불가.']))}
+  ${sec(3,['Phase 2 · weeks 5–8','2단계 · 5~8주'],UL(['Start in Lv1 regions and progress through Cities, Strongholds, Trade Posts, Temples, Mini-Games and the Capitol.|Reach 80% in the current-level region to unlock the next, up to the Lv7 Capitol.|Areas with Cannons and Missile Factories cannot be greened.|Greening counts across all 8 Warzones in the same Season Group.','Lv1 지역부터 도시·거점·무역소·신전·미니게임·수도 순으로 진행.|현재 레벨 지역 80% 달성 시 다음 레벨 해금, Lv7 수도까지.|대포·미사일 공장 지역은 녹화 불가.|같은 시즌 그룹 8개 서버 전체에서 녹화.']))}
+  ${sec(4,['Artifacts & rewards','유물·보상'],UL(['Greening reveals randomly hidden Desert Artifacts.|The first Commander to discover an Artifact gets a Discovery Reward by mail.|Weekly rewards are paid by Greenified Area ranking.','녹화하면 숨겨진 사막 유물이 무작위로 발견.|처음 발견한 지휘관은 우편으로 발견 보상.|주간 보상은 녹화 면적 순위로 지급.']))}
+ </div>
+ <h2 style="margin:28px 0 12px">${T(['Goldust Conquest & factions','금가루 정복전·진영'])}</h2>
+ <div class="grid2">
+  <div class="panel">${UL(['Wednesday and Saturday at 12:00 server time, weeks 4–7 (Days 24, 27, 31, 34, 38, 41, 45, 48).|Factions switch between attacking and defending. The attacking faction declares war on a defending faction\'s Alliance Center.|Win battles to secure Goldust for your faction.|Week 3: choose your faction and duel for invasion rights. Day 49: Faction Duel, the final showdown.','4~7주차 매주 수·토 서버 시간 12:00 (24·27·31·34·38·41·45·48일차).|진영이 공격과 수비를 번갈아 맡음. 공격 진영이 수비 진영의 동맹 센터에 선전포고.|전투에서 이겨 진영의 금가루 확보.|3주차: 진영 선택 및 침공권 결투. 49일차: 진영 결투 최종전.'])}</div>
+  <div class="panel">${UL(['Same faction decision system as Season 3: two leaders oppose each other and alliances push to join one of the two factions.|Battle declarations use the Season 4 system: the deeper into the season, the fewer opponents in your grouping.|The Season 6 War Merit system is added.','시즌 3과 같은 진영 결정 방식: 두 리더가 대립하고 연맹은 두 진영 중 하나에 합류.|선전포고는 시즌 4 방식: 시즌이 진행될수록 그룹 내 상대가 줄어듦.|시즌 6의 전공(War Merit) 시스템 추가.'])}</div>
+ </div>
+ <h2 style="margin:28px 0 12px">${T(['Season 3 vs Season 7','시즌 3 vs 시즌 7'])}</h2>
+ <div class="panel scroll"><table class="cmp"><tr><th></th><th>${T(['Season 3','시즌 3'])}</th><th>${T(['Season 7','시즌 7'])}</th></tr>${[
+  [['Villain','악당'],['Noah','노아'],['Mysterious','미공개']],
+  [['Map','지도'],['Cities, Trade Posts, Strongholds','도시·무역소·거점'],['Fewer cities, more strategic territory: Cities, Trade Posts, Strongholds, Temples (altars)','도시는 줄고 전략 지역 증가: 도시·무역소·거점·신전(제단)']],
+  [['Alliance skills','연맹 스킬'],['Attack: Warlord Missile, Mummy\'s Army. Defense: none','공격: 워로드 미사일, 미라 군단. 방어: 없음'],['Early preview listed Warlord Missile, Tesla Coil, Tranquil Rewind and a max of 3. Later data: 7 temple skills, max 3 temples','초기 예고: 워로드 미사일, 테슬라 코일, 평온한 되감기, 최대 3개. 이후 자료: 신전 스킬 7종, 신전 최대 3개']],
+  [['Combat plans','전투 계획'],['Did not exist','없음'],['New: Farming, Support and Attack plans, 20+ in total','신규: 육성·지원·공격 계획, 20종 이상']],
+  [['Tactic cards','전술 카드'],['Did not exist','없음'],['Kept. Tactic Card + Combat Plan + Alliance Skills work together','유지. 전술 카드 + 전투 계획 + 연맹 스킬 병행']],
+  [['Fighting','전투 방식'],['Fixed groups (1–10, 11–20…) all season','시즌 내내 고정 그룹 (1–10, 11–20…)'],['Season 4 declaration system + Season 6 War Merit. Alliance Center fights Wed & Sat 12:00 ST, weeks 4–7','시즌 4 선전포고 방식 + 시즌 6 전공. 동맹 센터 전투 4~7주 수·토 12:00']]
+ ].map(r=>`<tr><td>${T(r[0])}</td><td>${T(r[1])}</td><td>${T(r[2])}</td></tr>`).join('')}</table></div>
+ <h2 style="margin:28px 0 12px">${T(['Cosmetics','꾸미기'])}</h2>
+ <div class="grid2">
+  <div class="panel"><h3>${T(['Warriors Monument (decoration)','전사 기념비 (장식)'])}</h3>${UL(['Upgrade Taylor to at least 1★. Taylor\'s shards are sold only in the VIP section.|Complete Radar Tasks: 1★ gives an Exquisite Adventure Chest, 4★ a Deluxe Adventure Chest.|Each chest has a <b>2.0%</b> chance to contain a monument piece. Drops are random, not guaranteed.','테일러(Taylor)를 최소 1★로. 테일러 조각은 VIP 상점에서만 구매 가능.|레이더 임무 완료: 1★ = 정교한 모험 상자, 4★ = 고급 모험 상자.|상자마다 기념비 조각 <b>2.0%</b> 확률. 무작위이며 보장 없음.'])}</div>
+  <div class="panel"><h3>${T(['DJ Cat Base (skin)','DJ 캣 기지 (스킨)'])}</h3>${UL(['Option 1: collect 4,000 Gift Coupons by receiving gifts. 14 gifts × 300 = 4,200 is enough; 13 = 3,900 is just short.|Option 2: buy with 4,000 Cosmetic Tokens.|Coupon values: Romance Rocket 150, Royal Racer 300, Royal Crown 300. Other paid UR gifts give 300 each.','방법 1: 선물을 받아 선물 쿠폰 4,000장 모으기. 300짜리 14개 = 4,200 충분, 13개 = 3,900 부족.|방법 2: 코스튬 토큰 4,000개로 구매.|쿠폰 값: 로맨스 로켓 150, 로열 레이서 300, 로열 크라운 300. 기타 유료 UR 선물 각 300.'])}</div>
+ </div>
+ <h2 style="margin:28px 0 12px">${T(['Notes on conflicting info','정보 차이 참고'])}</h2>
+ <div class="panel">${UL(['Week 5 Goldust: the image says Day 31 and Day 33; the Wed/Sat pattern points to Day 34.|Temple tiers: one guide numbers the 7 skills 1–7, but temples open in tiers 1–4 (Days 15, 22, 29, 36).|Starshimmer Temple = Starlit Temple = Stars Mirror.|Mummy Army: article says up to 3 teams and 4 s; the in-game Guardian Army card says up to 5 troops and 30 s.|Sandworm Bomb repeat-hit immunity: the card says 10 min; one guide says check in-game.|City buff %: the source table lists Lv5 at 25% and Lv6 at 20%.|The early Season 3 vs 7 preview names alliance skills (Tesla Coil, Tranquil Rewind) that do not appear in the later temple data.','5주차 금가루: 이미지엔 31·33일차, 수·토 규칙상 34일차가 맞아 보임.|신전 등급: 한 가이드는 스킬 7종을 1~7로 번호를 매겼지만 개방은 1~4등급(15·22·29·36일차).|스타시머 신전 = Starlit Temple = Stars Mirror.|미라 군단: 기사는 최대 3팀·4초, 인게임 수호 군단 카드는 최대 5부대·30초.|샌드웜 폭탄 재피격 면역: 카드엔 10분, 다른 가이드는 인게임 확인 권장.|도시 버프 %: 원본 표에 Lv5 25%, Lv6 20%로 표기.|초기 시즌 3 vs 7 예고의 연맹 스킬(테슬라 코일, 평온한 되감기)은 이후 신전 자료에 없음.'])}</div>
+</div></section>`;
+
+/* ---------- shell ---------- */
+function route(){const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'home'}
+function render(){
+ const cur=route();
+ document.documentElement.lang=L;
+ document.title=L==='en'?'D2J Season 7 Hub':'D2J 시즌7 허브';
+ $('#brandsub').textContent=T(['Season 7 · Golden Realm','시즌 7 · 골든 렐름']);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ $('#nav').innerHTML=TABS.map(([id,n])=>`<a href="#${id}" ${id===cur?'aria-current="page"':''}>${T(n)}</a>`).join('');
+ $('#main').innerHTML=V[cur]();
+ $('#foot').innerHTML=T(['<p><b>D2J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game\'s publisher.</p><p>Compiled from community infographics by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>','<p><b>D2J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']);
+ if(cur==='lab')labCards();
+ if(cur==='map'&&MF)applyMF();
+ const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function applyMF(){
+ const m=$('#map');if(!m)return;
+ m.classList.toggle('filt',!!MF);
+ m.querySelectorAll('.cell button').forEach(b=>b.classList.toggle('on',b.dataset.f===MF));
+ document.querySelectorAll('[data-mf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mf===MF));
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.lang){L=t.dataset.lang;save('d2j-lang',L);render();return}
+ if(t.dataset.act==='dm')setDay(DAY-1);
+ if(t.dataset.act==='dp')setDay(DAY+1);
+ if(t.dataset.act==='ckreset'){CK=[];save('d2j-check',CK);render()}
+ if(t.dataset.cf){CF=t.dataset.cf;labCards()}
+ if(t.dataset.mf){MF=MF===t.dataset.mf?null:t.dataset.mf;applyMF()}
+ if(t.dataset.cell){$('#insp').innerHTML=info(t.dataset.cell);if(innerWidth<900)$('#insp').scrollIntoView({behavior:'smooth',block:'nearest'})}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='day')setDay(+e.target.value);
+ if(e.target.id==='labr'){LAB=+e.target.value;save('d2j-lab',LAB);labCards()}
+});
+document.addEventListener('change',e=>{
+ const i=e.target.dataset&&e.target.dataset.ck;if(i==null)return;
+ CK[+i]=e.target.checked;save('d2j-check',CK);
+ const done=CHECK.filter((_,k)=>CK[k]).length;
+ $('#pbar').style.width=done/CHECK.length*100+'%';
+ $('#pcount').textContent=`${done} / ${CHECK.length} ${T(['done · saved on this device','완료 · 이 기기에 저장'])}`;
+});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
