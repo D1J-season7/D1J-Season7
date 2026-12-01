@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="D2J 연맹 라스트 워 시즌 7 대비 홈페이지">
-<title>D2J Season 7 Hub</title>
+<meta name="description" content="D1J 연맹 라스트 워 시즌 7 대비 홈페이지">
+<title>D1J Season 7 Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -172,7 +172,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <div class="bar">
     <a class="brand" href="#home">
       <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 32 6v12c0 9-6.5 15.5-15 19C8.5 33.5 2 27 2 18V6z" fill="#ffd166"/><path d="M17 5 28 9v9c0 7-4.8 12-11 15-6.2-3-11-8-11-15V9z" fill="#12307f"/><path d="M9 24 17 10l8 14z" fill="#ffd166"/><path d="M13 24l4-7 4 7z" fill="#12307f"/></svg>
-      <b>D2J</b><span id="brandsub">Season 7 · Golden Realm</span>
+      <b>D1J</b><span id="brandsub">Season 7 · Golden Realm</span>
     </a>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="ko" aria-pressed="false">한국어</button>
@@ -189,9 +189,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 const $=s=>document.querySelector(s);
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let L=load('d2j-lang','ko');
-let DAY=load('d2j-day',1);
-let LAB=load('d2j-lab',6);
+let L=load('d1j-lang','ko');
+let DAY=load('d1j-day',1);
+let LAB=load('d1j-lab',6);
 let CF='all';
 let MF=null;
 const T=a=>Array.isArray(a)?(L==='en'?a[0]:a[1]):a;
@@ -250,7 +250,7 @@ function onDay(d){
 }
 function dayMeta(d){return `${T(['Week','주차'])==='주차'?Math.ceil(d/7)+'주차':'Week '+Math.ceil(d/7)} · ${WD[L==='en'?0:1][(d-1)%7]}`}
 function setDay(d){
- DAY=Math.max(1,Math.min(56,d));save('d2j-day',DAY);
+ DAY=Math.max(1,Math.min(56,d));save('d1j-day',DAY);
  const n=$('#now');if(n){n.style.setProperty('--p',(DAY-.5)/56);n.dataset.d='D'+DAY}
  const r=$('#day');if(r&&+r.value!==DAY)r.value=DAY;
  if($('#dnum'))$('#dnum').textContent='D'+DAY;
@@ -266,7 +266,7 @@ V.home=()=>`
 <section class="band"><div class="wrap">
  <div class="hgrid">
   <div>
-   <h1>${T(['D2J Season 7 war room','D2J 시즌 7 작전 본부'])}</h1>
+   <h1>${T(['D1J Season 7 war room','D1J 시즌 7 작전 본부'])}</h1>
    <p class="lede">${T(['Everything our alliance needs for Last War Season 7, Return to the Golden Realm: the 8-week schedule, Day 1 priorities, the map, temple skills and Combat Lab plans, in one place.','라스트 워 시즌 7 「황금의 땅으로의 귀환」 대비 자료를 한곳에 모았습니다. 8주 일정, 1일차 우선순위, 지도, 신전 스킬, 전투 연구소 계획까지 확인하세요.'])}</p>
    <div class="figs">
     <div class="fig1"><b>8${T([' weeks','주'])}</b><span>${T(['Season length, 56 days','시즌 기간 56일'])}</span></div>
@@ -318,7 +318,7 @@ V.schedule=()=>{
 
 /* ---------- start ---------- */
 const CHECK=[['Claim in-game mail rewards (including the Battle Pass voucher).','인게임 우편 보상 수령 (배틀패스 교환권 포함).'],['Teleport to the alliance location.','연맹 위치로 텔레포트.'],['Switch to Engineer and set your season skills (if approved).','엔지니어로 전환하고 시즌 스킬 설정 (승인 시).'],['Upgrade the Blessing Fountain to Lv10.','축복의 샘(Blessing Fountain) Lv10까지 업그레이드.'],['Upgrade the Curse Research Lab.','저주 연구소(Curse Research Lab) 업그레이드.'],['Upgrade the Protector\'s Field.','수호자 필드(Protector\'s Field) 업그레이드.'],['Build and upgrade the Combat Lab.','전투 연구소(Combat Lab) 건설·업그레이드.'],['Activate your Combat Plan.','전투 계획 발동.'],['Claim First Kill rewards.','첫 처치(First Kill) 보상 수령.'],['Join or start Elite Rallies.','엘리트 집결 참여 또는 개설.'],['Capture a Stronghold.','거점 점령.'],['Keep upgrading seasonal buildings.','시즌 건물 계속 업그레이드.']];
-let CK=load('d2j-check',[]);
+let CK=load('d1j-check',[]);
 const PRI=[['Blessing Fountain','축복의 샘',5,'var(--green)',['Very high','매우 높음']],['Curse Research Lab','저주 연구소',5,'var(--green)',['Very high','매우 높음']],['Combat Lab','전투 연구소',4,'var(--gold)',['High','높음']],["Protector's Field",'수호자 필드',3,'var(--gold)',['Medium','보통']],['Regular base buildings','일반 기지 건물',1,'var(--red)',['Low','낮음']]];
 const sec=(n,t,b)=>`<div class="panel sec"><h3><span class="num">${n}</span>${T(t)}</h3>${b}</div>`;
 V.start=()=>{
@@ -545,12 +545,12 @@ function route(){const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:
 function render(){
  const cur=route();
  document.documentElement.lang=L;
- document.title=L==='en'?'D2J Season 7 Hub':'D2J 시즌7 허브';
+ document.title=L==='en'?'D1J Season 7 Hub':'D1J 시즌7 허브';
  $('#brandsub').textContent=T(['Season 7 · Golden Realm','시즌 7 · 골든 렐름']);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  $('#nav').innerHTML=TABS.map(([id,n])=>`<a href="#${id}" ${id===cur?'aria-current="page"':''}>${T(n)}</a>`).join('');
  $('#main').innerHTML=V[cur]();
- $('#foot').innerHTML=T(['<p><b>D2J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game\'s publisher.</p><p>Compiled from community infographics by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>','<p><b>D2J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']);
+ $('#foot').innerHTML=T(['<p><b>D1J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game\'s publisher.</p><p>Compiled from community infographics by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>','<p><b>D1J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']);
  if(cur==='lab')labCards();
  if(cur==='map'&&MF)applyMF();
  const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -563,21 +563,21 @@ function applyMF(){
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.dataset.lang){L=t.dataset.lang;save('d2j-lang',L);render();return}
+ if(t.dataset.lang){L=t.dataset.lang;save('d1j-lang',L);render();return}
  if(t.dataset.act==='dm')setDay(DAY-1);
  if(t.dataset.act==='dp')setDay(DAY+1);
- if(t.dataset.act==='ckreset'){CK=[];save('d2j-check',CK);render()}
+ if(t.dataset.act==='ckreset'){CK=[];save('d1j-check',CK);render()}
  if(t.dataset.cf){CF=t.dataset.cf;labCards()}
  if(t.dataset.mf){MF=MF===t.dataset.mf?null:t.dataset.mf;applyMF()}
  if(t.dataset.cell){$('#insp').innerHTML=info(t.dataset.cell);if(innerWidth<900)$('#insp').scrollIntoView({behavior:'smooth',block:'nearest'})}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='day')setDay(+e.target.value);
- if(e.target.id==='labr'){LAB=+e.target.value;save('d2j-lab',LAB);labCards()}
+ if(e.target.id==='labr'){LAB=+e.target.value;save('d1j-lab',LAB);labCards()}
 });
 document.addEventListener('change',e=>{
  const i=e.target.dataset&&e.target.dataset.ck;if(i==null)return;
- CK[+i]=e.target.checked;save('d2j-check',CK);
+ CK[+i]=e.target.checked;save('d1j-check',CK);
  const done=CHECK.filter((_,k)=>CK[k]).length;
  $('#pbar').style.width=done/CHECK.length*100+'%';
  $('#pcount').textContent=`${done} / ${CHECK.length} ${T(['done · saved on this device','완료 · 이 기기에 저장'])}`;
