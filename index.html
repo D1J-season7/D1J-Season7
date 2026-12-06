@@ -675,7 +675,7 @@ V.home=()=>`
 V.schedule=()=>{
  const wk=Math.ceil(DAY/7);
  return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['8-week schedule','8주 일정'])}</h1><p class="lede">${T(['Week by week, from the community posters. Tap a poster to see the original. Your current week is outlined in red.','커뮤니티 포스터 기준 주차별 일정입니다. 포스터를 누르면 원본이 열립니다. 현재 주차는 빨간 테두리로 표시됩니다.'])}</p></div><a class="tag" href="#home">${T(['Current: ','현재: '])}D${DAY} · W${wk}</a></div>
+ <div class="pagehead"><div><h1>${T(['8-week schedule','8주 일정'])}</h1></div><a class="tag" href="#home">${T(['Current: ','현재: '])}D${DAY} · W${wk}</a></div>
  <div class="grid2">${W.map((_,i)=>`<article class="panel week ${i+1===wk?'cur':''}" id="w${i+1}"><div class="whead"><button data-img="${WIMG[i]}" data-grp="schedule" aria-label="${wkName(i+1)}"><img src="${IMGT(WIMG[i])}" alt="" loading="lazy"></button><h3>${wkName(i+1)}<small>D${i*7+1}–${i*7+7} · ${dateOf(i*7+1)}–${dateOf(i*7+7)}</small></h3>${i+1===wk?`<span class="now">${T(['Now','이번 주'])}</span>`:''}</div>${weekItems(i)}</article>`).join('')}</div>
  </div></section>`;
 };
