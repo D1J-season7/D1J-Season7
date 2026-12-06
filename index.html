@@ -124,7 +124,11 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .sp{position:absolute;top:6px;height:18px;border-radius:5px;background:var(--c);color:#fff;font-size:12px;font-weight:700;line-height:18px;padding-left:6px;overflow:hidden;white-space:nowrap}
 .pt{position:absolute;top:8px;width:13px;height:13px;margin-left:-6.5px;transform:rotate(45deg);background:var(--c);border:2px solid var(--panel);box-sizing:content-box}
 .tl-wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mute);font-weight:700}
-.tl-wk div{padding:2px 0 6px 6px;border-left:1px solid var(--line)}
+.tl-wk div{padding:2px 0 6px 6px;border-left:1px solid var(--line);white-space:nowrap;line-height:1.35;overflow:hidden}
+.tl-wk b{color:var(--ink)}
+.tl-wk .cur b{color:var(--red)}
+.tl-wk b{display:block}
+.tl-wk small{display:block;font-weight:500;font-size:12px}
 .tl-wk div.cur{color:var(--red)}
 .tl-now{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:calc(var(--lw) + (100% - var(--lw)) * var(--p));pointer-events:none}
 .tl-now::before{content:attr(data-d);position:absolute;bottom:-2px;left:4px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:0 5px;border-radius:4px}
@@ -409,7 +413,7 @@ const pct=d=>((d-1)/56*100).toFixed(3)+'%';
 function timeline(){
  const wk=Math.ceil(DAY/7);
  let h='<div class="tl"><div class="tl-row" style="border-top:0"><div></div><div class="tl-wk">';
- for(let w=1;w<=8;w++)h+=`<div class="${w===wk?'cur':''}">W${w} · D${w*7-6}–${w*7}</div>`;
+ for(let w=1;w<=8;w++){const a=dateOf(w*7-6),b=dateOf(w*7);h+=`<div class="${w===wk?'cur':''}"><b>W${w}</b><small>D${w*7-6}–${w*7}</small><small>${a}–${a.split('/')[0]===b.split('/')[0]?b.split('/')[1]:b}</small></div>`}
  h+='</div></div>';
  EV.forEach(e=>{
   h+=`<div class="tl-row" style="--c:${e.c}"><div class="tl-lab">${T(e.n)}</div><div class="tl-trk">`;
@@ -447,8 +451,7 @@ function setDay(d){
 }
 function startBox(){
  const a=autoDay();
- const st=a==null?'':a<1?T([`D-${1-a} until the season starts`,`시즌 시작까지 D-${1-a}`]):a>56?T(['Season has ended','시즌 종료']):T([`Today is Day ${a}`,`오늘은 ${a}일차`]);
- return `<div class="startset"><span><b>${T(['Season Day 1','시즌 1일차'])}</b>: ${T(['Mon 14 Dec 2026 · KST 11:00 (Reset +00h)','2026년 12월 14일(월) KST 11:00 (Reset +00h)'])}</span>${a!=null&&a>=1&&a<=56?`<button data-act="today">${T(['Go to today','오늘로'])}</button>`:''}<span class="note" style="flex-basis:100%">${st}. ${T(['Each game day starts at KST 11:00 (Reset +00h).','게임 하루는 KST 11:00 (Reset +00h)에 바뀝니다.'])}</span></div>`;
+ return `<div class="startset"><span><b>${T(['Season Day 1','시즌 1일차'])}</b>: ${T(['Mon 14 Dec 2026 · KST 11:00 (Reset +00h)','2026년 12월 14일(월) KST 11:00 (Reset +00h)'])}</span>${a!=null&&a>=1&&a<=56?`<button data-act="today">${T(['Go to today','오늘로'])}</button>`:''}</div>`;
 }
 
 /* ---------- content data ---------- */
