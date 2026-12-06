@@ -75,6 +75,12 @@ nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:
 .hero .fig1{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 .hero .fig1 b{color:#ffd166}
 .hero .fig1 span{color:#cfd7ee}
+.lede.rally{font-size:17px;line-height:1.7;max-width:60ch}
+.lede.rally b{color:#ffd166;font-weight:700}
+.figs.st{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.fig1.dday b{color:#ff8a7a}
+.hero .stnote{color:#cfd7ee;margin:8px 0 0}
+@media(max-width:600px){.figs.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .cta a,.cta button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff}
 .cta a.pri{background:#ffd166;color:#12307f;border-color:#ffd166}
@@ -214,6 +220,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .plan7{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 5%,var(--panel))}
 .phead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.exmap{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;aspect-ratio:1;max-width:420px;padding:2px;border-radius:10px;background:color-mix(in srgb,var(--gold) 18%,var(--panel));border:1px solid var(--line)}
+.exmap i{display:grid;place-items:center;border-radius:3px;border:1px solid var(--line);background:var(--panel);font-style:normal;font-size:11px;font-weight:700;color:#1a1405}
+.exmap b{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff;font-size:9px;line-height:12px;text-align:center;color:#1a1405;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.exwm{position:absolute;right:8px;top:8px;font-family:"Black Han Sans",sans-serif;font-size:22px;color:var(--red);opacity:.85;transform:rotate(-8deg)}
+.excap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#b3262e;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
+.tag.soon{background:var(--red);color:#fff;border-color:var(--red)}
 .pimg{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:0;background:#fff;overflow:hidden}
 .pimg img{display:block;width:100%;height:auto}
 .pdays{display:grid;gap:8px}
@@ -342,7 +354,9 @@ const KO=new Set(['4946cd17','cd81f2e5','d42b4e1f','5b386dd0','9c54f13b','ec741f
 const IMGF=id=>`img/${L==='ko'&&KO.has(id)?'ko/':''}${id}.webp`,IMGT=id=>`img/${L==='ko'&&KO.has(id)?'ko/':''}${id}_t.webp`;
 const ic=(k,cls)=>`<img class="ic ${cls||''}" src="ico/${k}.webp" alt="" loading="lazy" width="64" height="64">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function autoDay(){if(!START)return null;const s=new Date(START+'T00:00:00');if(isNaN(s))return null;const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5)+1}
+let ST={};
+const seasonDay=()=>{if(!ST.seasonStart)return null;const s=new Date(ST.seasonStart+'T00:00:00');if(isNaN(s))return null;const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5)+1};
+function autoDay(){if(!START)return seasonDay();const s=new Date(START+'T00:00:00');if(isNaN(s))return null;const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5)+1}
 {const a=autoDay();if(a!=null)DAY=Math.max(1,Math.min(56,a))}
 
 /* ---------- original guide images ---------- */
@@ -357,7 +371,7 @@ const META=[
  ['905bdb50','intel',['8-server power analysis report','8개 서버전 전력 분석 리포트']],
  ['5ea63449','more',['Build an Oasis (greening)','오아시스 만들기 (녹화)']],['bef3d5ec','more',['Season 3 vs 7: differences','시즌 3 vs 7: 차이점']],['cb32b5cb','more',['Season 3 vs 7: fighting & factions','시즌 3 vs 7: 전투·진영']],['95a41104','more',['War Merit Shop: what to buy (Korean)','전쟁 공훈 상점: 무엇을 살까']],['ef356b5c','more',['Warriors Monument','전사 기념비']],['303bb899','more',['DJ Cat Base','DJ 캣 기지']]
 ];
-const CAP=Object.fromEntries(META.map(m=>[m[0],m[2]]));CAP.landplan=['D1J land-grab plan','D1J 땅따먹기 계획'];
+const CAP=Object.fromEntries(META.map(m=>[m[0],m[2]]));
 const grp=g=>META.filter(m=>m[1]===g).map(m=>m[0]);
 const FAN=['73ddf957','4946cd17','cefb8923'];
 const th=(id,group,cls)=>`<button class="thumb ${cls||''}" data-img="${id}" data-grp="${group}"><img src="${IMGT(id)}" alt="" loading="lazy"><span>${T(CAP[id])}</span></button>`;
@@ -373,7 +387,6 @@ const TABN=Object.fromEntries(TABS.map(t=>[t[0],t[1]]));
 const EV=[
  {id:'purge',n:['Purge Action','정화 작전'],c:'var(--green)',sp:[[1,7]]},
  {id:'dig',n:['Stronghold (Digsite) Conquest','거점(발굴지) 점령전'],c:'var(--gold)',sp:[[1,14]]},
- {id:'dplan',n:['D1J land-grab plan','D1J 땅따먹기 계획'],c:'var(--red)',pt:[[1,['Lv1 SH ×2 · +5h','Lv1 거점 2 · +5h']],[2,['Lv2 SH ×2 · +16h/+20h','Lv2 거점 2 · +16h/+20h']],[3,['Lv2 SH +0h · Lv1 city +12h','Lv2 거점 +0h · Lv1 도시 +12h']],[4,['Lv1 city +0h · Lv3 SH +2h','Lv1 도시 +0h · Lv3 거점 +2h']],[5,['Lv1 city +0h · Lv3 SH +1h','Lv1 도시 +0h · Lv3 거점 +1h']],[6,['Lv4 SH · Lv2 city +12h','Lv4 거점 · Lv2 도시 +12h']]]},
  {id:'merit',n:['War Merit Shop','전쟁 공훈 상점'],c:'var(--gold)',sp:[[1,56,['Open all season','시즌 내내']]]},
  {id:'green',n:['Greening (Oasis)','녹화 (오아시스)'],c:'var(--green)',sp:[[1,28,['Phase 1','1단계']],[29,56,['Phase 2','2단계']]]},
  {id:'ge',n:['Global Expedition','글로벌 원정'],c:'var(--teal)',sp:[[4,17,'P1'],[18,31,'P2'],[32,49,'P3']]},
@@ -388,7 +401,7 @@ const EV=[
  {id:'capitol',n:['Capitol Conquest','수도 정복전'],c:'var(--red)',pt:[[28,['Sunday of week 4','4주차 일요일']]]},
  {id:'final',n:['Rankings & Rewards','순위 확정·보상'],c:'var(--gold)',sp:[[50,56,'W8']]}
 ];
-const EVM=Object.fromEntries(EV.map(e=>[e.id,e]));
+const EVM=Object.fromEntries(EV.map(e=>[e.id,e]));EVM.dplan={n:['D1J land-grab plan','D1J 땅따먹기 계획'],c:'var(--red)'};
 const pct=d=>((d-1)/56*100).toFixed(3)+'%';
 function timeline(){
  const wk=Math.ceil(DAY/7);
@@ -438,7 +451,7 @@ function startBox(){
 const RULES=['Always follow R4/R5 instructions.|<b>Do NOT</b> kill a digsite boss without R4 instructions.|<b>Do NOT</b> enter a digsite without R4 approval.|Switch to Engineer only if leadership approves.|Check alliance markers and chat for the teleport location often.|Check your Combat Plans before daily activities and coordinate with the alliance.|Day 1: boost seasonal resource production and Curse Resistance, not combat power.','항상 R4/R5 지시를 따르세요.|R4 지시 없이 발굴지 보스를 <b>잡지 마세요</b>.|R4 승인 없이 발굴지에 <b>들어가지 마세요</b>.|엔지니어 전환은 운영진 승인 후에만.|연맹 마커와 채팅의 텔레포트 위치를 자주 확인하세요.|일일 활동 전에 전투 계획을 확인하고 연맹과 조율하세요.|1일차: 전투력보다 시즌 자원 생산과 저주 저항(Curse Resistance)에 집중.'];
 const WIMG=['4946cd17','cd81f2e5','d42b4e1f','5b386dd0','9c54f13b','ec741f85','ef94bdde','3c4d8454'];
 const W=[
- [['dplan','D1–6',['Land-grab plan: D1 two Lv1 strongholds (reset+5h) · D2 two Lv2 (+16h or +20h) · D3 two Lv2 (+0h), Lv1 cities (+12h) · D4 Lv1 cities (+0h), two Lv3 (+2h) · D5 Lv1 cities (+0h), Lv3 (+1h), Lv4 (TBD) · D6 Lv4 (TBD), Lv2 cities (+12h).','땅따먹기 계획: 1일차 Lv1 거점 2곳(reset+5h) · 2일차 Lv2 거점 2곳(+16h 또는 +20h) · 3일차 Lv2 거점(+0h), Lv1 도시(+12h) · 4일차 Lv1 도시(+0h), Lv3 거점 2곳(+2h) · 5일차 Lv1 도시(+0h), Lv3 거점(+1h), Lv4 거점(미정) · 6일차 Lv4 거점(미정), Lv2 도시(+12h).']],['purge','D1–7',['Build resistance and climb the ranks for first bloods. Lasts 7 days.','저항을 올리고 순위를 올려 퍼스트 블러드 보상을 노리세요. 7일간.']],['dig','D1–14',['Use your resistance to occupy digging sites and climb the ranks. Alliance Center expected to open on Day 2.','저항으로 발굴지를 점령하고 순위를 올리세요. 동맹 센터는 2일차 개방 예정.']],['city','D3 · D6',['Day 3: Lv1 cities open. Day 6: Lv2 cities open. Once a level unlocks, those cities can be attacked on any day.','3일차 Lv1 도시, 6일차 Lv2 도시 개방. 한 번 열린 레벨은 이후 아무 날이나 공격 가능.']],['merit','D1–56',['War Merit Shop opens and lasts the entire 8 weeks.','전쟁 공훈 상점 개방, 8주 내내 유지.']],['hero','W1',['Pick your first hero to awaken: Carlie, McGregor or Murphy.','첫 각성 영웅 선택: 칼리(Carlie), 맥그리거(McGregor), 머피(Murphy).']],['ge','D4–17',['Phase 1 active.','1단계 진행.']]],
+ [['dplan','D1–6',['D1J land-grab plan: revealed after the season opens.','D1J 땅따먹기 계획: 시즌 오픈 후 공개 예정.']],['purge','D1–7',['Build resistance and climb the ranks for first bloods. Lasts 7 days.','저항을 올리고 순위를 올려 퍼스트 블러드 보상을 노리세요. 7일간.']],['dig','D1–14',['Use your resistance to occupy digging sites and climb the ranks. Alliance Center expected to open on Day 2.','저항으로 발굴지를 점령하고 순위를 올리세요. 동맹 센터는 2일차 개방 예정.']],['city','D3 · D6',['Day 3: Lv1 cities open. Day 6: Lv2 cities open. Once a level unlocks, those cities can be attacked on any day.','3일차 Lv1 도시, 6일차 Lv2 도시 개방. 한 번 열린 레벨은 이후 아무 날이나 공격 가능.']],['merit','D1–56',['War Merit Shop opens and lasts the entire 8 weeks.','전쟁 공훈 상점 개방, 8주 내내 유지.']],['hero','W1',['Pick your first hero to awaken: Carlie, McGregor or Murphy.','첫 각성 영웅 선택: 칼리(Carlie), 맥그리거(McGregor), 머피(Murphy).']],['ge','D4–17',['Phase 1 active.','1단계 진행.']]],
  [['dig','D8–14',['Stronghold Conquest continues: occupy digging sites, climb the ranks.','거점 점령전 계속: 발굴지 점령, 순위 경쟁.']],['rotd','D9 · D12',['Defend the Alliance Center against mummy attacks. Day 9: 1st attack. Day 12: 2nd attack.','미라의 공격으로부터 동맹 센터 방어. 9일차 1차, 12일차 2차.']],['city','D10 · D13',['Day 10: Lv3 cities open. Day 13: Lv4 cities open.','10일차 Lv3, 13일차 Lv4 도시 개방.']],['trade','D14',['Lv1 & 2 trade posts open.','Lv1·2 교역소 개방.']]],
  [['worm','D15–49',['Kill sandworms and complete missions for rewards. Lasts 5 weeks.','샌드웜 처치·미션 완료로 보상. 5주간 진행.']],['temple','D15',['Lv1 temples open. Win temples to gain alliance skills.','Lv1 신전 개방. 신전을 점령해 연맹 스킬 획득.']],['rotd','D16 · D19',['3rd attack on Day 16, 4th attack on Day 19.','16일차 3차, 19일차 4차 공격.']],['city','D17 · D20',['Day 17: Lv5 cities open. Day 20: Lv6 cities open.','17일차 Lv5, 20일차 Lv6 도시 개방.']],['trade','D18 · D21',['Day 18: Lv3 & 4 trade posts open. Day 21: Lv1 & 2 contest.','18일차 Lv3·4 개방, 21일차 Lv1·2 쟁탈.']],['hero','W3',['Second hero available for awakening.','두 번째 영웅 각성 가능.']],['ge','D18–31',['Phase 2.','2단계.']],['faction','W3',['The system picks two faction leaders; choose one (if full, you are force-joined to the other). Duel for invasion rights to gain control of Gold Dust.','시스템이 진영 리더 2명을 정하고 한쪽을 선택(가득 차면 다른 쪽으로 강제 배정). 침공권을 걸고 결투해 금가루 지배권 확보.']]],
  [['temple','D22',['Lv1 & 2 temples open.','Lv1·2 신전 개방.']],['rotd','D23 · D26',['5th attack on Day 23, 6th attack on Day 26. Final week.','23일차 5차, 26일차 6차 공격. 마지막 주.']],['gold','D24 · D27',["Every Wednesday and Saturday: prep at reset +12h (12:00 ST), battle at reset +12h30 (12:30 ST), up to 40 min. Factions switch between attacking and defending; the attacking faction declares war on a defending faction's Alliance Center. Win battles to secure Goldust.",'매주 수·토: 리셋+12시간(서버 12:00) 준비, 리셋+12시간 30분(서버 12:30) 전투 시작, 최대 40분. 진영이 공격·수비를 번갈아 맡고, 공격 진영이 수비 진영의 동맹 센터에 선전포고. 승리해 금가루 확보.']],['trade','D25 · D28',['Day 25: Lv3 & 4 contest. Day 28: Lv1 & 2 contest.','25일차 Lv3·4, 28일차 Lv1·2 쟁탈.']],['capitol','D28',['Capitol Conquest on Sunday of week 4.','4주차 일요일 수도 정복전.']],['worm','W4',['Worm Slayer continues.','웜 슬레이어 계속.']]],
@@ -468,21 +481,22 @@ const SS=[
 ];
 
 const LAND=[
- [1,'#e0352b',[[['Lv1 strongholds ×2','Lv1 거점 2곳'],[5]]]],
- [2,'#f0a830',[[['Lv2 strongholds ×2','Lv2 거점 2곳'],[16,20]]]],
- [3,'#f2dc3a',[[['Lv2 strongholds ×2','Lv2 거점 2곳'],[0]],[['Lv1 cities ×2','Lv1 도시(마을) 2곳'],[12]]]],
- [4,'#86c94f',[[['Lv1 cities ×2','Lv1 도시(마을) 2곳'],[0]],[['Lv3 strongholds ×2','Lv3 거점 2곳'],[2]]]],
- [5,'#9fd3ee',[[['Lv1 cities ×2','Lv1 도시(마을) 2곳'],[0]],[['Lv3 stronghold ×1','Lv3 거점 1곳'],[1]],[['Lv4 stronghold','Lv4 거점'],null]]],
- [6,'#c262cf',[[['Lv4 stronghold','Lv4 거점'],null],[['Lv2 cities (altar) ×2','Lv2 도시(제단) 2곳'],[12]]]]
+ [1,'#e0352b',[['Lv1 strongholds ×2','Lv1 거점 2곳']]],
+ [2,'#f0a830',[['Lv2 strongholds ×2','Lv2 거점 2곳']]],
+ [3,'#f2dc3a',[['Lv2 strongholds','Lv2 거점'],['Lv1 cities','Lv1 도시']]],
+ [4,'#86c94f',[['Lv1 cities','Lv1 도시'],['Lv3 strongholds','Lv3 거점']]],
+ [5,'#9fd3ee',[['Lv1 cities','Lv1 도시'],['Lv3 · Lv4 strongholds','Lv3·Lv4 거점']]],
+ [6,'#c262cf',[['Lv4 stronghold','Lv4 거점'],['Lv2 cities','Lv2 도시']]]
 ];
-const kst=h=>{const x=11+h,hh=String(x%24).padStart(2,'0')+':00';return x>=24?T(['next day ','다음날 '])+hh:hh};
-const rs=hs=>hs?hs.map(h=>`reset +${h}h <span class="note">(${kst(h)})</span>`).join(T([' or ',' 또는 '])):T(['time TBD','시간 미정']);
-const planH=()=>`<div class="panel plan7"><div class="phead"><h2>${T(['D1J land-grab plan: Days 1–6','D1J 땅따먹기 계획: 1~6일차'])}</h2><span class="tag">${T(['Korean time in brackets · reset 11:00','괄호 안은 한국 시간 · 리셋 11:00 기준'])}</span></div>
- <div class="pgrid"><div><button class="pimg" data-img="landplan" data-grp="plan" aria-label="${T(['Open plan map','계획 지도 크게 보기'])}"><img src="img/landplan.webp" alt="" width="1080" height="407"></button><p class="note" style="margin:6px 0 0">${T(['Tap to enlarge. Colours match the days on the right.','눌러서 크게 보기. 색은 오른쪽 일차와 같습니다.'])}</p>
- <p style="margin:12px 0 0"><b>${T(['Start position','시작 지점'])}</b>: ${T(["6 o'clock (south) or 12 o'clock (north). Follow the leadership announcement.",'6시 방향(남) 또는 12시 방향(북). 운영진 공지를 따르세요.'])}</p>
- <p class="note" style="margin:6px 0 0">${T(['Plan map names: village = Lv1 city, altar = Lv2, city = Lv3, shrine = Lv4, tomb = Lv5, plaza = Lv6, pyramid = Lv7 Capitol. “1요” = Lv1 stronghold.','계획 지도 이름: 마을 = Lv1 도시, 제단 = Lv2, 도시 = Lv3, 사원 = Lv4, 무덤 = Lv5, 광장 = Lv6, 피라미드 = Lv7 수도. “1요” = Lv1 거점(요새).'])}</p></div>
- <div class="pdays">${LAND.map(([d,c,it])=>`<div class="pdrow"><span class="pchip" style="--c:${c}">${T(['Day ',''])}${d}${T(['','일차'])}</span><ul>${it.map(([n,h])=>`<li><b>${T(n)}</b><br>${rs(h)}</li>`).join('')}</ul></div>`).join('')}</div></div>
- <p class="note" style="margin:10px 0 0">${T(['Max 2 strongholds per day; Lv1 cities open on Day 3 and Lv2 on Day 6. Times marked TBD will be announced. Always wait for the R4/R5 call.','거점은 하루 최대 2곳. Lv1 도시는 3일차, Lv2 도시는 6일차 개방. 시간 미정 항목은 추후 공지. 항상 R4/R5 지시 후 이동.'])}</p></div>`;
+const EXC={'11,2':3,'9,0':3,'11,3':4,'8,0':4,'11,4':5,'7,0':5,'10,3':6,'8,1':6};
+const EXS=[[11,2,1],[10,1,1],[10,3,2],[9,2,2],[10,4,3],[8,2,3],[9,4,4],[8,3,4],[9,5,5],[8,4,5],[7,4,6]];
+const exMap=()=>{const col=d=>LAND[d-1][1];let h='';G.forEach((row,i)=>row.forEach((code,j)=>{const d=EXC[i+','+j];h+=`<i style="${d?`background:${col(d)};border-color:rgba(0,0,0,.45)`:''}">${d?d:''}</i>`}));
+ h+=EXS.map(([r,c,d])=>`<b style="left:${c/12*100}%;top:${r/12*100}%;background:${col(d)}">${d}</b>`).join('');
+ return `<div class="exmap" role="img" aria-label="${T(['Example plan map, south-west start','예시 계획 지도, 남서쪽 시작'])}">${h}<span class="exwm">${T(['EXAMPLE','예시'])}</span><span class="excap">${T(['Capitol','수도'])}</span></div>`};
+const planH=()=>`<div class="panel plan7"><div class="phead"><h2>${T(['D1J land-grab plan: Days 1–6','D1J 땅따먹기 계획: 1~6일차'])}</h2><span class="tag soon">${T(['Revealed after the season opens','시즌 오픈 후 공개 예정'])}</span></div>
+ <div class="pgrid"><div>${exMap()}<p class="note" style="margin:6px 0 0">${T(['Example only: a south-west start. Squares are buildings (number = day), dots are strongholds. The real start, targets and times are shared in alliance chat after the season opens.','예시입니다: 남서쪽에서 시작하는 경우. 네모는 건물(숫자 = 일차), 동그라미는 거점입니다. 실제 시작 지점·목표·시간은 시즌 오픈 후 연맹 채팅으로 공유합니다.'])}</p></div>
+ <div class="pdays">${LAND.map(([d,c,it])=>`<div class="pdrow"><span class="pchip" style="--c:${c}">${T(['Day ',''])}${d}${T(['','일차'])}</span><ul>${it.map(n=>`<li><b>${T(n)}</b></li>`).join('')}<li class="note">${T(['Time: announced after opening','시간: 오픈 후 공지'])}</li></ul></div>`).join('')}</div></div>
+ <p class="note" style="margin:10px 0 0">${T(['Max 2 strongholds per day; Lv1 cities open on Day 3 and Lv2 on Day 6. Always wait for the R4/R5 call.','거점은 하루 최대 2곳. Lv1 도시는 3일차, Lv2 도시는 6일차 개방. 항상 R4/R5 지시 후 이동.'])}</p></div>`;
 const sec=(n,t,b)=>`<div class="panel sec"><h3><span class="num">${n}</span>${T(t)}</h3>${b}</div>`;
 
 const G=['TP1 SST1 1 1 1 1 1 1 1 1 SST1 GC','SST1 TP1 ST1 2 2 2 2 2 2 ST1 GC SST1','1 ST1 TP2 FT2 3 3 3 3 TT2 LT3 ST1 1','1 2 FT2 TP3 4 4 4 4 IT3 TT2 2 1','1 2 3 4 TP4 5 5 MT4 4 3 2 1','1 2 3 4 5 6 6 5 4 3 2 1','1 2 3 4 5 6 6 5 4 3 2 1','1 2 3 4 MT4 5 5 TP4 4 3 2 1','1 2 TT2 IT3 4 4 4 4 TP3 FT2 2 1','1 ST1 LT3 TT2 3 3 3 3 FT2 TP2 ST1 1','SST1 GC ST1 2 2 2 2 2 2 ST1 TP1 SST1','GC SST1 1 1 1 1 1 1 1 1 SST1 TP1'].map(r=>r.split(' '));
@@ -599,6 +613,19 @@ const cmpTable=()=>`<div class="scroll"><table class="cmp"><tr><th></th><th>${T(
 const COSM=[[['Warriors Monument (decoration)','전사 기념비 (장식)'],["Upgrade Taylor to at least 1★. Taylor's shards are sold only in the VIP section.|Complete Radar Tasks: 1★ gives an Exquisite Adventure Chest, 4★ a Deluxe Adventure Chest. Both can contain pieces.|Each chest has a <b>2.0%</b> chance to contain a monument piece. Drops are random, not guaranteed.",'테일러(Taylor)를 최소 1★로. 테일러 조각은 VIP 상점에서만 구매 가능.|레이더 임무 완료: 1★ = 정교한 모험 상자, 4★ = 고급 모험 상자. 둘 다 조각이 나올 수 있음.|상자마다 기념비 조각 <b>2.0%</b> 확률. 무작위이며 보장 없음.']],[['DJ Cat Base (skin)','DJ 캣 기지 (스킨)'],['Option 1: collect 4,000 Gift Coupons by receiving gifts. 14 gifts × 300 = 4,200 is enough; 13 = 3,900 is just short.|Option 2: buy with 4,000 Cosmetic Tokens.|Coupon values: Romance Rocket 150, Royal Racer 300, Royal Crown 300. Other UR gifts (excluding free ones) give 300 each.','방법 1: 선물을 받아 선물 쿠폰 4,000장 모으기. 300짜리 14개 = 4,200 충분, 13개 = 3,900 부족.|방법 2: 코스튬 토큰 4,000개로 구매.|쿠폰 값: 로맨스 로켓 150, 로열 레이서 300, 로열 크라운 300. 기타 UR 선물(무료 제외) 각 300.']]];
 const NOTES=['Week 5 Goldust: the image says Day 31 and Day 33; the Wed/Sat pattern points to Day 34.|Temple tiers: one guide numbers the 7 skills 1–7, but temples open in tiers 1–4 (Days 15, 22, 29, 36).|Starshimmer Temple = Starlit Temple = Stars Mirror. Sandworm Hive = Sandworm Nest. Targeted Strike = Targeted Breakthrough.|Mummy Army: article says up to 3 teams and 4 s; the in-game Guardian Army card says up to 5 troops and 30 s.|Sandworm Bomb repeat-hit immunity and Prisoner distribution: the article differs from earlier screenshots. The card says 10 min immunity and 5 nearby allies.|City buff %: the source table lists Lv5 at 25% and Lv6 at 20%.|Tesla Coil is a Muse skill (with Thunder Feathers), not a temple skill. Tranquil Rewind from the early preview does not appear in later data.|Combat Lab unlock levels differ between the card images and a community post; the lab page shows both.','5주차 금가루: 이미지엔 31·33일차, 수·토 규칙상 34일차가 맞아 보임.|신전 등급: 한 가이드는 스킬 7종을 1~7로 번호를 매겼지만 개방은 1~4등급(15·22·29·36일차).|별빛 신전 = Starlit Temple = Stars Mirror. 샌드웜 둥지 = Sandworm Nest. 집중 타격 = Targeted Breakthrough.|미라 군단: 기사는 최대 3팀·4초, 인게임 수호 군단 카드는 최대 5부대·30초.|샌드웜 폭탄 재피격 면역과 포로 분배: 기사와 이전 스크린샷이 다름. 카드 기준 면역 10분, 근처 아군 5명.|도시 버프 %: 원본 표에 Lv5 25%, Lv6 20%로 표기.|테슬라 코일은 신전 스킬이 아니라 뮤즈 스킬(썬더 페더와 함께). 초기 예고의 평온한 되감기는 이후 자료에 없음.|전투 연구소 해금 레벨이 카드 이미지와 커뮤니티 글에서 다름. 연구소 탭에 둘 다 표시.'];
 
+const fmtN=v=>typeof v==='number'?v.toLocaleString():esc(v);
+function statusTiles(){
+ const d=seasonDay();let dd,ds;
+ if(d==null){dd='D-?';ds=T(['Season start date: to be announced','시즌 시작일 공지 예정'])}
+ else if(d<1){dd='D-'+(1-d);ds=T(['Until Season 7 starts','시즌 7 시작까지'])}
+ else if(d<=56){dd='D'+d;ds=T([`Day ${d} of 56 · ${56-d} days left`,`56일 중 ${d}일차 · ${56-d}일 남음`])}
+ else{dd=T(['Ended','종료']);ds=T(['Season 7 has ended','시즌 7 종료'])}
+ const v=(x,suf)=>x==null||x===''?'—':fmtN(x)+(suf||'');
+ const tiles=[[dd,ds,1],[v(ST.citiesHeld,' / 8'),T(['Cities we hold','우리 연맹 점령 도시'])],[v(ST.strongholdsHeld,' / 8'),T(['Strongholds we hold','점령 거점'])],[v(ST.goldust),T(['Gold Dust earned','획득 금가루'])],[ST.goldustRank==null?'—':'#'+fmtN(ST.goldustRank),T(['Gold Dust ranking','금가루 순위'])],[ST.allianceRank==null?'—':'#'+fmtN(ST.allianceRank),T(['Alliance ranking','연맹 순위'])]];
+ const empty=[ST.citiesHeld,ST.strongholdsHeld,ST.goldust,ST.goldustRank,ST.allianceRank].every(x=>x==null||x==='');
+ return `<div class="figs st">${tiles.map(([b,s,k])=>`<div class="fig1 ${k?'dday':''}"><b>${b}</b><span>${s}</span></div>`).join('')}</div><p class="note stnote">${empty?T(['Alliance results update once the season starts.','연맹 성과는 시즌 시작 후 업데이트됩니다.']):T(['Last updated: ','마지막 업데이트: '])+esc(ST.updated||'—')}</p>`;
+}
+
 /* ---------- views ---------- */
 const V={};
 const TILE={schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],intel:['905bdb50',['8-server tiers, whales, counters, #794 strategy','8개 서버 티어·고래·상성·#794 전략']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
@@ -607,13 +634,8 @@ V.home=()=>`
  <div class="hgrid">
   <div>
    <h1>${T(['D1J Season 7 war room','D1J 시즌 7 작전 본부'])}</h1>
-   <p class="lede">${T(['Everything our alliance needs for Last War Season 7, Return to the Golden Realm: the 8-week schedule, Day 1 priorities, the map, temple skills and Combat Lab plans, with the original guide images.','라스트 워 시즌 7 「황금의 땅으로의 귀환」 대비 자료를 한곳에 모았습니다. 8주 일정, 1일차 우선순위, 지도, 신전 스킬, 전투 연구소 계획과 원본 가이드 이미지까지 확인하세요.'])}</p>
-   <div class="figs">
-    <div class="fig1"><b>8${T([' weeks','주'])}</b><span>${T(['Season length, 56 days','시즌 기간 56일'])}</span></div>
-    <div class="fig1"><b>144</b><span>${T(['Buildings on a 12×12 grid','12×12 격자 건물 수'])}</span></div>
-    <div class="fig1"><b>8 · 8 · 3</b><span>${T(['Hold caps: cities, strongholds, temples','보유 상한: 도시·거점·신전'])}</span></div>
-    <div class="fig1"><b>+10%</b><span>${T(['March speed for the Capitol holder','수도 점령 시 행군 속도'])}</span></div>
-   </div>
+   <p class="lede rally">${T(["We all know it: real life wears us down, the game has been running a long time, and the same chores on repeat have left everyone tired. Along the way we drifted apart and lost some of the spark. <b>But we're back together! The season is back, and we can win. Let's give it everything one more time!</b>","다들 현실에 치이기도 하고, 게임도 오래되다 보니 매번 반복되는 숙제와 똑같은 방식에 지쳐 있다는 것을 모두 잘 알고 있습니다. 그 와중에 서로 찢어지고 흥미도 잃어가고 있습니다. <b>하지만! 다시 뭉쳤고! 시즌이 다시 돌아왔고! 우리는 승리할 수 있습니다. 다시 한번 힘을 내봅시다!</b>"])}</p>
+   ${statusTiles()}
    <div class="cta"><a class="pri" href="#schedule">${T(["This week's schedule →",'이번 주 일정 보기 →'])}</a><a href="#start">${T(['Day 1 checklist','1일차 체크리스트'])}</a><button data-act="share">${T(['Share link','링크 공유'])}</button></div>
   </div>
   <div class="banner"><img src="img/banner.webp" alt="D1J Stronger Together" width="1200" height="675"></div>
@@ -868,7 +890,7 @@ function buildIdx(){
  const a=[],add=(tab,title,text,hash)=>a.push({tab,title:strip(T(title)),text:strip(Array.isArray(text)?T(text):text).replace(/\|/g,' · '),hash:hash||tab});
  EV.forEach(e=>add('home',e.n,(e.sp||[]).map(s=>'D'+s[0]+'–'+s[1]).concat((e.pt||[]).map(p=>'D'+p[0]+' '+T(p[1]))).join(', ')));
  W.forEach((w,i)=>w.forEach(([id,dd,tx])=>add('schedule',[wkName(i+1)+' · '+T(EVM[id].n),wkName(i+1)+' · '+T(EVM[id].n)],dd+' — '+T(tx))));
- LAND.forEach(([d,c,it])=>add('start',['D1J land-grab plan · Day '+d,'D1J 땅따먹기 계획 · '+d+'일차'],[it.map(x=>x[0][0]+' '+(x[1]?x[1].map(h=>'reset+'+h+'h').join('/'):'TBD')).join(', '),it.map(x=>x[0][1]+' '+(x[1]?x[1].map(h=>'reset+'+h+'h').join('/'):'미정')).join(', ')]));
+ add('start',['D1J land-grab plan','D1J 땅따먹기 계획'],['Revealed after the season opens','시즌 오픈 후 공개 예정']);
  SS.forEach(s=>add('start',s[0],s[1]));CHECK.forEach(c=>add('start',['Day 1 checklist','1일차 체크리스트'],c));
  SKILLS.forEach(s=>add('temples',[TMP[s.k].sk[0]+' · '+TMP[s.k].n[0],TMP[s.k].sk[1]+' · '+TMP[s.k].n[1]],s.d));
  CARDS.forEach(c=>add('lab',[c[2][0],c[2][1]+' ('+c[2][0]+')'],c[3]));LS.forEach(s=>add('lab',s[0],s[1]));
@@ -923,7 +945,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]')){closeMenu();return}
  if(e.target===$('#menu')){closeMenu();return}
  const t=e.target.closest('button');if(!t)return;
- if(t.dataset.img){const g=t.dataset.grp;const ids=g==='fan'?FAN:g==='plan'?['landplan']:grp(g);openLB(ids,Math.max(0,ids.indexOf(t.dataset.img)));return}
+ if(t.dataset.img){const g=t.dataset.grp;const ids=g==='fan'?FAN:grp(g);openLB(ids,Math.max(0,ids.indexOf(t.dataset.img)));return}
  if(t.dataset.gs){const s=t.closest('.galhead').nextElementSibling;s.scrollBy({left:+t.dataset.gs*s.clientWidth*.8,behavior:'smooth'});return}
  const a=t.dataset.act;
  if(a==='lbclose')closeLB();
@@ -969,6 +991,7 @@ document.addEventListener('change',e=>{
 addEventListener('scroll',()=>{$('#totop').hidden=scrollY<700},{passive:true});
 addEventListener('hashchange',()=>{closeLB();closeMenu();render();const w=route()==='schedule'?document.getElementById('w'+Math.ceil(DAY/7)):null;if(w&&DAY>7)w.scrollIntoView();else scrollTo(0,0)});
 render();
+fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{ST=j||{};if(!START){const d=seasonDay();if(d!=null)DAY=Math.max(1,Math.min(56,d))}render()}).catch(()=>{});
 }
 </script>
 </body>
