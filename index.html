@@ -688,8 +688,7 @@ V.home=()=>`
   </div>
  </div>
  ${gal('schedule',['Weekly posters','주차별 포스터'],1)}
- <div class="grid2" style="margin-top:26px">
-  <div class="panel warn"><h3>${T(['Alliance rules','연맹 규칙'])}</h3>${UL(RULES)}</div>
+ <div style="margin-top:26px">
   <div class="tiles">${TABS.slice(1).map(([id,n])=>`<a class="tile" href="#${id}"><img src="${IMGT(TILE[id][0])}" alt="" loading="lazy"><b>${T(n)}</b><span>${T(TILE[id][1])}</span></a>`).join('')}</div>
  </div>
 </div></section>`;
