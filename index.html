@@ -190,11 +190,46 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .map.filt .cell button{opacity:.15}
 .map.filt .cell button.on{opacity:1}
 .cap{position:absolute;left:50%;top:50%;width:6.5%;aspect-ratio:1;transform:translate(-50%,-50%);background:#b3262e;color:#fff;border:2px solid #fff;border-radius:8px;font-family:"Black Han Sans",sans-serif;font-size:22px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.map2{position:relative;min-width:560px;aspect-ratio:1;border:2px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));container-type:inline-size}
+.zc{background:var(--z);border-right:1px solid rgba(90,60,0,.2);border-bottom:1px solid rgba(90,60,0,.2);display:grid;place-items:center;min-height:0}
+.shb{width:42%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(60,40,0,.45);background:var(--panel);color:var(--ink);font-size:clamp(8px,1.6cqw,12px);font-weight:700;padding:0;line-height:1;transition:transform .12s,opacity .15s}
+.bd{position:absolute;width:5.6%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(0,0,0,.5);border-radius:5px;background:var(--c);color:var(--t,#fff);font-weight:700;font-size:clamp(8px,1.75cqw,13px);letter-spacing:-.02em;padding:0;line-height:1;z-index:2;transition:transform .12s,opacity .15s}
+.capb{width:84%;aspect-ratio:1;border-radius:8px;background:#b3262e;color:#fff;border:2px solid #fff;font-family:"Black Han Sans",sans-serif;font-size:clamp(14px,3cqw,24px);padding:0;box-shadow:0 2px 0 rgba(0,0,0,.3);z-index:3}
+.bd:hover,.shb:hover,.bd.sel,.shb.sel,.capb.sel{outline:2px solid var(--ink);outline-offset:1px}
+.bd.sel{transform:translate(-50%,-50%) scale(1.15)}
+.shb.own{background:#1d5fd6;color:#fff;border:2px solid #ffd166}
+.bd.own,.capb.own{box-shadow:0 0 0 3px #1d5fd6,0 0 0 5px #ffd166}
+.shb.drop{background:#ff7a1a;border-color:#fff;color:#fff}
+.bd.drop,.capb.drop{box-shadow:0 0 0 3px #ff7a1a,0 0 0 5px #fff}
+.map2.filt .bd,.map2.filt .shb,.map2.filt .capb{opacity:.15}
+.map2.filt .on{opacity:1}
+.map2.edit{cursor:crosshair;border-color:#1d5fd6;box-shadow:0 0 0 3px color-mix(in srgb,#1d5fd6 35%,transparent)}
+.ownp h3{margin-bottom:6px}
+.capbar{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.capbar .hbar{margin:0;height:9px}
+.capbar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.capbar.over b{color:var(--red)}
+.capbar.over .hbar div{background:var(--red)}
+.prod{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:8px 0 4px}
+.prod b{color:var(--gold)}
+.drops{margin:6px 0 0;padding:0;list-style:none;font-size:14px}
+.drops li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.drops li i{flex:none;width:10px;height:10px;border-radius:50%;background:#ff7a1a}
+.drops li em{font-style:normal;margin-left:auto;white-space:nowrap;color:var(--mute)}
+.drops li.past em{color:var(--red);font-weight:700}
+.ebtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ebtns button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-height:36px}
+.ebtns button[aria-pressed=true],.ebtns button.pri{background:#1d5fd6;color:#fff;border-color:#1d5fd6}
+.oblock{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.oblock .st{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.oblock .st.on{background:#1d5fd6;color:#fff;border-color:#1d5fd6}
+.oblock label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.oblock input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .legend button{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
 .legend button i{width:12px;height:12px;border-radius:3px;background:var(--c);border:1px solid rgba(0,0,0,.3)}
 .legend button[aria-pressed=true]{border-color:var(--ink);background:var(--panel2);font-weight:700}
-.insp{position:sticky;top:120px}
+.insp{position:sticky;top:120px;align-self:start}
 .insp .ic{float:right;margin:0 0 8px 10px}
 .insp h3{margin-bottom:4px}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -646,8 +681,8 @@ function statusTiles(){
  else if(d<=56){dd='D'+d;ds=T([`Day ${d} of 56 · ${56-d} days left`,`56일 중 ${d}일차 · ${56-d}일 남음`])}
  else{dd=T(['Ended','종료']);ds=T(['Season 7 has ended','시즌 7 종료'])}
  const v=(x,suf)=>x==null||x===''?'—':fmtN(x)+(suf||'');
- const tiles=[[dd,ds,1],[v(ST.citiesHeld,' / 8'),T(['Cities we hold','우리 연맹 점령 도시'])],[v(ST.strongholdsHeld,' / 8'),T(['Strongholds we hold','점령 거점'])],[v(ST.goldust),T(['Gold Dust earned','획득 금가루'])],[ST.goldustRank==null?'—':'#'+fmtN(ST.goldustRank),T(['Gold Dust ranking','금가루 순위'])],[ST.allianceRank==null?'—':'#'+fmtN(ST.allianceRank),T(['Alliance ranking','연맹 순위'])]];
- const empty=[ST.citiesHeld,ST.strongholdsHeld,ST.goldust,ST.goldustRank,ST.allianceRank].every(x=>x==null||x==='');
+ const tiles=[[dd,ds,1],[v(ST.citiesHeld??(Object.keys(OWN).length?ownStats().city:null),' / 8'),T(['Cities we hold','우리 연맹 점령 도시'])],[v(ST.strongholdsHeld??(Object.keys(OWN).length?ownStats().sh:null),' / 8'),T(['Strongholds we hold','점령 거점'])],[v(ST.goldust),T(['Gold Dust earned','획득 금가루'])],[ST.goldustRank==null?'—':'#'+fmtN(ST.goldustRank),T(['Gold Dust ranking','금가루 순위'])],[ST.allianceRank==null?'—':'#'+fmtN(ST.allianceRank),T(['Alliance ranking','연맹 순위'])]];
+ const empty=!Object.keys(OWN).length&&[ST.citiesHeld,ST.strongholdsHeld,ST.goldust,ST.goldustRank,ST.allianceRank].every(x=>x==null||x==='');
  return `<div class="figs st">${tiles.map(([b,s,k])=>`<div class="fig1 ${k?'dday':''}"><b>${b}</b><span>${s}</span></div>`).join('')}</div><p class="note stnote">${empty?T(['Alliance results update once the season starts.','연맹 성과는 시즌 시작 후 업데이트됩니다.']):T(['Last updated: ','마지막 업데이트: '])+esc(ST.updated||'—')}</p>`;
 }
 
@@ -721,10 +756,75 @@ V.start=()=>{
  </div></section>`;
 };
 const kind=code=>/^\d$/.test(code)?'city':code==='GC'?'gc':code.startsWith('TP')?'tp':'tmp';
-function info(code){
- const k=kind(code);
+const pad2=n=>String(n).padStart(2,'0');
+const shLv=(r,c)=>1+Math.min(r,c,12-r,12-c);
+const SHNAME=['','마을','제단','도시','사원','무덤','광장','피라미드'];
+function itemOf(id){
+ if(id==='cap')return{k:'cap'};
+ const i=+id.slice(1,3),j=+id.slice(3,5);
+ if(id[0]==='s')return{k:'sh',r:i,c:j,lv:shLv(i,j)};
+ const code=G[i][j];return{k:kind(code),code,i,j};
+}
+const ownable=id=>{const x=itemOf(id);return x.k==='sh'||x.k==='city'||x.k==='tmp'||x.k==='cap'};
+let OWN={},OWNSRC='shared',EDIT=false,SEL='cap';
+const encOwn=o=>Object.keys(o).sort().map(k=>k+(o[k]?'@'+o[k].replace(/[-T:]/g,''):'')).join('_');
+const decOwn=s=>{const o={};String(s||'').split('_').forEach(p=>{if(!p)return;const [k,d]=p.split('@');if(!/^(b\d{4}|s\d{4}|cap)$/.test(k))return;o[k]=d&&/^\d{12}$/.test(d)?`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}T${d.slice(8,10)}:${d.slice(10,12)}`:''});return o};
+function initOwn(){
+ let q=null;try{q=new URLSearchParams(location.search).get('m')}catch(e){}
+ if(q!=null){OWN=decOwn(q);OWNSRC='link';save('d1j-own',encOwn(OWN));return}
+ const l=load('d1j-own',null);
+ if(l!=null){OWN=decOwn(l);OWNSRC='local';return}
+ OWN=decOwn(ST.map||'');OWNSRC='shared';
+}
+const kstMs=d=>new Date(d+':00+09:00').getTime();
+const fmtKst=d=>{const x=new Date(kstMs(d)+9*36e5);return `${x.getUTCMonth()+1}/${x.getUTCDate()} ${pad2(x.getUTCHours())}:${pad2(x.getUTCMinutes())}`};
+const rel=d=>{const ms=kstMs(d)-Date.now(),a=Math.abs(ms),h=Math.floor(a/36e5),m=Math.floor(a%36e5/6e4),s=h?`${h}${T(['h ','시간 '])}${m}${T(['m','분'])}`:`${m}${T(['m','분'])}`;return ms<0?T([`${s} ago`,`${s} 지남`]):T([`in ${s}`,`${s} 후`])};
+function itemName(id){const x=itemOf(id);if(x.k==='cap')return T(['Capitol Lv7','수도 Lv7']);if(x.k==='sh')return T([`Lv${x.lv} stronghold`,`Lv${x.lv} 거점`]);if(x.k==='city')return T([`Lv${x.code} city`,`Lv${x.code} 도시`+(+x.code===3?'':`(${SHNAME[+x.code]})`)]);if(x.k==='tmp'){const b=x.code.replace(/\d/g,'');return T(TMP[b].n)}return x.code}
+function ownStats(){
+ const s={city:0,sh:0,tmp:0,cap:0,gold:0,mith:0};
+ Object.keys(OWN).forEach(id=>{const x=itemOf(id);if(x.k==='city'){s.city++;s.gold+=+x.code*100}else if(x.k==='sh'){s.sh++;s.mith+=80+20*x.lv}else if(x.k==='tmp')s.tmp++;else if(x.k==='cap')s.cap=1});
+ return s;
+}
+function ownPanel(){
+ const s=ownStats();
+ const bar=(n,cap,lab)=>`<div class="capbar ${n>cap?'over':''}"><span>${lab}</span><div class="hbar" style="--c:#1d5fd6"><div style="width:${Math.min(100,n/cap*100)}%"></div></div><b>${n} / ${cap}</b></div>`;
+ const dr=Object.keys(OWN).filter(k=>OWN[k]).sort((a,b)=>kstMs(OWN[a])-kstMs(OWN[b]));
+ const over=s.city>8||s.sh>8||s.tmp>3;
+ const src={shared:['Alliance shared map','연맹 공유 지도'],local:['Edited on this device','이 기기에서 수정한 지도'],link:['Loaded from a shared link','공유 링크로 받은 지도']}[OWNSRC];
+ return `<h3>${T(['Our holdings','우리 연맹 점령 현황'])}</h3><span class="tag">${T(src)}</span>
+ ${bar(s.city,8,T(['Cities','도시']))}${bar(s.sh,8,T(['Strongholds','거점']))}${bar(s.tmp,3,T(['Temples','신전']))}
+ ${s.cap?`<p class="note" style="margin:2px 0">${T(['Capitol held · +10% march speed','수도 점령 중 · 행군 속도 +10%'])}</p>`:''}
+ <div class="prod"><span>${T(['Gold Dust','금가루'])} <b>${s.gold.toLocaleString()}</b>/h</span><span>${T(['Mithril','미스릴'])} <b>${s.mith.toLocaleString()}</b>/h</span></div>
+ ${over?`<p class="flag" style="margin:6px 0">${T(['Over the hold limit: set release times for what you will give up.','보유 상한 초과: 포기할 곳에 포기 예정 시간을 넣으세요.'])}</p>`:''}
+ <h3 style="margin-top:12px;font-size:17px">${T(['Planned releases','포기 예정'])}</h3>
+ ${dr.length?`<ul class="drops">${dr.map(k=>`<li class="${kstMs(OWN[k])<Date.now()?'past':''}"><i></i><button class="tag" data-id="${k}" style="min-height:28px">${itemName(k)}</button><span>KST ${fmtKst(OWN[k])}</span><em>${rel(OWN[k])}</em></li>`).join('')}</ul>`:`<p class="note" style="margin:4px 0 0">${T(['None scheduled.','예정 없음.'])}</p>`}
+ <div class="ebtns"><button data-act="medit" aria-pressed="${EDIT}">✏️ ${T(EDIT?['Done editing','입력 끝내기']:['Mark holdings','점령 입력'])}</button>${EDIT?`<button class="pri" data-act="mshare">${T(['Copy share link','공유 링크 복사'])}</button>${OWNSRC!=='shared'?`<button data-act="mreset">${T(['Back to shared map','공유 지도로 되돌리기'])}</button>`:''}<button data-act="mclear">${T(['Clear all','전체 지우기'])}</button>`:''}</div>
+ ${EDIT?`<p class="note" style="margin:8px 0 0">${T(['Tap a city, stronghold or temple to mark it as ours (tap again to unmark), then set its release time below. Changes are saved on this device; share the link so others see the same map.','도시·거점·신전을 누르면 우리 점령으로 표시되고(다시 누르면 해제), 아래 정보 칸에서 포기 예정 시간을 넣을 수 있습니다. 변경 내용은 이 기기에 저장되며, 공유 링크를 보내면 다른 사람도 같은 지도를 봅니다.'])}</p>`:''}`;
+}
+function ownBlock(id){
+ if(!ownable(id))return `<div class="oblock"><span class="st">${T(['Cannot be alliance-owned','연맹 소유 불가'])}</span></div>`;
+ const own=id in OWN,d=OWN[id]||'';
+ let h=`<div class="oblock"><span class="st ${own?'on':''}">${own?T(['Ours','우리 점령']):T(['Not ours','미점령'])}</span>${own&&d?` <span class="note">${T(['Release','포기 예정'])} KST ${fmtKst(d)} · ${rel(d)}</span>`:''}`;
+ if(EDIT){h+=`<div class="ebtns"><button data-act="mtoggle" data-oid="${id}" class="${own?'':'pri'}">${own?T(['Unmark','점령 해제']):T(['Mark as ours','우리 점령으로 표시'])}</button></div>`;
+  if(own)h+=`<label for="dropt">${T(['Release (abandon) time · KST','포기 예정 시간 · KST'])}</label><input type="datetime-local" id="dropt" data-oid="${id}" value="${d}" step="60">${d?` <button class="tag" data-act="mdclr" data-oid="${id}" style="min-height:32px">${T(['Clear','지우기'])}</button>`:''}`}
+ return h+'</div>';
+}
+function refreshOwn(){
+ $$('#map [data-id]').forEach(b=>{const id=b.dataset.id;b.classList.toggle('own',id in OWN&&!OWN[id]);b.classList.toggle('drop',!!OWN[id]);b.classList.toggle('sel',id===SEL)});
+ const m=$('#map');if(m)m.classList.toggle('edit',EDIT);
+ if($('#ownp'))$('#ownp').innerHTML=ownPanel();
+ if($('#insp'))$('#insp').innerHTML=info(SEL);
+ applyMF();
+}
+function setOwn(fn){fn();OWNSRC='local';save('d1j-own',encOwn(OWN));refreshOwn()}
+
+function info(id){return infoBase(id)+ownBlock(id)}
+function infoBase(id){
+ const X=itemOf(id);
+ if(X.k==='sh')return `<h3>${T([`Lv${X.lv} Stronghold (digsite)`,`Lv${X.lv} 거점(발굴지)`])}</h3><table><tr><td>${T(['Mithril / hour','미스릴/시간'])}</td><td class="n">${80+20*X.lv}</td></tr><tr><td>${T(['Buff','버프'])}</td><td class="n">${X.lv}%</td></tr><tr><td>${T(['On the map','지도 내 수'])}</td><td class="n">${SCOUNT[X.lv-1]}</td></tr></table><p class="note" style="margin-top:8px">${T(['Max 2 captures per day, 8 held. The first stronghold must be Lv1.','하루 최대 2곳 점령, 최대 8곳 보유. 첫 거점은 Lv1.'])}</p>`;
+ const code=X.k==='cap'?'CAP':X.code,k=X.k;
  if(code==='CAP')return `<h3>${T(['Capitol · Lv7','수도 · Lv7'])}</h3><p>${T(['Center of the map. The holder gets +10% march speed. Its slot is separate from the city cap. Capitol Conquest is on Day 28.','지도 중앙. 점령 연맹은 행군 속도 +10%. 도시 보유 상한과 별도. 수도 정복전은 28일차.'])}</p><p class="note">${T(['Four Lv6 cities surround it.','Lv6 도시 4개가 둘러싸고 있습니다.'])}</p>`;
- if(k==='city'){const n=+code;return `<h3>${T(['Lv'+n+' City','Lv'+n+' 도시'])}</h3><table><tr><td>${T(['Gold Dust / hour','금가루/시간'])}</td><td class="n">${n*100}</td></tr><tr><td>${T(['Buff','버프'])}</td><td class="n">${BUFF[n-1]}%</td></tr><tr><td>${T(['City Clash opens','쟁탈전 개방'])}</td><td class="n">D${CDAY[n-1]}</td></tr><tr><td>${T(['On the map','지도 내 수'])}</td><td class="n">${CCOUNT[n-1]}</td></tr></table><p class="note" style="margin-top:8px">${T(['Once its level unlocks, a city can be attacked on any day. Capturing a city greens the land around it (Greening phase 1). Alliance cap: 8 cities.','레벨이 열리면 아무 날이나 공격 가능. 도시를 점령하면 주변 땅이 녹화됩니다(녹화 1단계). 연맹 보유 상한 8개.'])}</p>`}
+ if(k==='city'){const n=+code;return `<h3>${T(['Lv'+n+' City','Lv'+n+' 도시'+(n===3?'':' ('+SHNAME[n]+')')])}</h3><table><tr><td>${T(['Gold Dust / hour','금가루/시간'])}</td><td class="n">${n*100}</td></tr><tr><td>${T(['Buff','버프'])}</td><td class="n">${BUFF[n-1]}%</td></tr><tr><td>${T(['City Clash opens','쟁탈전 개방'])}</td><td class="n">D${CDAY[n-1]}</td></tr><tr><td>${T(['On the map','지도 내 수'])}</td><td class="n">${CCOUNT[n-1]}</td></tr></table><p class="note" style="margin-top:8px">${T(['Once its level unlocks, a city can be attacked on any day. Capturing a city greens the land around it (Greening phase 1). Alliance cap: 8 cities.','레벨이 열리면 아무 날이나 공격 가능. 도시를 점령하면 주변 땅이 녹화됩니다(녹화 1단계). 연맹 보유 상한 8개.'])}</p>`}
  if(k==='gc')return `<h3>${T(['Game Console','게임기'])}</h3><p>${T(['4 on the map, on the opposite corner diagonal from the trade posts. Cannot be alliance-owned; function not yet confirmed.','지도에 4개, 교역소와 반대 대각선 모서리. 연맹 소유 불가, 기능 미확인.'])}</p>`;
  if(k==='tp'){const n=+code.slice(2);return `<h3>${T(['Lv'+n+' Trade Post','Lv'+n+' 교역소'])}</h3><p>${T(['Cannot be alliance-owned and does not produce resources. Contest days:','연맹 소유 불가, 자원 생산 없음. 쟁탈일:'])}</p><p><b>${TDAY[n<=2?0:1].map(d=>'D'+d).join(' · ')}</b></p><p class="note">${T(['10 trade posts sit on the top-left / bottom-right diagonal.','교역소 10개는 좌상–우하 대각선에 위치.'])}</p>`}
  const b=code.replace(/\d/g,''),t=TMP[b],s=SKILLS.find(x=>x.k===b);
@@ -732,20 +832,21 @@ function info(code){
 }
 V.map=()=>{
  let cells='';
+ for(let r=0;r<13;r++)for(let c=0;c<13;c++){const lv=shLv(r,c);
+  cells+=`<div class="zc" style="--z:color-mix(in srgb,var(--gold) ${(lv-1)*8+4}%,var(--panel))">${lv===7?`<button class="capb" data-id="cap" data-f="cap" aria-label="Capitol">7</button>`:`<button class="shb" data-id="s${pad2(r)}${pad2(c)}" data-f="sh" aria-label="Lv${lv} stronghold">${lv}</button>`}</div>`}
  G.forEach((row,i)=>row.forEach((code,j)=>{
-  const ring=Math.max(Math.abs(i-5.5),Math.abs(j-5.5)),zl=6-Math.floor(ring);
   const k=kind(code);let c,t='#fff',f;
   if(k==='city'){c=CITYC[+code-1];t=+code<=3?'#2a1d00':'#fff';f='c'+code}else if(k==='gc'){c='#47c93a';t='#0c2a08';f='gc'}else if(k==='tp'){c='#b54fd6';f='tp'}else{const b=code.replace(/\d/g,'');c=TMP[b].c;f='tmp';if(b==='MT')t='#3a0b1c'}
-  cells+=`<div class="cell" style="--z:color-mix(in srgb,var(--gold) ${zl*5}%,var(--panel))"><button data-cell="${code}" data-f="${f}" style="--c:${c};--t:${t}" aria-label="${code}">${code}</button></div>`;
+  cells+=`<button class="bd" data-id="b${pad2(i)}${pad2(j)}" data-f="${f}" style="left:${(j+1)/13*100}%;top:${(i+1)/13*100}%;--c:${c};--t:${t}" aria-label="${code}">${code}</button>`;
  }));
- const LG=[['c1',CITYC[0],['City Lv1','도시 Lv1']],['c2',CITYC[1],['Lv2','Lv2']],['c3',CITYC[2],['Lv3','Lv3']],['c4',CITYC[3],['Lv4','Lv4']],['c5',CITYC[4],['Lv5','Lv5']],['c6',CITYC[5],['Lv6','Lv6']],['tmp','#2448e0',['Temples','신전']],['tp','#b54fd6',['Trade posts','교역소']],['gc','#47c93a',['Consoles','게임기']]];
+ const LG=[['own','#1d5fd6',['Ours','우리 점령']],['sh','#fffaee',['Strongholds','거점']],['c1',CITYC[0],['City Lv1','도시 Lv1']],['c2',CITYC[1],['Lv2','Lv2']],['c3',CITYC[2],['Lv3','Lv3']],['c4',CITYC[3],['Lv4','Lv4']],['c5',CITYC[4],['Lv5','Lv5']],['c6',CITYC[5],['Lv6','Lv6']],['tmp','#2448e0',['Temples','신전']],['tp','#b54fd6',['Trade posts','교역소']],['gc','#47c93a',['Consoles','게임기']]];
  return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['A 12×12 grid of 144 buildings around the Lv7 Capitol, with 180° point symmetry. Background shading shows the stronghold ring, Lv1 at the edge to Lv6 at the center.','Lv7 수도를 중심으로 건물 144개가 12×12 격자에 배치되어 있고, 180° 점대칭입니다. 배경 음영은 거점 링(가장자리 Lv1 → 중앙 Lv6)입니다.'])}</p></div></div>
+ <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['144 buildings (squares) on a 12×12 grid and 168 strongholds (circles, number = level) between them, around the Lv7 Capitol. Blue = ours, orange = release scheduled.','건물 144개(네모)가 12×12 격자에, 거점 168개(동그라미, 숫자 = 레벨)가 그 사이에 있고, 가운데가 Lv7 수도입니다. 파랑 = 우리 점령, 주황 = 포기 예정.'])}</p></div></div>
  <div class="mapwrap">
-  <div><div class="scroll"><div class="map" id="map">${cells}<button class="cap" data-cell="CAP" aria-label="Capitol">7</button></div></div>
+  <div><div class="scroll"><div class="map2" id="map">${cells}</div></div>
    <div class="legend">${LG.map(([f,c,n])=>`<button data-mf="${f}" aria-pressed="${MF===f}" style="--c:${c}"><i></i>${T(n)}</button>`).join('')}</div>
    <p class="note" style="margin-top:6px">${T(CODES)}</p></div>
-  <div class="panel insp" id="insp">${info('CAP')}</div>
+  <div class="insp" style="display:grid;gap:14px"><div class="panel ownp" id="ownp">${ownPanel()}</div><div class="panel" id="insp">${info(SEL)}</div></div>
  </div>
  <div class="grid3" style="margin-top:22px">
   <div class="panel"><h3>${T(['Cities → Gold Dust','도시 → 금가루'])}</h3>${cityTable()}<p class="note" style="margin-top:8px">${T(['Total 100 cities. Buff % as listed in the source map (Lv6 shows 20%).','도시 총 100개. 버프 %는 원본 지도 기준 (Lv6은 20%로 표기).'])}</p></div>
@@ -998,14 +1099,14 @@ function render(){
  $('#main').innerHTML=V[cur]();
  $('#foot').innerHTML=`<div class="cta" style="margin:0 0 14px"><button data-act="share">${T(['Share this site','홈페이지 링크 공유'])}</button><button data-act="menu">${T(['Search','검색'])}</button></div>`+T(["<p><b>D1J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game's publisher.</p><p>Compiled from community guides and images by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>",'<p><b>D1J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료와 이미지를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']+'<p class="madeby">made by 큰구름</p>');
  if(cur==='lab')labCards();
- if(cur==='map'&&MF)applyMF();
+ if(cur==='map')refreshOwn();
  IDX=null;if(!$('#menu').hidden)search($('#q').value);
  const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
 function applyMF(){
  const m=$('#map');if(!m)return;
  m.classList.toggle('filt',!!MF);
- m.querySelectorAll('.cell button').forEach(b=>b.classList.toggle('on',b.dataset.f===MF));
+ m.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('on',MF==='own'?b.dataset.id in OWN:b.dataset.f===MF));
  $$('[data-mf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mf===MF));
 }
 let PA=null;
@@ -1035,7 +1136,13 @@ document.addEventListener('click',e=>{
  if(a==='ckreset'){CK=[];save('d1j-check',CK);render()}
  if(t.dataset.cf){CF=t.dataset.cf;labCards()}
  if(t.dataset.mf){MF=MF===t.dataset.mf?null:t.dataset.mf;applyMF()}
- if(t.dataset.cell){$$('.map .sel').forEach(x=>x.classList.remove('sel'));if(t.dataset.cell!=='CAP')t.classList.add('sel');$('#insp').innerHTML=info(t.dataset.cell);if(innerWidth<900)$('#insp').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ if(t.dataset.id&&t.closest('#map,#ownp')){const id=t.dataset.id;SEL=id;if(EDIT&&ownable(id)&&t.closest('#map')){setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''})}else refreshOwn();if(innerWidth<900&&!EDIT)$('#insp').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(a==='medit'){EDIT=!EDIT;refreshOwn();return}
+ if(a==='mtoggle'){const id=t.dataset.oid;setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''});return}
+ if(a==='mdclr'){const id=t.dataset.oid;setOwn(()=>{OWN[id]=''});return}
+ if(a==='mclear'){setOwn(()=>{OWN={}});return}
+ if(a==='mreset'){try{localStorage.removeItem('d1j-own')}catch(e){}try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}OWN=decOwn(ST.map||'');OWNSRC='shared';refreshOwn();return}
+ if(a==='mshare'){const u=location.origin+location.pathname+'?m='+encOwn(OWN)+'#map';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(T(['Share link copied','공유 링크가 복사되었습니다']))).catch(()=>toast(u));return}
 });
 $('#lbpic').addEventListener('click',()=>$('#lbimg').classList.toggle('z'));
 let tx=null;
@@ -1052,6 +1159,7 @@ document.addEventListener('input',e=>{
  if(e.target.id==='q')search(e.target.value);
 });
 document.addEventListener('change',e=>{
+ if(e.target.id==='dropt'){const id=e.target.dataset.oid,v=e.target.value;setOwn(()=>{OWN[id]=v?v.slice(0,16):''});return}
  if(e.target.id==='sdate'){START=e.target.value;save('d1j-start',START);const d=autoDay();if(d!=null)setDay(d);$('#startbox').innerHTML=startBox();return}
  const i=e.target.dataset&&e.target.dataset.ck;if(i==null)return;
  CK[+i]=e.target.checked;save('d1j-check',CK);
@@ -1061,8 +1169,9 @@ document.addEventListener('change',e=>{
 });
 addEventListener('scroll',()=>{$('#totop').hidden=scrollY<700},{passive:true});
 addEventListener('hashchange',()=>{closeLB();closeMenu();render();if(jumpPA())return;const w=route()==='schedule'?document.getElementById('w'+Math.ceil(DAY/7)):null;if(w&&DAY>7)w.scrollIntoView();else scrollTo(0,0)});
+initOwn();
 render();
-fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{ST=Object.assign({seasonStart:'2026-12-14'},j||{});const d=seasonDay();if(d!=null)DAY=Math.max(1,Math.min(56,d));render()}).catch(()=>{});
+fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{ST=Object.assign({seasonStart:'2026-12-14'},j||{});if(OWNSRC==='shared')initOwn();const d=seasonDay();if(d!=null)DAY=Math.max(1,Math.min(56,d));render()}).catch(()=>{});
 }
 </script>
 </body>
