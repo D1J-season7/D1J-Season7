@@ -241,6 +241,34 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .oblock .st.on{background:#7b3fe4;color:#fff;border-color:#7b3fe4}
 .oblock label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .oblock input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%}
+.gmap{position:relative;height:min(74vh,720px);min-height:380px;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#ead7ae;touch-action:none;user-select:none;-webkit-user-select:none}
+.gmap.edit{border-color:#7b3fe4;box-shadow:0 0 0 3px color-mix(in srgb,#7b3fe4 35%,transparent)}
+.gmap svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.gmap svg:active{cursor:grabbing}
+.gmap .rg{stroke:#c49b62;stroke-width:2.5;stroke-linejoin:round}
+.gmap .rg.own,.gmap .rg.hq{fill:#9466ea;stroke:#e3d3ff}
+.gmap .rg.drop{fill:#ff9b4a;stroke:#ffe1c4}
+.gmap .rg.sel{stroke:#1d1810;stroke-width:6}
+.gmap .mk text{font-family:"Noto Sans KR",sans-serif;font-weight:700;text-anchor:middle;pointer-events:none}
+.gmap .mk .lv{font-size:20px}
+.gmap .mk .lbl{font-size:15px;fill:#3a2a10;paint-order:stroke;stroke:#f6ead0;stroke-width:4px;display:none}
+.gmap svg.zl .mk .lbl{display:block}
+.gmap .rg.own+.mk .lbl{fill:#fff;stroke:#5b34b8}
+.gmap .sm text{font-size:13px;fill:#5a4320}
+.gmap .sm.own rect{fill:#fff;stroke:#7b3fe4}
+.gmap .sm.own text{fill:#5b34b8}
+.gmap .sm.drop rect{fill:#fff;stroke:#ff7a1a}
+.mtools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mtools button{min-width:44px;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.25);background:rgba(255,250,238,.95);color:#1d1810;font-weight:700;font-size:15px;padding:0 10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.mchip{position:absolute;left:10px;right:64px;bottom:10px;z-index:2;background:rgba(255,250,238,.96);color:#1d1810;border:1px solid rgba(0,0,0,.2);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
+.mchip b{font-size:15px}
+.mchip .st{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;background:#eee3c8}
+.mchip .st.on{background:#7b3fe4;color:#fff}
+.mchip .st.d{background:#ff7a1a;color:#fff}
+.gmap{}
+@media(max-width:600px){.gmap{height:auto;min-height:0;aspect-ratio:1/1.12}.mchip{right:10px;bottom:8px;font-size:13px;padding:6px 10px}.mtools{top:8px;right:8px}.mtools button{min-width:40px;height:36px;font-size:14px}}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;margin:10px 0 0}
+.mleg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .legend button{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
 .legend button i{width:12px;height:12px;border-radius:3px;background:var(--c);border:1px solid rgba(0,0,0,.3)}
@@ -782,13 +810,13 @@ function itemOf(id){
  const code=G[i][j];return{k:kind(code),code,i,j};
 }
 const ownable=id=>{if(id===ST.hq)return false;const x=itemOf(id);return x.k==='sh'||x.k==='city'||x.k==='tmp'||x.k==='cap'};
-let OWN={},OWNSRC='shared',EDIT=false,SEL='cap';
+let OWN={},OWNSRC='shared',EDIT=false,SEL=null;
 const encOwn=o=>Object.keys(o).sort().map(k=>k+(o[k]?'@'+o[k].replace(/[-T:]/g,''):'')).join('_');
 const decOwn=s=>{const o={};String(s||'').split('_').forEach(p=>{if(!p)return;const [k,d]=p.split('@');if(!/^(b\d{4}|s\d{4}|cap)$/.test(k))return;o[k]=d&&/^\d{12}$/.test(d)?`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}T${d.slice(8,10)}:${d.slice(10,12)}`:''});return o};
 function initOwn(){
  let q=null;try{q=new URLSearchParams(location.search).get('m')}catch(e){}
- if(q!=null){OWN=decOwn(q);OWNSRC='link';save('d1j-own',encOwn(OWN));return}
- const l=load('d1j-own',null);
+ if(q!=null){OWN=decOwn(q);OWNSRC='link';save('d1j-own2',encOwn(OWN));return}
+ const l=load('d1j-own2',null);
  if(l!=null){OWN=decOwn(l);OWNSRC='local';return}
  OWN=decOwn(ST.map||'');OWNSRC='shared';
 }
@@ -823,7 +851,7 @@ function ownPanel(){
  <h3 style="margin-top:12px;font-size:17px">${T(['Planned releases','포기 예정'])}</h3>
  ${dr.length?`<ul class="drops">${dr.map(k=>`<li class="${kstMs(OWN[k])<Date.now()?'past':''}"><i></i><button class="tag" data-id="${k}" style="min-height:28px">${itemName(k)}</button><span>KST ${fmtKst(OWN[k])}</span><em>${rel(OWN[k])}</em></li>`).join('')}</ul>`:`<p class="note" style="margin:4px 0 0">${T(['None scheduled.','예정 없음.'])}</p>`}
  <div class="ebtns"><button data-act="medit" aria-pressed="${EDIT}">✏️ ${T(EDIT?['Done editing','입력 끝내기']:['Mark holdings','점령 입력'])}</button>${EDIT?`<button class="pri" data-act="mshare">${T(['Copy share link','공유 링크 복사'])}</button>${OWNSRC!=='shared'?`<button data-act="mreset">${T(['Back to shared map','공유 지도로 되돌리기'])}</button>`:''}<button data-act="mclear">${T(['Clear all','전체 지우기'])}</button>`:''}</div>
- ${EDIT?`<p class="note" style="margin:8px 0 0">${T(['Tap a city, stronghold or temple to mark it as ours (tap again to unmark), then set its release time below. Changes are saved on this device; share the link so others see the same map.','도시·거점·신전을 누르면 우리 점령으로 표시되고(다시 누르면 해제), 아래 정보 칸에서 포기 예정 시간을 넣을 수 있습니다. 변경 내용은 이 기기에 저장되며, 공유 링크를 보내면 다른 사람도 같은 지도를 봅니다.'])}</p>`:''}`;
+ ${EDIT?`<p class="note" style="margin:8px 0 0">${T(['Tap a tile on the map to mark it as ours (tap again to unmark), then set its release time below. Changes are saved on this device; share the link so others see the same map.','지도에서 칸을 누르면 우리 땅으로 표시되고(다시 누르면 해제), 아래 정보 칸에서 포기 예정 시간을 넣을 수 있습니다. 변경 내용은 이 기기에 저장되며, 공유 링크를 보내면 다른 사람도 같은 지도를 봅니다.'])}</p>`:''}`;
 }
 function ownBlock(id){
  if(!ownable(id))return `<div class="oblock"><span class="st">${T(['Cannot be alliance-owned','연맹 소유 불가'])}</span></div>`;
@@ -834,18 +862,15 @@ function ownBlock(id){
  return h+'</div>';
 }
 function refreshOwn(){
- $$('#map [data-id]').forEach(b=>{const id=b.dataset.id,o=id in OWN,d=!!OWN[id];b.classList.toggle('own',o&&!d);b.classList.toggle('drop',d);b.classList.toggle('sel',id===SEL);
-  if(b.classList.contains('shb')||b.classList.contains('capb')){b.parentElement.classList.toggle('terr',(o&&!d)||id===ST.hq);b.parentElement.classList.toggle('terrd',d)}
-  if(b.classList.contains('shb')){const h=id===ST.hq;b.classList.toggle('hq',h);b.textContent=h?T(['HQ','본부']):String(shLv(+id.slice(1,3),+id.slice(3,5)))}});
- $$('#map [data-tz]').forEach(z=>{const id=z.dataset.tz;z.classList.toggle('on',id in OWN);z.classList.toggle('d',!!OWN[id])});
- const m=$('#map');if(m)m.classList.toggle('edit',EDIT);
+ $$('#map [data-id]').forEach(el=>{const id=el.dataset.id,o=id in OWN,d=!!OWN[id];el.classList.toggle('own',o&&!d);el.classList.toggle('drop',d);el.classList.toggle('sel',id===SEL&&el.classList.contains('rg'))});
+ const m=$('#gmapbox');if(m)m.classList.toggle('edit',EDIT);
+ if($('#mchip'))$('#mchip').innerHTML=chipH(SEL);
  if($('#ownp'))$('#ownp').innerHTML=ownPanel();
  if($('#insp'))$('#insp').innerHTML=info(SEL);
- applyMF();
 }
-function setOwn(fn){fn();OWNSRC='local';save('d1j-own',encOwn(OWN));refreshOwn()}
+function setOwn(fn){fn();OWNSRC='local';save('d1j-own2',encOwn(OWN));refreshOwn()}
 
-function info(id){return infoBase(id)+ownBlock(id)}
+function info(id){if(!id)return `<h3>${T(['Tile details','칸 정보'])}</h3><p class="note">${T(['Tap a building or stronghold on the map.','지도에서 건물이나 거점을 누르세요.'])}</p>`;return infoBase(id)+ownBlock(id)}
 function infoBase(id){
  const X=itemOf(id);
  if(X.k==='sh'&&id===ST.hq)return `<h3>${T(['D1J Alliance Center','D1J 연맹 본부'])}</h3><p>${T(['Our Alliance Center (rally point). Not counted as a stronghold.','우리 연맹 본부(연맹 집결지). 거점 수에는 포함되지 않습니다.'])}</p>`;
@@ -858,23 +883,69 @@ function infoBase(id){
  const b=code.replace(/\d/g,''),t=TMP[b],s=SKILLS.find(x=>x.k===b);
  return `${ic('t'+b)}<h3>${T(t.n)}</h3><div class="meta"><span class="tag">${T(['Tier ','등급 '])}Lv${t.lv}</span><span class="tag">×${t.ct}</span><span class="tag">${T(['Opens ','개방 '])}D${[15,22,29,36][t.lv-1]}</span></div><p style="margin-top:8px;clear:both"><b>${T(t.sk)}</b> · ${T(['cooldown ','쿨타임 '])}${T(s.cd)}</p>${UL(s.d)}<p><a href="#temples">${T(['All temples →','신전 전체 보기 →'])}</a></p>`;
 }
-V.map=()=>{
- let cells='';
- for(let r=0;r<13;r++)for(let c=0;c<13;c++){const lv=shLv(r,c);
-  cells+=`<div class="zc" style="--z:color-mix(in srgb,var(--gold) ${(lv-1)*8+4}%,var(--panel))">${lv===7?`<button class="capb" data-id="cap" data-f="cap" aria-label="Capitol">7</button>`:`<button class="shb" data-id="s${pad2(r)}${pad2(c)}" data-f="sh" aria-label="Lv${lv} stronghold">${lv}</button>`}</div>`}
- G.forEach((row,i)=>row.forEach((code,j)=>{
-  const k=kind(code);let c,t='#fff',f;
-  if(k==='city'){c=CITYC[+code-1];t=+code<=3?'#2a1d00':'#fff';f='c'+code}else if(k==='gc'){c='#47c93a';t='#0c2a08';f='gc'}else if(k==='tp'){c='#b54fd6';f='tp'}else{const b=code.replace(/\d/g,'');c=TMP[b].c;f='tmp';if(b==='MT')t='#3a0b1c'}
-  cells+=`<i class="tz" data-tz="b${pad2(i)}${pad2(j)}" style="left:${(j+1)/13*100}%;top:${(i+1)/13*100}%"></i>`;
-  cells+=`<button class="bd" data-id="b${pad2(i)}${pad2(j)}" data-f="${f}" style="left:${(j+1)/13*100}%;top:${(i+1)/13*100}%;--c:${c};--t:${t}" aria-label="${code}">${code}</button>`;
+const U=100,MW=1300,MCK=30;
+const RINGF=['#f4e8c8','#efdeb6','#e9d3a3','#e2c790','#dabb7f','#d1ad6d','#c89c5a'];
+const hasB=(lx,ly)=>lx>=1&&lx<=12&&ly>=1&&ly<=12;
+function crossPath(r,c){const x0=c*U,y0=r*U,x1=x0+U,y1=y0+U,k=MCK,p=[];
+ const tl=hasB(c,r),tr=hasB(c+1,r),br=hasB(c+1,r+1),bl=hasB(c,r+1);
+ p.push(tl?[x0+k,y0]:[x0,y0]);
+ if(tr)p.push([x1-k,y0],[x1-k,y0+k],[x1,y0+k]);else p.push([x1,y0]);
+ if(br)p.push([x1,y1-k],[x1-k,y1-k],[x1-k,y1]);else p.push([x1,y1]);
+ if(bl)p.push([x0+k,y1],[x0+k,y1-k],[x0,y1-k]);else p.push([x0,y1]);
+ if(tl)p.push([x0,y0+k],[x0+k,y0+k]);
+ return 'M'+p.map(q=>q.join(',')).join('L')+'Z'}
+const BN=code=>{const k=kind(code);if(k==='city')return T([['','Village','Altar','City','Shrine','Tomb','Plaza'][+code],['','마을','제단','도시','사원','무덤','광장'][+code]]);if(k==='tp')return T(['Trade post','교역소']);if(k==='gc')return T(['Console','게임기']);return T(TMP[code.replace(/\d/g,'')].n)};
+const BCOL=code=>{const k=kind(code);if(k==='city')return CITYC[+code-1];if(k==='tp')return '#b54fd6';if(k==='gc')return '#47c93a';return TMP[code.replace(/\d/g,'')].c};
+const BTXT=code=>{const k=kind(code);return (k==='city'&&+code<=3)||k==='gc'||code==='MT4'?'#1d1810':'#fff'};
+function mapSvg(){
+ let rg='',mk='';
+ for(let r=0;r<13;r++)for(let c=0;c<13;c++){const lv=shLv(r,c),id=lv===7?'cap':`s${pad2(r)}${pad2(c)}`,hq=id===ST.hq;
+  rg+=`<path class="rg${hq?' hq':''}" data-id="${id}" d="${crossPath(r,c)}" fill="${RINGF[lv-1]}"/>`;
+  const x=c*U+U/2,y=r*U+U/2;
+  if(lv===7)mk+=`<g class="mk" data-id="cap" transform="translate(${x},${y})"><rect x="-30" y="-30" width="60" height="60" rx="10" fill="#b3262e" stroke="#fff" stroke-width="4"/><text class="lv" y="8" fill="#fff" style="font-size:26px">7</text><text class="lbl" y="52">${T(['Capitol','수도'])}</text></g>`;
+  else if(hq)mk+=`<g class="mk" data-id="${id}" transform="translate(${x},${y})"><rect x="-30" y="-16" width="60" height="32" rx="8" fill="#12307f" stroke="#ffd166" stroke-width="3"/><text y="6" fill="#ffd166" style="font-size:16px">${T(['HQ','본부'])}</text></g>`;
+  else mk+=`<g class="mk sm" data-id="${id}" transform="translate(${x},${y})"><rect x="-11" y="-11" width="22" height="22" rx="4" transform="rotate(45)" fill="#fffaee" stroke="#9a7440" stroke-width="2"/><text y="5">${lv}</text></g>`;
+ }
+ G.forEach((row,i)=>row.forEach((code,j)=>{const id=`b${pad2(i)}${pad2(j)}`,x=(j+1)*U,y=(i+1)*U;
+  rg+=`<rect class="rg" data-id="${id}" x="${x-MCK}" y="${y-MCK}" width="${2*MCK}" height="${2*MCK}" rx="4" fill="#f1e1bd"/>`;
+  mk+=`<g class="mk" data-id="${id}" transform="translate(${x},${y})"><circle r="20" fill="${BCOL(code)}" stroke="#fff" stroke-width="3"/><text class="lv" y="7" fill="${BTXT(code)}">${code.replace(/[A-Z]/g,'')||code}</text><text class="lbl" y="42">${esc(BN(code))}</text></g>`;
  }));
- const LG=[['own','#7b3fe4',['Our land','우리 땅']],['sh','#fffaee',['Strongholds','거점']],['c1',CITYC[0],['City Lv1','도시 Lv1']],['c2',CITYC[1],['Lv2','Lv2']],['c3',CITYC[2],['Lv3','Lv3']],['c4',CITYC[3],['Lv4','Lv4']],['c5',CITYC[4],['Lv5','Lv5']],['c6',CITYC[5],['Lv6','Lv6']],['tmp','#2448e0',['Temples','신전']],['tp','#b54fd6',['Trade posts','교역소']],['gc','#47c93a',['Consoles','게임기']]];
+ return `<rect x="-400" y="-400" width="${MW+800}" height="${MW+800}" fill="#e3cd9e"/>${rg}${mk}`;
+}
+let VB=null,VBUSER=false;
+function setVB(){const s=$('#map');if(!s||!VB)return;const b=s.getBoundingClientRect();if(!b.width)return;
+ VB.w=Math.min(Math.max(VB.w,240),MW*1.25);const h=VB.w*b.height/b.width;
+ VB.x=Math.min(Math.max(VB.x,-150),MW+150-VB.w);VB.y=Math.min(Math.max(VB.y,-150),Math.max(-150,MW+150-h));
+ s.setAttribute('viewBox',`${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${h.toFixed(1)}`);s.classList.toggle('zl',b.width/VB.w>0.62)}
+function itemBox(id){const x=itemOf(id);if(x.k==='cap')return[600,600,700,700];if(x.k==='sh')return[x.c*U,x.r*U,x.c*U+U,x.r*U+U];return[(x.j+1)*U-MCK,(x.i+1)*U-MCK,(x.j+1)*U+MCK,(x.i+1)*U+MCK]}
+function fitTo(x0,y0,x1,y1,pad){const s=$('#map');if(!s)return;const b=s.getBoundingClientRect();if(!b.width)return;const asp=b.height/b.width;let w=Math.max(x1-x0,(y1-y0)/asp)+(pad||0)*2;VB={w,x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*asp/2};setVB()}
+function fitOurs(){const ids=Object.keys(OWN).concat(ST.hq?[ST.hq]:[]);if(!ids.length)return fitTo(0,0,MW,MW,20);let a=[1e9,1e9,-1e9,-1e9];ids.forEach(id=>{const q=itemBox(id);a=[Math.min(a[0],q[0]),Math.min(a[1],q[1]),Math.max(a[2],q[2]),Math.max(a[3],q[3])]});fitTo(a[0],a[1],a[2],a[3],innerWidth<600?30:140)}
+function zoomAt(f,px,py){const s=$('#map');if(!s||!VB)return;const b=s.getBoundingClientRect();if(px==null){px=b.left+b.width/2;py=b.top+b.height/2}const k=VB.w/b.width,ux=VB.x+(px-b.left)*k,uy=VB.y+(py-b.top)*k,nw=Math.min(Math.max(VB.w*f,240),MW*1.25),nk=nw/b.width;VB={w:nw,x:ux-(px-b.left)*nk,y:uy-(py-b.top)*nk};setVB()}
+function centerOn(id){const s=$('#map');if(!s||!VB)return;const q=itemBox(id),b=s.getBoundingClientRect();const h=VB.w*b.height/b.width;VB.x=(q[0]+q[2])/2-VB.w/2;VB.y=(q[1]+q[3])/2-h/2;setVB()}
+function chipH(id){if(!id)return T(['Tap a tile to see what it is. Purple = our land.','칸을 누르면 정보가 나옵니다. 보라색 = 우리 땅.']);const o=id in OWN,d=OWN[id];let h=`<b>${id===ST.hq?T(['D1J Alliance Center','D1J 연맹 본부']):itemName(id)}</b>`;
+ if(ownable(id))h+=`<span class="st ${d?'d':o?'on':''}">${d?T(['Release ','포기 예정 '])+fmtKst(d):o?T(['Our land','우리 땅']):T(['Not ours','미점령'])}</span>`;
+ const x=itemOf(id);if(x.k==='city')h+=`<br>${T(['Gold Dust','금가루'])} ${+x.code*100}/h`;else if(x.k==='sh'&&id!==ST.hq)h+=`<br>${T(['Mithril','미스릴'])} ${80+20*x.lv}/h`;
+ return h+(EDIT&&ownable(id)?`<br><span class="note">${T(['Tap again to toggle','다시 누르면 전환'])}</span>`:'')}
+function tapId(id){SEL=id;if(EDIT&&ownable(id)){setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''})}else refreshOwn()}
+function bindMap(){const s=$('#map');if(!s)return;const P=new Map();let moved=0,tgt=null;
+ s.addEventListener('pointerdown',e=>{try{s.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1){moved=0;tgt=e.target.closest('[data-id]')}else tgt=null});
+ s.addEventListener('pointermove',e=>{const prev=P.get(e.pointerId);if(!prev||!VB)return;const b=s.getBoundingClientRect(),k=VB.w/b.width;
+  if(P.size===1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){VB.x-=dx*k;VB.y-=dy*k;VBUSER=true;setVB()}}
+  else if(P.size===2){const o=[...P.entries()].find(q=>q[0]!==e.pointerId)[1];const d0=Math.hypot(prev.x-o.x,prev.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>0&&d1>0){zoomAt(d0/d1,(e.clientX+o.x)/2,(e.clientY+o.y)/2);VBUSER=true}moved+=99}
+  P.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(e.type==='pointerup'&&P.size===0&&moved<=6&&tgt)tapId(tgt.dataset.id)};
+ s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+ s.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0016),e.clientX,e.clientY);VBUSER=true},{passive:false});
+}
+addEventListener('resize',()=>{if($('#map'))setVB()});
+V.map=()=>{
  return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['144 buildings (squares) on a 12×12 grid and 168 strongholds (circles, number = level) between them, around the Lv7 Capitol. Purple = our land, orange = release scheduled.','건물 144개(네모)가 12×12 격자에, 거점 168개(동그라미, 숫자 = 레벨)가 그 사이에 있고, 가운데가 Lv7 수도입니다. 보라 = 우리 땅, 주황 = 포기 예정.'])}</p></div></div>
+ <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['Drag to move, pinch or scroll to zoom, tap a tile for details.','끌어서 이동, 두 손가락이나 휠로 확대, 칸을 누르면 정보가 나옵니다.'])}</p></div></div>
  <div class="mapwrap">
-  <div><div class="scroll"><div class="map2" id="map">${cells}</div></div>
-   <div class="legend">${LG.map(([f,c,n])=>`<button data-mf="${f}" aria-pressed="${MF===f}" style="--c:${c}"><i></i>${T(n)}</button>`).join('')}</div>
-   <p class="note" style="margin-top:6px">${T(CODES)}</p></div>
+  <div><div class="gmap" id="gmapbox"><svg id="map" viewBox="0 0 1300 1300" role="img" aria-label="${T(['Season map','시즌 지도'])}">${mapSvg()}</svg>
+   <div class="mtools"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button><button data-act="zours">${T(['Ours','우리'])}</button><button data-act="zall">${T(['All','전체'])}</button></div>
+   <div class="mchip" id="mchip"></div></div>
+   <div class="mleg"><span><i style="background:#9466ea"></i>${T(['Our land','우리 땅'])}</span><span><i style="background:#ff9b4a"></i>${T(['Release scheduled','포기 예정'])}</span><span><i style="background:#12307f"></i>${T(['Alliance Center','연맹 본부'])}</span><span><i style="background:#fffaee;transform:rotate(45deg)"></i>${T(['Stronghold (number = level)','거점 (숫자 = 레벨)'])}</span><span><i style="border-radius:50%;background:${CITYC[2]}"></i>${T(['Building (number = level)','건물 (숫자 = 레벨)'])}</span></div></div>
   <div class="insp" style="display:grid;gap:14px"><div class="panel ownp" id="ownp">${ownPanel()}</div><div class="panel" id="insp">${info(SEL)}</div></div>
  </div>
  <div class="grid3" style="margin-top:22px">
@@ -1128,7 +1199,7 @@ function render(){
  $('#main').innerHTML=V[cur]();
  $('#foot').innerHTML=`<div class="cta" style="margin:0 0 14px"><button data-act="share">${T(['Share this site','홈페이지 링크 공유'])}</button><button data-act="menu">${T(['Search','검색'])}</button></div>`+T(["<p><b>D1J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game's publisher.</p><p>Compiled from community guides and images by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>",'<p><b>D1J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료와 이미지를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']+'<p class="madeby">made by 큰구름</p>');
  if(cur==='lab')labCards();
- if(cur==='map')refreshOwn();
+ if(cur==='map'){bindMap();if(VBUSER&&VB)setVB();else fitOurs();refreshOwn()}
  IDX=null;if(!$('#menu').hidden)search($('#q').value);
  const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -1165,12 +1236,16 @@ document.addEventListener('click',e=>{
  if(a==='ckreset'){CK=[];save('d1j-check',CK);render()}
  if(t.dataset.cf){CF=t.dataset.cf;labCards()}
  if(t.dataset.mf){MF=MF===t.dataset.mf?null:t.dataset.mf;applyMF()}
- if(t.dataset.id&&t.closest('#map,#ownp')){const id=t.dataset.id;SEL=id;if(EDIT&&ownable(id)&&t.closest('#map')){setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''})}else refreshOwn();if(innerWidth<900&&!EDIT)$('#insp').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(t.dataset.id&&t.closest('#ownp')){SEL=t.dataset.id;centerOn(SEL);refreshOwn();const g=$('#gmapbox');if(g)g.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(a==='zin'){zoomAt(0.7);VBUSER=true;return}
+ if(a==='zout'){zoomAt(1.4);VBUSER=true;return}
+ if(a==='zours'){fitOurs();VBUSER=true;return}
+ if(a==='zall'){fitTo(0,0,MW,MW,20);VBUSER=true;return}
  if(a==='medit'){EDIT=!EDIT;refreshOwn();return}
  if(a==='mtoggle'){const id=t.dataset.oid;setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''});return}
  if(a==='mdclr'){const id=t.dataset.oid;setOwn(()=>{OWN[id]=''});return}
  if(a==='mclear'){setOwn(()=>{OWN={}});return}
- if(a==='mreset'){try{localStorage.removeItem('d1j-own')}catch(e){}try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}OWN=decOwn(ST.map||'');OWNSRC='shared';refreshOwn();return}
+ if(a==='mreset'){try{localStorage.removeItem('d1j-own2')}catch(e){}try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}OWN=decOwn(ST.map||'');OWNSRC='shared';refreshOwn();return}
  if(a==='mshare'){const u=location.origin+location.pathname+'?m='+encOwn(OWN)+'#map';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(T(['Share link copied','공유 링크가 복사되었습니다']))).catch(()=>toast(u));return}
 });
 $('#lbpic').addEventListener('click',()=>$('#lbimg').classList.toggle('z'));
