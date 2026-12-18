@@ -241,32 +241,32 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .oblock .st.on{background:#7b3fe4;color:#fff;border-color:#7b3fe4}
 .oblock label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .oblock input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%}
-.gmap{position:relative;height:min(74vh,720px);min-height:380px;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#ead7ae;touch-action:none;user-select:none;-webkit-user-select:none}
+.gmap{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#e3cd9e}
 .gmap.edit{border-color:#7b3fe4;box-shadow:0 0 0 3px color-mix(in srgb,#7b3fe4 35%,transparent)}
-.gmap svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-.gmap svg:active{cursor:grabbing}
+.gmap svg{display:block;width:100%;height:auto;max-height:72vh;cursor:pointer}
+.gmap,.mchip,.mbar,.mleg{max-width:1000px;margin-left:auto;margin-right:auto}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .gmap .rg{stroke:#c49b62;stroke-width:2.5;stroke-linejoin:round}
 .gmap .rg.own,.gmap .rg.hq{fill:#9466ea;stroke:#e3d3ff}
 .gmap .rg.drop{fill:#ff9b4a;stroke:#ffe1c4}
 .gmap .rg.sel{stroke:#1d1810;stroke-width:6}
 .gmap .mk text{font-family:"Noto Sans KR",sans-serif;font-weight:700;text-anchor:middle;pointer-events:none}
-.gmap .mk .lv{font-size:20px}
-.gmap .mk .lbl{font-size:15px;fill:#3a2a10;paint-order:stroke;stroke:#f6ead0;stroke-width:4px;display:none}
-.gmap svg.zl .mk .lbl{display:block}
+.gmap .mk .lv{font-size:28px}
+.gmap .mk .lbl{font-size:22px;fill:#3a2a10;paint-order:stroke;stroke:#fbf3df;stroke-width:5px}
+.gmap svg.full .mk .lbl,.gmap svg.full .sm text{display:none}
 .gmap .rg.own+.mk .lbl{fill:#fff;stroke:#5b34b8}
-.gmap .sm text{font-size:13px;fill:#5a4320}
+.gmap .sm text{font-size:17px;fill:#5a4320}
 .gmap .sm.own rect{fill:#fff;stroke:#7b3fe4}
 .gmap .sm.own text{fill:#5b34b8}
 .gmap .sm.drop rect{fill:#fff;stroke:#ff7a1a}
 .mtools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
 .mtools button{min-width:44px;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.25);background:rgba(255,250,238,.95);color:#1d1810;font-weight:700;font-size:15px;padding:0 10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.mchip{position:absolute;left:10px;right:64px;bottom:10px;z-index:2;background:rgba(255,250,238,.96);color:#1d1810;border:1px solid rgba(0,0,0,.2);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
+.mchip{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}
 .mchip b{font-size:15px}
-.mchip .st{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;background:#eee3c8}
+.mchip .st{color:#1d1810;display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;background:#eee3c8}
 .mchip .st.on{background:#7b3fe4;color:#fff}
 .mchip .st.d{background:#ff7a1a;color:#fff}
 .gmap{}
-@media(max-width:600px){.gmap{height:auto;min-height:0;aspect-ratio:1/1.12}.mchip{right:10px;bottom:8px;font-size:13px;padding:6px 10px}.mtools{top:8px;right:8px}.mtools button{min-width:40px;height:36px;font-size:14px}}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;margin:10px 0 0}
 .mleg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
@@ -902,51 +902,41 @@ function mapSvg(){
  for(let r=0;r<13;r++)for(let c=0;c<13;c++){const lv=shLv(r,c),id=lv===7?'cap':`s${pad2(r)}${pad2(c)}`,hq=id===ST.hq;
   rg+=`<path class="rg${hq?' hq':''}" data-id="${id}" d="${crossPath(r,c)}" fill="${RINGF[lv-1]}"/>`;
   const x=c*U+U/2,y=r*U+U/2;
-  if(lv===7)mk+=`<g class="mk" data-id="cap" transform="translate(${x},${y})"><rect x="-30" y="-30" width="60" height="60" rx="10" fill="#b3262e" stroke="#fff" stroke-width="4"/><text class="lv" y="8" fill="#fff" style="font-size:26px">7</text><text class="lbl" y="52">${T(['Capitol','수도'])}</text></g>`;
-  else if(hq)mk+=`<g class="mk" data-id="${id}" transform="translate(${x},${y})"><rect x="-30" y="-16" width="60" height="32" rx="8" fill="#12307f" stroke="#ffd166" stroke-width="3"/><text y="6" fill="#ffd166" style="font-size:16px">${T(['HQ','본부'])}</text></g>`;
-  else mk+=`<g class="mk sm" data-id="${id}" transform="translate(${x},${y})"><rect x="-11" y="-11" width="22" height="22" rx="4" transform="rotate(45)" fill="#fffaee" stroke="#9a7440" stroke-width="2"/><text y="5">${lv}</text></g>`;
+  if(lv===7)mk+=`<g class="mk" data-id="cap" transform="translate(${x},${y})"><rect x="-32" y="-32" width="64" height="64" rx="10" fill="#b3262e" stroke="#fff" stroke-width="4"/><text class="lv" y="10" fill="#fff" style="font-size:30px">7</text></g>`;
+  else if(hq)mk+=`<g class="mk" data-id="${id}" transform="translate(${x},${y})"><rect x="-38" y="-20" width="76" height="40" rx="9" fill="#12307f" stroke="#ffd166" stroke-width="3"/><text y="8" fill="#ffd166" style="font-size:22px">${T(['HQ','본부'])}</text></g>`;
+  else mk+=`<g class="mk sm" data-id="${id}" transform="translate(${x},${y})"><rect x="-14" y="-14" width="28" height="28" rx="5" transform="rotate(45)" fill="#fffaee" stroke="#9a7440" stroke-width="2"/><text y="7">${lv}</text></g>`;
  }
- G.forEach((row,i)=>row.forEach((code,j)=>{const id=`b${pad2(i)}${pad2(j)}`,x=(j+1)*U,y=(i+1)*U;
-  rg+=`<rect class="rg" data-id="${id}" x="${x-MCK}" y="${y-MCK}" width="${2*MCK}" height="${2*MCK}" rx="4" fill="#f1e1bd"/>`;
-  mk+=`<g class="mk" data-id="${id}" transform="translate(${x},${y})"><circle r="20" fill="${BCOL(code)}" stroke="#fff" stroke-width="3"/><text class="lv" y="7" fill="${BTXT(code)}">${code.replace(/[A-Z]/g,'')||code}</text><text class="lbl" y="42">${esc(BN(code))}</text></g>`;
+ G.forEach((row,i)=>row.forEach((code,j)=>{const id=`b${pad2(i)}${pad2(j)}`,x=(j+1)*U,y=(i+1)*U,lv=code.replace(/[A-Z]/g,'')||'';
+  rg+=`<rect class="rg" data-id="${id}" x="${x-MCK}" y="${y-MCK}" width="${2*MCK}" height="${2*MCK}" rx="5" fill="#f1e1bd"/>`;
+  mk+=`<g class="mk" data-id="${id}" transform="translate(${x},${y})"><rect x="-24" y="-24" width="48" height="48" rx="9" fill="${BCOL(code)}" stroke="#fff" stroke-width="3"/><text class="lv" y="9" fill="${BTXT(code)}">${lv||code}</text><text class="lbl" y="47">${esc(BN(code))}</text></g>`;
  }));
  return `<rect x="-400" y="-400" width="${MW+800}" height="${MW+800}" fill="#e3cd9e"/>${rg}${mk}`;
 }
-let VB=null,VBUSER=false;
-function setVB(){const s=$('#map');if(!s||!VB)return;const b=s.getBoundingClientRect();if(!b.width)return;
- VB.w=Math.min(Math.max(VB.w,240),MW*1.25);const h=VB.w*b.height/b.width;
- VB.x=Math.min(Math.max(VB.x,-150),MW+150-VB.w);VB.y=Math.min(Math.max(VB.y,-150),Math.max(-150,MW+150-h));
- s.setAttribute('viewBox',`${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${h.toFixed(1)}`);s.classList.toggle('zl',b.width/VB.w>0.62)}
+let MV='ours';
 function itemBox(id){const x=itemOf(id);if(x.k==='cap')return[600,600,700,700];if(x.k==='sh')return[x.c*U,x.r*U,x.c*U+U,x.r*U+U];return[(x.j+1)*U-MCK,(x.i+1)*U-MCK,(x.j+1)*U+MCK,(x.i+1)*U+MCK]}
-function fitTo(x0,y0,x1,y1,pad){const s=$('#map');if(!s)return;const b=s.getBoundingClientRect();if(!b.width)return;const asp=b.height/b.width;let w=Math.max(x1-x0,(y1-y0)/asp)+(pad||0)*2;VB={w,x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*asp/2};setVB()}
-function fitOurs(){const ids=Object.keys(OWN).concat(ST.hq?[ST.hq]:[]);if(!ids.length)return fitTo(0,0,MW,MW,20);let a=[1e9,1e9,-1e9,-1e9];ids.forEach(id=>{const q=itemBox(id);a=[Math.min(a[0],q[0]),Math.min(a[1],q[1]),Math.max(a[2],q[2]),Math.max(a[3],q[3])]});fitTo(a[0],a[1],a[2],a[3],innerWidth<600?30:140)}
-function zoomAt(f,px,py){const s=$('#map');if(!s||!VB)return;const b=s.getBoundingClientRect();if(px==null){px=b.left+b.width/2;py=b.top+b.height/2}const k=VB.w/b.width,ux=VB.x+(px-b.left)*k,uy=VB.y+(py-b.top)*k,nw=Math.min(Math.max(VB.w*f,240),MW*1.25),nk=nw/b.width;VB={w:nw,x:ux-(px-b.left)*nk,y:uy-(py-b.top)*nk};setVB()}
-function centerOn(id){const s=$('#map');if(!s||!VB)return;const q=itemBox(id),b=s.getBoundingClientRect();const h=VB.w*b.height/b.width;VB.x=(q[0]+q[2])/2-VB.w/2;VB.y=(q[1]+q[3])/2-h/2;setVB()}
+function oursBox(){const ids=Object.keys(OWN).concat(ST.hq?[ST.hq]:[]);if(!ids.length)return null;let a=[1e9,1e9,-1e9,-1e9];ids.forEach(id=>{const q=itemBox(id);a=[Math.min(a[0],q[0]),Math.min(a[1],q[1]),Math.max(a[2],q[2]),Math.max(a[3],q[3])]});
+ a=[Math.max(0,Math.floor((a[0]-40)/U)*U),Math.max(0,Math.floor((a[1]-40)/U)*U),Math.min(MW,Math.ceil((a[2]+40)/U)*U),Math.min(MW,Math.ceil((a[3]+40)/U)*U)];const minW=500,minH=300;
+ if(a[2]-a[0]<minW){const c=(a[0]+a[2])/2;a[0]=c-minW/2;a[2]=c+minW/2}
+ if(a[3]-a[1]<minH){const c=(a[1]+a[3])/2;a[1]=c-minH/2;a[3]=c+minH/2}
+ return a}
+function setView(){const s=$('#map');if(!s)return;let a=MV==='ours'?oursBox():null;if(!a)a=[-10,-10,MW+10,MW+10];
+ s.setAttribute('viewBox',`${a[0]} ${a[1]} ${a[2]-a[0]} ${a[3]-a[1]}`);s.classList.toggle('full',!a||MV!=='ours'||!oursBox());
+ $$('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===MV))}
 function chipH(id){if(!id)return T(['Tap a tile to see what it is. Purple = our land.','칸을 누르면 정보가 나옵니다. 보라색 = 우리 땅.']);const o=id in OWN,d=OWN[id];let h=`<b>${id===ST.hq?T(['D1J Alliance Center','D1J 연맹 본부']):itemName(id)}</b>`;
  if(ownable(id))h+=`<span class="st ${d?'d':o?'on':''}">${d?T(['Release ','포기 예정 '])+fmtKst(d):o?T(['Our land','우리 땅']):T(['Not ours','미점령'])}</span>`;
- const x=itemOf(id);if(x.k==='city')h+=`<br>${T(['Gold Dust','금가루'])} ${+x.code*100}/h`;else if(x.k==='sh'&&id!==ST.hq)h+=`<br>${T(['Mithril','미스릴'])} ${80+20*x.lv}/h`;
- return h+(EDIT&&ownable(id)?`<br><span class="note">${T(['Tap again to toggle','다시 누르면 전환'])}</span>`:'')}
+ const x=itemOf(id);if(x.k==='city')h+=` · ${T(['Gold Dust','금가루'])} ${+x.code*100}/h`;else if(x.k==='sh'&&id!==ST.hq)h+=` · ${T(['Mithril','미스릴'])} ${80+20*x.lv}/h`;
+ return h}
 function tapId(id){SEL=id;if(EDIT&&ownable(id)){setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''})}else refreshOwn()}
-function bindMap(){const s=$('#map');if(!s)return;const P=new Map();let moved=0,tgt=null;
- s.addEventListener('pointerdown',e=>{try{s.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1){moved=0;tgt=e.target.closest('[data-id]')}else tgt=null});
- s.addEventListener('pointermove',e=>{const prev=P.get(e.pointerId);if(!prev||!VB)return;const b=s.getBoundingClientRect(),k=VB.w/b.width;
-  if(P.size===1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){VB.x-=dx*k;VB.y-=dy*k;VBUSER=true;setVB()}}
-  else if(P.size===2){const o=[...P.entries()].find(q=>q[0]!==e.pointerId)[1];const d0=Math.hypot(prev.x-o.x,prev.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>0&&d1>0){zoomAt(d0/d1,(e.clientX+o.x)/2,(e.clientY+o.y)/2);VBUSER=true}moved+=99}
-  P.set(e.pointerId,{x:e.clientX,y:e.clientY})});
- const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(e.type==='pointerup'&&P.size===0&&moved<=6&&tgt)tapId(tgt.dataset.id)};
- s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
- s.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0016),e.clientX,e.clientY);VBUSER=true},{passive:false});
-}
-addEventListener('resize',()=>{if($('#map'))setVB()});
+function bindMap(){const s=$('#map');if(!s)return;s.addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)tapId(g.dataset.id)})}
 V.map=()=>{
  return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['Drag to move, pinch or scroll to zoom, tap a tile for details.','끌어서 이동, 두 손가락이나 휠로 확대, 칸을 누르면 정보가 나옵니다.'])}</p></div></div>
- <div class="mapwrap">
-  <div><div class="gmap" id="gmapbox"><svg id="map" viewBox="0 0 1300 1300" role="img" aria-label="${T(['Season map','시즌 지도'])}">${mapSvg()}</svg>
-   <div class="mtools"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button><button data-act="zours">${T(['Ours','우리'])}</button><button data-act="zall">${T(['All','전체'])}</button></div>
-   <div class="mchip" id="mchip"></div></div>
+ <div class="pagehead"><div><h1>${T(['The Golden Realm map','골든 렐름 지도'])}</h1><p class="lede">${T(['Purple = our land. Tap a tile for details.','보라색이 우리 땅입니다. 칸을 누르면 정보가 나옵니다.'])}</p></div></div>
+ <div>
+  <div><div class="mbar"><div class="chips"><button data-mv="ours" aria-pressed="true">${T(['Our area','우리 지역'])}</button><button data-mv="all" aria-pressed="false">${T(['Whole map','전체 지도'])}</button></div></div>
+   <div class="gmap" id="gmapbox"><svg id="map" viewBox="0 0 1300 1300" role="img" aria-label="${T(['Season map','시즌 지도'])}">${mapSvg()}</svg></div>
+   <div class="mchip" id="mchip"></div>
    <div class="mleg"><span><i style="background:#9466ea"></i>${T(['Our land','우리 땅'])}</span><span><i style="background:#ff9b4a"></i>${T(['Release scheduled','포기 예정'])}</span><span><i style="background:#12307f"></i>${T(['Alliance Center','연맹 본부'])}</span><span><i style="background:#fffaee;transform:rotate(45deg)"></i>${T(['Stronghold (number = level)','거점 (숫자 = 레벨)'])}</span><span><i style="border-radius:50%;background:${CITYC[2]}"></i>${T(['Building (number = level)','건물 (숫자 = 레벨)'])}</span></div></div>
-  <div class="insp" style="display:grid;gap:14px"><div class="panel ownp" id="ownp">${ownPanel()}</div><div class="panel" id="insp">${info(SEL)}</div></div>
+  <div class="grid2" style="margin-top:16px"><div class="panel ownp" id="ownp">${ownPanel()}</div><div class="panel" id="insp">${info(SEL)}</div></div>
  </div>
  <div class="grid3" style="margin-top:22px">
   <div class="panel"><h3>${T(['Cities → Gold Dust','도시 → 금가루'])}</h3>${cityTable()}<p class="note" style="margin-top:8px">${T(['Total 100 cities. Buff % as listed in the source map (Lv6 shows 20%).','도시 총 100개. 버프 %는 원본 지도 기준 (Lv6은 20%로 표기).'])}</p></div>
@@ -1199,7 +1189,7 @@ function render(){
  $('#main').innerHTML=V[cur]();
  $('#foot').innerHTML=`<div class="cta" style="margin:0 0 14px"><button data-act="share">${T(['Share this site','홈페이지 링크 공유'])}</button><button data-act="menu">${T(['Search','검색'])}</button></div>`+T(["<p><b>D1J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game's publisher.</p><p>Compiled from community guides and images by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>",'<p><b>D1J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료와 이미지를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']+'<p class="madeby">made by 큰구름</p>');
  if(cur==='lab')labCards();
- if(cur==='map'){bindMap();if(VBUSER&&VB)setVB();else fitOurs();refreshOwn()}
+ if(cur==='map'){bindMap();setView();refreshOwn()}
  IDX=null;if(!$('#menu').hidden)search($('#q').value);
  const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -1236,11 +1226,8 @@ document.addEventListener('click',e=>{
  if(a==='ckreset'){CK=[];save('d1j-check',CK);render()}
  if(t.dataset.cf){CF=t.dataset.cf;labCards()}
  if(t.dataset.mf){MF=MF===t.dataset.mf?null:t.dataset.mf;applyMF()}
- if(t.dataset.id&&t.closest('#ownp')){SEL=t.dataset.id;centerOn(SEL);refreshOwn();const g=$('#gmapbox');if(g)g.scrollIntoView({behavior:'smooth',block:'nearest'});return}
- if(a==='zin'){zoomAt(0.7);VBUSER=true;return}
- if(a==='zout'){zoomAt(1.4);VBUSER=true;return}
- if(a==='zours'){fitOurs();VBUSER=true;return}
- if(a==='zall'){fitTo(0,0,MW,MW,20);VBUSER=true;return}
+ if(t.dataset.id&&t.closest('#ownp')){SEL=t.dataset.id;refreshOwn();const g=$('#gmapbox');if(g)g.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(t.dataset.mv){MV=t.dataset.mv;setView();return}
  if(a==='medit'){EDIT=!EDIT;refreshOwn();return}
  if(a==='mtoggle'){const id=t.dataset.oid;setOwn(()=>{if(id in OWN)delete OWN[id];else OWN[id]=''});return}
  if(a==='mdclr'){const id=t.dataset.oid;setOwn(()=>{OWN[id]=''});return}
