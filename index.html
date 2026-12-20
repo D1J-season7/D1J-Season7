@@ -269,6 +269,23 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .gmap{}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;margin:10px 0 0}
 .mleg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
+.bctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px}
+.bctl label{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500}
+.bctl input[type=number]{width:84px;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.bctl input[type=checkbox]{width:20px;height:20px;accent-color:#7b3fe4}
+#bmap .mk{opacity:.5}
+#bmap .mk .lbl{display:none}
+.gmap .slot circle{stroke:#fff;stroke-width:2.5}
+.gmap .slot text{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:11px;fill:#fff;text-anchor:middle;pointer-events:none}
+.gmap .slot.sel circle{stroke:#1d1810;stroke-width:4}
+.gmap .mclr{fill:rgba(255,255,255,.28);stroke:#ffd166;stroke-width:2.5;stroke-dasharray:7 6}
+.rolek{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0}
+.rolek i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.bstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
+#roster{width:100%;min-height:140px;font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.slist{columns:3 200px;column-gap:20px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}
+.slist li{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
+.slist li b{display:inline-block;min-width:2.2em}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .legend button{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
 .legend button i{width:12px;height:12px;border-radius:3px;background:var(--c);border:1px solid rgba(0,0,0,.3)}
@@ -474,6 +491,7 @@ const META=[
  ['c8474c14','tactics',['Combat plans: Attack','전투 계획: 공격']],['73e1c593','tactics',['Combat plans: Defense','전투 계획: 방어']],['ab484a38','tactics',['Combat plans: Support','전투 계획: 지원']],
  ['ac1c0881','heroes',['Hero Awakening guide','영웅 각성 가이드']],['67b5de13','heroes',['Season rewards · trophy 1','시즌 보상 · 트로피 1']],['2039605e','heroes',['Season rewards · trophy 2','시즌 보상 · 트로피 2']],['72c1d892','heroes',['Season rewards · trophy 3','시즌 보상 · 트로피 3']],['b6125603','heroes',['Season rewards · trophy 4','시즌 보상 · 트로피 4']],['96ac427d','heroes',['Faction member rewards','진영 멤버 보상']],
  ['905bdb50','intel',['8-server power analysis report','8개 서버전 전력 분석 리포트']],
+ ['basezone','base',['No-build zones (red grid) when relocating','이전 불가 구역(빨간 격자)']],
  ['5ea63449','more',['Build an Oasis (greening)','오아시스 만들기 (녹화)']],['bef3d5ec','more',['Season 3 vs 7: differences','시즌 3 vs 7: 차이점']],['cb32b5cb','more',['Season 3 vs 7: fighting & factions','시즌 3 vs 7: 전투·진영']],['5f28dd9e','more',['War Merit guide: all confirmed sources','전쟁 공훈 획득 가이드']],['95a41104','more',['War Merit Shop: what to buy (Korean)','전쟁 공훈 상점: 무엇을 살까']],['ef356b5c','more',['Warriors Monument','전사 기념비']],['303bb899','more',['DJ Cat Base','DJ 캣 기지']]
 ];
 const CAP=Object.fromEntries(META.map(m=>[m[0],m[2]]));CAP.landplan=['D1J land-grab plan','D1J 땅따먹기 계획'];
@@ -485,7 +503,7 @@ function gal(g,title,sq){
  return `<div class="galhead"><h2>${T(title||['Original guide images','원본 가이드 이미지'])}</h2><div class="gnav"><button data-gs="-1" aria-label="Scroll left">‹</button><button data-gs="1" aria-label="Scroll right">›</button></div></div><div class="thumbs">${ids.map(id=>th(id,g,sq?'sq':'')).join('')}</div>`;
 }
 
-const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['worm',['Sandworm Crisis','모래벌레 위기'],'794db32e_t'],['heroes',['Heroes & Rewards','영웅·보상'],'ac1c0881_t'],['intel',['Server Analysis','서버 분석'],'905bdb50_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
+const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['worm',['Sandworm Crisis','모래벌레 위기'],'794db32e_t'],['heroes',['Heroes & Rewards','영웅·보상'],'ac1c0881_t'],['base',['Base Layout','기지 배치'],'basezone_t'],['intel',['Server Analysis','서버 분석'],'905bdb50_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
 const TABN=Object.fromEntries(TABS.map(t=>[t[0],t[1]]));
 
 /* ---------- season events ---------- */
@@ -732,7 +750,7 @@ function statusTiles(){
 
 /* ---------- views ---------- */
 const V={};
-const TILE={worm:['794db32e',['Shockwave, small/large worms, rewards','충격파·소형/대형 벌레·보상']],schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],intel:['905bdb50',['8-server tiers, whales, counters, #794 strategy','8개 서버 티어·고래·상성·#794 전략']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
+const TILE={base:['basezone',['Spread-out layout for 70 members','70명 간격 최대 배치도']],worm:['794db32e',['Shockwave, small/large worms, rewards','충격파·소형/대형 벌레·보상']],schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],intel:['905bdb50',['8-server tiers, whales, counters, #794 strategy','8개 서버 티어·고래·상성·#794 전략']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
 V.home=()=>`
 <section class="band hero"><div class="bgimg" style="background-image:url(${IMGF('4946cd17')})"></div><div class="wrap">
  <div class="hgrid">
@@ -950,6 +968,59 @@ V.map=()=>{
  ${gal('map')}
  </div></section>`;
 };
+
+/* ---------- base layout ---------- */
+let BN_=load('d1j-bn',70),BCLR=load('d1j-bclr',true),BSEL=null;
+const ROLEC=[['#d9342b',['Front: main force','전방: 핵심 주력']],['#1d5fd6',['Middle: backbone','중간: 중견']],['#2e9b4e',['Back: farming / new','후방: 파밍·신규']]];
+function basePlan(n,clear){
+ const own=new Set(Object.keys(OWN).filter(id=>id[0]==='s').concat(ST.hq?[ST.hq]:[]));
+ const has=(r,c)=>own.has(`s${pad2(r)}${pad2(c)}`);
+ const hq=ST.hq?itemOf(ST.hq):null,hx=hq?hq.c*U+U/2:0,hy=hq?hq.r*U+U/2:0,CR=62,M=7,B=MCK+7;
+ const cand=[];
+ own.forEach(id=>{const r=+id.slice(1,3),c=+id.slice(3,5),x0=c*U,y0=r*U;
+  for(let x=x0+2;x<x0+U;x+=4)for(let y=y0+2;y<y0+U;y+=4){
+   if(x-x0<M&&!has(r,c-1))continue;if(x0+U-x<M&&!has(r,c+1))continue;if(y-y0<M&&!has(r-1,c))continue;if(y0+U-y<M&&!has(r+1,c))continue;
+   let bad=false;for(const [bx,by] of [[x0,y0],[x0+U,y0],[x0,y0+U],[x0+U,y0+U]]){if(!hasB(bx/U,by/U))continue;const bo=`b${pad2(by/U-1)}${pad2(bx/U-1)}` in OWN,dx=Math.abs(x-bx),dy=Math.abs(y-by);if(bo?(dx<24&&dy<24):(dx<B&&dy<B)){bad=true;break}}
+   if(bad)continue;if(clear&&hq&&Math.hypot(x-hx,y-hy)<CR)continue;cand.push([x,y])}});
+ if(!cand.length)return{pts:[],min:0};
+ const dm=new Float64Array(cand.length).fill(1e9),pts=[];
+ let k=0,best=-1;cand.forEach((q,i)=>{const d=-Math.hypot(q[0]-650,q[1]-650);if(d>best||best===-1){best=d;k=i}});
+ for(let s=0;s<Math.min(n,cand.length);s++){const q=cand[k];pts.push(q);let nk=0,nd=-1;
+  for(let i=0;i<cand.length;i++){const d=Math.hypot(cand[i][0]-q[0],cand[i][1]-q[1]);if(d<dm[i])dm[i]=d;if(dm[i]>nd){nd=dm[i];nk=i}}k=nk}
+ pts.sort((a,b)=>Math.hypot(a[0]-650,a[1]-650)-Math.hypot(b[0]-650,b[1]-650));
+ let min=1e9;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)min=Math.min(min,Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]));
+ return{pts,min:pts.length>1?min:0,hq:hq?[hx,hy,CR]:null};
+}
+const roleOf=(i,n)=>i<Math.round(n*.3)?0:i<Math.round(n*.7)?1:2;
+function rosterArr(){return String(load('d1j-roster','')).split(/\n/).map(s=>s.trim()).filter(Boolean)}
+V.base=()=>{
+ const n=Math.max(1,Math.min(100,+BN_||70)),P=basePlan(n,BCLR),names=rosterArr();
+ const avgCity=P.pts.length?(P.pts.length/Math.max(1,Object.keys(OWN).filter(i=>i[0]==='s').length+(ST.hq?1:0))).toFixed(1):'0';
+ const dots=P.pts.map((q,i)=>{const r=roleOf(i,P.pts.length);return `<g class="slot" data-slot="${i}" transform="translate(${q[0].toFixed(1)},${q[1].toFixed(1)})"><title>${i+1}${names[i]?' · '+esc(names[i]):''}</title><circle r="10" fill="${ROLEC[r][0]}"/><text y="4">${i+1}</text></g>`}).join('');
+ const clr=P.hq&&BCLR?`<circle class="mclr" cx="${P.hq[0]}" cy="${P.hq[1]}" r="${P.hq[2]}"/>`:'';
+ return `<section class="band"><div class="wrap">
+ <div class="pagehead"><div><h1>${T(['Base layout','기지 배치'])}</h1><p class="lede">${T(['Where each of our members should relocate inside our land, spread as far apart as possible.','우리 땅 안에서 연맹원 기지를 서로 최대한 멀리 떨어뜨려 놓는 배치도입니다.'])}</p></div></div>
+ <div class="panel warn" style="margin-bottom:18px"><h2 style="color:var(--red)">${T(['Rules','배치 원칙'])}</h2>${UL(['<b>Keep at least 4 tiles between bases.</b> A Sandworm Bomb hits every enemy base within 3 tiles, so at 4+ tiles one bomb hits only one of us. Wider is better.|<b>Stagger the rows</b> (offset each row by half a gap) instead of lining up in a grid: the same area gives more distance.|<b>Leave the area around the Alliance Center empty</b> so the Marshal has room to spawn and members can rally to it.|<b>Avoid the red grid</b> around mountains and rubble when relocating: you cannot place a base there.|<b>Strong accounts at the front</b> (toward the Capitol), backbone in the middle, farming / new accounts at the back edge.|Area skills like Flame Storm, Thunder Pulse and Sandworm Hive hurt more the denser we are, so spread out.','<b>기지 사이 최소 4칸 이상.</b> 샌드웜 폭탄은 3칸 안의 적 기지를 모두 때리므로, 4칸 이상 떨어지면 폭탄 하나에 1명만 맞습니다. 넓을수록 좋습니다.|<b>줄을 엇갈리게</b>(앞줄과 반 칸씩 어긋나게) 배치. 바둑판처럼 일렬로 서는 것보다 같은 땅에서 간격이 더 벌어집니다.|<b>연맹 본부 주변은 비우기.</b> 마셜이 소환될 자리와 집결 공간을 남겨 둡니다.|<b>빨간 격자 피하기.</b> 산·잔해 주변 빨간 격자는 이전 불가 구역입니다.|<b>강한 계정은 앞(수도 쪽)</b>, 중견은 가운데, 파밍·신규 계정은 뒤쪽 가장자리.|화염 폭풍·번개 파동·샌드웜 둥지 같은 범위 스킬은 밀집할수록 피해가 커지니 흩어지기.'])}</div>
+ <div class="panel"><div class="bctl"><label>${T(['Members','인원'])} <input type="number" id="bn" min="1" max="100" value="${n}"></label><label><input type="checkbox" id="bclr" ${BCLR?'checked':''}> ${T(['Keep Marshal space around HQ','본부 주변 마셜 공간 비우기'])}</label></div>
+  <div class="gmap"><svg id="bmap" role="img" aria-label="${T(['Base layout','기지 배치도'])}">${mapSvg()}${clr}${dots}</svg></div>
+  <div class="mchip" id="bchip">${T(['Tap a number to see its slot.','번호를 누르면 자리 정보가 나옵니다.'])}</div>
+  <div class="rolek">${ROLEC.map((r,i)=>`<span><i style="background:${r[0]}"></i>${T(r[1])} · ${[Math.round(P.pts.length*.3),Math.round(P.pts.length*.7)-Math.round(P.pts.length*.3),P.pts.length-Math.round(P.pts.length*.7)][i]}${T(['','명'])}</span>`).join('')}${BCLR&&P.hq?`<span><i style="background:transparent;border:2px dashed #d9a42a;box-shadow:none"></i>${T(['Marshal space','마셜 공간'])}</span>`:''}</div>
+  <div class="bstat"><div class="fig1"><b>${P.pts.length}${T(['',' 명'])}</b><span>${T(['Bases placed','배치한 기지'])}</span></div><div class="fig1"><b>${avgCity}</b><span>${T(['Bases per territory tile','영역 1칸당 기지'])}</span></div><div class="fig1"><b>1 → ${P.pts.length}</b><span>${T(['Slot number: front → back','자리 번호: 전방 → 후방'])}</span></div></div>
+  ${P.pts.length<n?`<p class="flag" style="margin:10px 0 0">${T(['Not enough land for everyone at this spacing: take more strongholds or place the rest just outside our edge.','이 간격으로는 땅이 모자랍니다. 거점을 더 먹거나 나머지는 우리 땅 바로 바깥에 배치하세요.'])}</p>`:''}
+  <p class="note" style="margin:10px 0 0">${T(['Positions are computed from our current land on the Map tab and update automatically when it changes. They show the order and spread, not exact tile counts: check in-game that neighbours are 4+ tiles apart.','배치는 지도 탭의 현재 우리 땅으로 계산하며, 땅이 바뀌면 자동으로 다시 계산됩니다. 순서와 퍼짐을 보여 주는 것이라 실제 칸 수는 인게임에서 이웃과 4칸 이상인지 확인하세요.'])}</p></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>${T(['Assign members (optional)','연맹원 배정 (선택)'])}</h3><p class="note" style="margin:4px 0 8px">${T(['Paste names one per line, strongest first. Slot 1 is the front. Saved on this device only.','한 줄에 한 명씩, 강한 순서로 붙여넣으세요. 1번이 전방입니다. 이 기기에만 저장됩니다.'])}</p><textarea id="roster" placeholder="${T(['e.g. player names, one per line','예) 닉네임을 한 줄에 하나씩'])}">${esc(names.join('\n'))}</textarea></div>
+  <div class="panel"><h3>${T(['Slot list','자리 목록'])}</h3>${P.pts.length?`<ol class="slist">${P.pts.map((q,i)=>`<li><b style="color:${ROLEC[roleOf(i,P.pts.length)][0]}">${i+1}</b> ${names[i]?esc(names[i]):`<span class="note">${T(ROLEC[roleOf(i,P.pts.length)][1])}</span>`}</li>`).join('')}</ol>`:`<p class="note">${T(['Mark our land on the Map tab first.','먼저 지도 탭에 우리 땅을 표시하세요.'])}</p>`}</div>
+ </div>
+ ${gal('base',['Reference','참고 이미지'])}
+</div></section>`;
+};
+let RBT=0;function rerenderBase(){clearTimeout(RBT);RBT=setTimeout(()=>{if(route()==='base'){const y=scrollY;render();scrollTo(0,y)}},0)}
+function initBase(){const s=$('#bmap');if(!s)return;
+ $$('#bmap [data-id]').forEach(el=>{const id=el.dataset.id,o=id in OWN,d=!!OWN[id];el.classList.toggle('own',o&&!d);el.classList.toggle('drop',d)});
+ let a=oursBox()||[-10,-10,MW+10,MW+10];s.setAttribute('viewBox',`${a[0]} ${a[1]} ${a[2]-a[0]} ${a[3]-a[1]}`);
+ s.addEventListener('click',e=>{const g=e.target.closest('.slot');if(!g)return;const i=+g.dataset.slot,n=$$('#bmap .slot').length,names=rosterArr();$$('#bmap .slot').forEach(x=>x.classList.toggle('sel',x===g));
+  $('#bchip').innerHTML=`<b>${T(['Slot ','자리 '])}${i+1}</b>${names[i]?' · '+esc(names[i]):''} <span class="st" style="background:${ROLEC[roleOf(i,n)][0]};color:#fff">${T(ROLEC[roleOf(i,n)][1])}</span>`})}
 V.temples=()=>`<section class="band"><div class="wrap">
  <div class="pagehead"><div><h1>${T(['Temples and alliance skills','신전과 연맹 스킬'])}</h1><p class="lede">${T(['30 temples of 7 types grant active alliance skills. Temples open in four tiers during Temple Conquest; an alliance holds at most 3.','7종 30개의 신전이 연맹 액티브 스킬을 줍니다. 신전 정복전 동안 4단계로 개방되며, 연맹당 최대 3개 보유.'])}</p></div></div>
  <div class="grid2" style="margin-bottom:18px">
@@ -1121,7 +1192,7 @@ V.heroes=()=>`<section class="band"><div class="wrap">
   <div class="scroll"><table style="min-width:420px"><tr><th></th>${icoRow('fa',6)}</tr>${FW.map((r,i)=>`<tr><td><b>${T(['Reward ','보상 '])}${i+1}</b></td>${r.map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('')}</table></div></div>
  ${gal('heroes')}
 </div></section>`;
-const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],worm:['Sandworm Crisis','모래벌레 위기'],heroes:['Heroes & rewards','영웅·보상'],intel:['Server analysis','서버 분석'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
+const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],worm:['Sandworm Crisis','모래벌레 위기'],heroes:['Heroes & rewards','영웅·보상'],base:['Base layout','기지 배치'],intel:['Server analysis','서버 분석'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
 V.gallery=()=>`<section class="band"><div class="wrap">
  <div class="pagehead"><div><h1>${T(['Image library','자료실'])}</h1></div><span class="tag">${META.length} ${T(['images','장'])}</span></div>
  ${Object.keys(GN).map(g=>`<h2 style="margin:26px 0 12px">${T(GN[g])}</h2><div class="galgrid">${grp(g).map(id=>th(id,g)).join('')}</div>`).join('')}
@@ -1152,6 +1223,7 @@ function buildIdx(){
  CARDS.forEach(c=>add('lab',[c[2][0],c[2][1]+' ('+c[2][0]+')'],c[3]));LS.forEach(s=>add('lab',s[0],s[1]));
  Object.values(PLANS).flat().forEach(p=>add('tactics',p[0],p[3]));
  MSRC.forEach(m=>add('more',['War Merit source','전쟁 공훈 획득처'],m));add('more',['War Merit tips','전쟁 공훈 팁'],MTIP);
+ add('base',['Base layout rules','기지 배치 원칙'],['Keep 4+ tiles apart (Sandworm Bomb 3 tiles), stagger rows, leave Marshal space around HQ, avoid red grid','최소 4칸 간격(샌드웜 폭탄 3칸), 엇갈림 배치, 본부 주변 마셜 공간, 빨간 격자 피하기']);
  WSTEP.forEach(s=>add('worm',s[1],s[2]));add('worm',['Small Sandworm golden rule','소형 모래벌레 황금 규칙'],['Never teleport when a Small Sandworm grabs your base','소형 모래벌레가 기지를 휘감으면 절대 순간이동 금지']);add('worm',['Sandworm rewards','모래벌레 보상'],['400 merit per day, 7,200 merit from objectives','하루 공훈 400, 누적 목표 공훈 7,200']);add('start',['Profession skill builds','직업 스킬 빌드'],['Engineer, War Leader (SAKIS2011)','엔지니어, 전쟁 지도자 (SAKIS2011)']);
  OASIS.forEach(s=>add('more',s[0],s[1]));COSM.forEach(s=>add('more',s[0],s[1]));add('more',['Goldust Conquest','금가루 정복전'],GOLD1);add('more',['War Merit Shop priority','전쟁 공훈 상점 우선순위'],[SHOP.map(s=>s.slice(2).map(x=>x[0][0]).join(', ')).join(' · '),SHOP.map(s=>s.slice(2).map(x=>x[0][1]).join(', ')).join(' · ')]);add('more',['Notes','정보 차이 참고'],NOTES);
  HSK.forEach(h=>add('heroes',h[1],h[3]));add('heroes',['Hero Awakening','영웅 각성'],HWHAT);add('heroes',['Awakening tips','각성 팁'],HTIP);add('heroes',['Season rewards','시즌 보상'],['Alliance ranking rewards, faction member rewards','연맹 순위 보상, 진영 멤버 보상']);
@@ -1190,6 +1262,7 @@ function render(){
  $('#foot').innerHTML=`<div class="cta" style="margin:0 0 14px"><button data-act="share">${T(['Share this site','홈페이지 링크 공유'])}</button><button data-act="menu">${T(['Search','검색'])}</button></div>`+T(["<p><b>D1J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game's publisher.</p><p>Compiled from community guides and images by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>",'<p><b>D1J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료와 이미지를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']+'<p class="madeby">made by 큰구름</p>');
  if(cur==='lab')labCards();
  if(cur==='map'){bindMap();setView();refreshOwn()}
+ if(cur==='base')initBase();
  IDX=null;if(!$('#menu').hidden)search($('#q').value);
  const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -1250,6 +1323,9 @@ document.addEventListener('input',e=>{
  if(e.target.id==='q')search(e.target.value);
 });
 document.addEventListener('change',e=>{
+ if(e.target.id==='bn'){BN_=Math.max(1,Math.min(100,+e.target.value||70));save('d1j-bn',BN_);rerenderBase();return}
+ if(e.target.id==='bclr'){BCLR=e.target.checked;save('d1j-bclr',BCLR);rerenderBase();return}
+ if(e.target.id==='roster'){save('d1j-roster',e.target.value);rerenderBase();return}
  if(e.target.id==='dropt'){const id=e.target.dataset.oid,v=e.target.value;setOwn(()=>{OWN[id]=v?v.slice(0,16):''});return}
  if(e.target.id==='sdate'){START=e.target.value;save('d1j-start',START);const d=autoDay();if(d!=null)setDay(d);$('#startbox').innerHTML=startBox();return}
  const i=e.target.dataset&&e.target.dataset.ck;if(i==null)return;
