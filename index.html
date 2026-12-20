@@ -273,9 +273,10 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .bctl label{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500}
 .bctl input[type=number]{width:84px;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .bctl input[type=checkbox]{width:20px;height:20px;accent-color:#7b3fe4}
-#bmap .mk{opacity:.5}
-#bmap .mk .lbl{display:none}
 .gmap .slot circle{stroke:#fff;stroke-width:2.5}
+.gmap .slot text,#bmap text{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:15px;text-anchor:middle;fill:#fff;pointer-events:none}
+#bmap text.big{font-size:17px;fill:#ffd166}
+.gmap .slot.sel rect{stroke:#1d1810;stroke-width:4}
 .gmap .slot text{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:11px;fill:#fff;text-anchor:middle;pointer-events:none}
 .gmap .slot.sel circle{stroke:#1d1810;stroke-width:4}
 .gmap .mclr{fill:rgba(255,255,255,.28);stroke:#ffd166;stroke-width:2.5;stroke-dasharray:7 6}
@@ -970,55 +971,64 @@ V.map=()=>{
 };
 
 /* ---------- base layout ---------- */
-let BN_=load('d1j-bn',70),BCLR=load('d1j-bclr',true),BSEL=null;
+let BN_=load('d1j-bn',70),BCLR=load('d1j-bclr',true),BDIR=load('d1j-bdir','down');
 const ROLEC=[['#d9342b',['Front: main force','전방: 핵심 주력']],['#1d5fd6',['Middle: backbone','중간: 중견']],['#2e9b4e',['Back: farming / new','후방: 파밍·신규']]];
+/* photo geometry: 1 tile = 16 px wide, 12 px tall (measured from the red grid) */
+const PH={w:1204,h:854,px:16,py:12};
+const PW=PH.w/PH.px,PHh=PH.h/PH.py;
+const PZ=[[210,288,437,445],[583,215,805,383],[990,112,1204,275],[447,560,681,745],[0,335,40,445],[1115,380,1204,535]].map(z=>[z[0]/PH.px,z[1]/PH.py,z[2]/PH.px,z[3]/PH.py]);
+const gapR=(x,y,r)=>Math.max(r[0]-x,x-r[2],r[1]-y,y-r[3]);
+const rectGap=(a,b)=>Math.max(b[0]-a[2],a[0]-b[2],b[1]-a[3],a[1]-b[3]);
+function placeHQ(){let best=null;
+ for(let x=6;x<PW-12;x+=.5)for(let y=6;y<PHh-6;y+=.5){const hq=[x-4.5,y-4.5,x+4.5,y+4.5],ms=[x+5.5,y-1.5,x+8.5,y+1.5],box=[hq[0],hq[1],ms[2],hq[3]];
+  const g=Math.min(...PZ.map(z=>rectGap(box,z)),box[0],box[1],PW-box[2],PHh-box[3]);if(g<4)continue;
+  const s=Math.hypot(x+2-PW/2,y-PHh/2);if(!best||s<best.s)best={s,hq,ms}}
+ return best}
 function basePlan(n,clear){
- const own=new Set(Object.keys(OWN).filter(id=>id[0]==='s').concat(ST.hq?[ST.hq]:[]));
- const has=(r,c)=>own.has(`s${pad2(r)}${pad2(c)}`);
- const hq=ST.hq?itemOf(ST.hq):null,hx=hq?hq.c*U+U/2:0,hy=hq?hq.r*U+U/2:0,CR=62,M=7,B=MCK+7;
- const cand=[];
- own.forEach(id=>{const r=+id.slice(1,3),c=+id.slice(3,5),x0=c*U,y0=r*U;
-  for(let x=x0+2;x<x0+U;x+=4)for(let y=y0+2;y<y0+U;y+=4){
-   if(x-x0<M&&!has(r,c-1))continue;if(x0+U-x<M&&!has(r,c+1))continue;if(y-y0<M&&!has(r-1,c))continue;if(y0+U-y<M&&!has(r+1,c))continue;
-   let bad=false;for(const [bx,by] of [[x0,y0],[x0+U,y0],[x0,y0+U],[x0+U,y0+U]]){if(!hasB(bx/U,by/U))continue;const bo=`b${pad2(by/U-1)}${pad2(bx/U-1)}` in OWN,dx=Math.abs(x-bx),dy=Math.abs(y-by);if(bo?(dx<24&&dy<24):(dx<B&&dy<B)){bad=true;break}}
-   if(bad)continue;if(clear&&hq&&Math.hypot(x-hx,y-hy)<CR)continue;cand.push([x,y])}});
- if(!cand.length)return{pts:[],min:0};
- const dm=new Float64Array(cand.length).fill(1e9),pts=[];
- let k=0,best=-1;cand.forEach((q,i)=>{const d=-Math.hypot(q[0]-650,q[1]-650);if(d>best||best===-1){best=d;k=i}});
- for(let s=0;s<Math.min(n,cand.length);s++){const q=cand[k];pts.push(q);let nk=0,nd=-1;
-  for(let i=0;i<cand.length;i++){const d=Math.hypot(cand[i][0]-q[0],cand[i][1]-q[1]);if(d<dm[i])dm[i]=d;if(dm[i]>nd){nd=dm[i];nk=i}}k=nk}
- pts.sort((a,b)=>Math.hypot(a[0]-650,a[1]-650)-Math.hypot(b[0]-650,b[1]-650));
- let min=1e9;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)min=Math.min(min,Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]));
- return{pts,min:pts.length>1?min:0,hq:hq?[hx,hy,CR]:null};
-}
+ const H=placeHQ(),keep=[];if(H){keep.push(H.hq,H.ms)}
+ const R=clear?3:1,M=1,hb=1.5;
+ const ok=(x,y)=>x>=hb&&y>=hb&&x<=PW-hb&&y<=PHh-hb&&PZ.every(z=>gapR(x,y,z)>=hb+M)&&keep.every(k=>gapR(x,y,k)>=hb+R);
+ const lat=(d,ox,oy)=>{const out=[],dy=d;let row=0;for(let y=oy;y<=PHh;y+=dy,row++)for(let x=ox+(row%2?d/2:0);x<=PW;x+=d)if(ok(x,y))out.push([x,y]);return out};
+ const fit=d=>{let b=null;for(let i=0;i<8;i++)for(let j=0;j<8;j++){const s=lat(d,hb+i*d/8,hb+j*d/8);if(!b||s.length>b.length)b=s}return b};
+ let lo=3,hi=30,pts=fit(lo);
+ if(pts.length>=n){for(let k=0;k<18;k++){const m=(lo+hi)/2,s=fit(m);if(s.length>=n){lo=m;pts=s}else hi=m}}
+ const clr=q=>Math.min(q[0],q[1],PW-q[0],PHh-q[1],...PZ.map(z=>gapR(q[0],q[1],z)));
+ if(pts.length>n)pts=pts.sort((a,b)=>clr(b)-clr(a)).slice(0,n);
+ let min=1e9;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];min=Math.min(min,Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])))}
+ const pr={down:q=>-q[1],up:q=>q[1],left:q=>q[0],right:q=>-q[0]}[BDIR]||(q=>-q[1]);
+ pts.sort((a,b)=>pr(a)-pr(b));
+ return{pts,d:lo,gap:pts.length>1?Math.max(0,Math.floor(min-3)):0,H}}
 const roleOf=(i,n)=>i<Math.round(n*.3)?0:i<Math.round(n*.7)?1:2;
 function rosterArr(){return String(load('d1j-roster','')).split(/\n/).map(s=>s.trim()).filter(Boolean)}
+const PXR=(r,c)=>`x="${(r[0]*PH.px).toFixed(1)}" y="${(r[1]*PH.py).toFixed(1)}" width="${((r[2]-r[0])*PH.px).toFixed(1)}" height="${((r[3]-r[1])*PH.py).toFixed(1)}"`;
 V.base=()=>{
  const n=Math.max(1,Math.min(100,+BN_||70)),P=basePlan(n,BCLR),names=rosterArr();
- const avgCity=P.pts.length?(P.pts.length/Math.max(1,Object.keys(OWN).filter(i=>i[0]==='s').length+(ST.hq?1:0))).toFixed(1):'0';
- const dots=P.pts.map((q,i)=>{const r=roleOf(i,P.pts.length);return `<g class="slot" data-slot="${i}" transform="translate(${q[0].toFixed(1)},${q[1].toFixed(1)})"><title>${i+1}${names[i]?' · '+esc(names[i]):''}</title><circle r="10" fill="${ROLEC[r][0]}"/><text y="4">${i+1}</text></g>`}).join('');
- const clr=P.hq&&BCLR?`<circle class="mclr" cx="${P.hq[0]}" cy="${P.hq[1]}" r="${P.hq[2]}"/>`:'';
+ const sq=P.pts.map((q,i)=>{const r=roleOf(i,P.pts.length),b=[q[0]-1.5,q[1]-1.5,q[0]+1.5,q[1]+1.5];return `<g class="slot" data-slot="${i}"><title>${i+1}${names[i]?' · '+esc(names[i]):''}</title><rect ${PXR(b)} rx="4" fill="${ROLEC[r][0]}" stroke="#fff" stroke-width="2.5"/><text x="${(q[0]*PH.px).toFixed(1)}" y="${(q[1]*PH.py+5).toFixed(1)}">${i+1}</text></g>`}).join('');
+ const H=P.H,ring=H&&BCLR?`<rect class="mclr" ${PXR([H.hq[0]-3,H.hq[1]-3,H.ms[2]+3,H.hq[3]+3])} rx="8"/>`:'';
+ const hq=H?`<rect ${PXR(H.hq)} rx="6" fill="#12307f" stroke="#ffd166" stroke-width="3"/><text class="big" x="${((H.hq[0]+4.5)*PH.px).toFixed(1)}" y="${((H.hq[1]+4.5)*PH.py-4).toFixed(1)}">${T(['Alliance','연맹'])}</text><text class="big" x="${((H.hq[0]+4.5)*PH.px).toFixed(1)}" y="${((H.hq[1]+4.5)*PH.py+16).toFixed(1)}">${T(['Center','센터'])}</text><rect ${PXR(H.ms)} rx="4" fill="#d9a42a" stroke="#fff" stroke-width="2.5"/><text x="${((H.ms[0]+1.5)*PH.px).toFixed(1)}" y="${((H.ms[1]+1.5)*PH.py+5).toFixed(1)}" style="fill:#1d1810">${T(['M','마셜'])}</text>`:'';
+ const zones=PZ.map(z=>`<rect ${PXR(z)} fill="rgba(217,52,43,.12)" stroke="#d9342b" stroke-width="2" stroke-dasharray="6 5"/>`).join('');
+ const cnt=[Math.round(P.pts.length*.3),Math.round(P.pts.length*.7)-Math.round(P.pts.length*.3),P.pts.length-Math.round(P.pts.length*.7)];
  return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['Base layout','기지 배치'])}</h1><p class="lede">${T(['Where each of our members should relocate inside our land, spread as far apart as possible.','우리 땅 안에서 연맹원 기지를 서로 최대한 멀리 떨어뜨려 놓는 배치도입니다.'])}</p></div></div>
- <div class="panel warn" style="margin-bottom:18px"><h2 style="color:var(--red)">${T(['Rules','배치 원칙'])}</h2>${UL(['<b>Keep at least 4 tiles between bases.</b> A Sandworm Bomb hits every enemy base within 3 tiles, so at 4+ tiles one bomb hits only one of us. Wider is better.|<b>Stagger the rows</b> (offset each row by half a gap) instead of lining up in a grid: the same area gives more distance.|<b>Leave the area around the Alliance Center empty</b> so the Marshal has room to spawn and members can rally to it.|<b>Avoid the red grid</b> around mountains and rubble when relocating: you cannot place a base there.|<b>Strong accounts at the front</b> (toward the Capitol), backbone in the middle, farming / new accounts at the back edge.|Area skills like Flame Storm, Thunder Pulse and Sandworm Hive hurt more the denser we are, so spread out.','<b>기지 사이 최소 4칸 이상.</b> 샌드웜 폭탄은 3칸 안의 적 기지를 모두 때리므로, 4칸 이상 떨어지면 폭탄 하나에 1명만 맞습니다. 넓을수록 좋습니다.|<b>줄을 엇갈리게</b>(앞줄과 반 칸씩 어긋나게) 배치. 바둑판처럼 일렬로 서는 것보다 같은 땅에서 간격이 더 벌어집니다.|<b>연맹 본부 주변은 비우기.</b> 마셜이 소환될 자리와 집결 공간을 남겨 둡니다.|<b>빨간 격자 피하기.</b> 산·잔해 주변 빨간 격자는 이전 불가 구역입니다.|<b>강한 계정은 앞(수도 쪽)</b>, 중견은 가운데, 파밍·신규 계정은 뒤쪽 가장자리.|화염 폭풍·번개 파동·샌드웜 둥지 같은 범위 스킬은 밀집할수록 피해가 커지니 흩어지기.'])}</div>
- <div class="panel"><div class="bctl"><label>${T(['Members','인원'])} <input type="number" id="bn" min="1" max="100" value="${n}"></label><label><input type="checkbox" id="bclr" ${BCLR?'checked':''}> ${T(['Keep Marshal space around HQ','본부 주변 마셜 공간 비우기'])}</label></div>
-  <div class="gmap"><svg id="bmap" role="img" aria-label="${T(['Base layout','기지 배치도'])}">${mapSvg()}${clr}${dots}</svg></div>
+ <div class="pagehead"><div><h1>${T(['Base layout','기지 배치'])}</h1><p class="lede">${T(['Drawn to scale on the area in the screenshot: bases 3×3 tiles, Alliance Center 9×9, Marshal 3×3.','보내주신 사진 위치에 칸 단위로 그린 배치도입니다. 기지 3×3칸, 연맹 센터 9×9칸, 마셜 3×3칸.'])}</p></div></div>
+ <div class="panel"><div class="bctl"><label>${T(['Members','인원'])} <input type="number" id="bn" min="1" max="100" value="${n}"></label>
+  <label>${T(['Front side','전방 방향'])} <select id="bdir" style="font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)">${[['down',['Bottom','아래']],['up',['Top','위']],['left',['Left','왼쪽']],['right',['Right','오른쪽']]].map(([v,l])=>`<option value="${v}" ${BDIR===v?'selected':''}>${T(l)}</option>`).join('')}</select></label>
+  <label><input type="checkbox" id="bclr" ${BCLR?'checked':''}> ${T(['Keep 3 tiles clear around Center & Marshal','센터·마셜 주변 3칸 비우기'])}</label></div>
+  <div class="gmap"><svg id="bmap" viewBox="0 0 ${PH.w} ${PH.h}" role="img" aria-label="${T(['Base layout','기지 배치도'])}"><image href="img/basezone.webp" x="0" y="0" width="${PH.w}" height="${PH.h}" preserveAspectRatio="none" opacity=".75"/>${zones}${ring}${hq}${sq}</svg></div>
   <div class="mchip" id="bchip">${T(['Tap a number to see its slot.','번호를 누르면 자리 정보가 나옵니다.'])}</div>
-  <div class="rolek">${ROLEC.map((r,i)=>`<span><i style="background:${r[0]}"></i>${T(r[1])} · ${[Math.round(P.pts.length*.3),Math.round(P.pts.length*.7)-Math.round(P.pts.length*.3),P.pts.length-Math.round(P.pts.length*.7)][i]}${T(['','명'])}</span>`).join('')}${BCLR&&P.hq?`<span><i style="background:transparent;border:2px dashed #d9a42a;box-shadow:none"></i>${T(['Marshal space','마셜 공간'])}</span>`:''}</div>
-  <div class="bstat"><div class="fig1"><b>${P.pts.length}${T(['',' 명'])}</b><span>${T(['Bases placed','배치한 기지'])}</span></div><div class="fig1"><b>${avgCity}</b><span>${T(['Bases per territory tile','영역 1칸당 기지'])}</span></div><div class="fig1"><b>1 → ${P.pts.length}</b><span>${T(['Slot number: front → back','자리 번호: 전방 → 후방'])}</span></div></div>
-  ${P.pts.length<n?`<p class="flag" style="margin:10px 0 0">${T(['Not enough land for everyone at this spacing: take more strongholds or place the rest just outside our edge.','이 간격으로는 땅이 모자랍니다. 거점을 더 먹거나 나머지는 우리 땅 바로 바깥에 배치하세요.'])}</p>`:''}
-  <p class="note" style="margin:10px 0 0">${T(['Positions are computed from our current land on the Map tab and update automatically when it changes. They show the order and spread, not exact tile counts: check in-game that neighbours are 4+ tiles apart.','배치는 지도 탭의 현재 우리 땅으로 계산하며, 땅이 바뀌면 자동으로 다시 계산됩니다. 순서와 퍼짐을 보여 주는 것이라 실제 칸 수는 인게임에서 이웃과 4칸 이상인지 확인하세요.'])}</p></div>
+  <div class="rolek">${ROLEC.map((r,i)=>`<span><i style="background:${r[0]};border-radius:3px"></i>${T(r[1])} · ${cnt[i]}${T(['','명'])}</span>`).join('')}<span><i style="background:#12307f;border-radius:3px"></i>${T(['Alliance Center 9×9','연맹 센터 9×9'])}</span><span><i style="background:#d9a42a;border-radius:3px"></i>${T(['Marshal 3×3','마셜 3×3'])}</span><span><i style="background:transparent;border:2px dashed #d9342b;border-radius:3px;box-shadow:none"></i>${T(['No-build (red grid)','이전 불가(빨간 격자)'])}</span></div>
+  <div class="bstat"><div class="fig1"><b>${P.pts.length}${T(['',' 명'])}</b><span>${T(['Bases placed (3×3 each)','배치한 기지 (각 3×3)'])}</span></div><div class="fig1"><b>${P.gap}${T([' tiles',' 칸'])}</b><span>${T(['Empty tiles between neighbours (min)','이웃 기지 사이 빈 칸 (최소)'])}</span></div><div class="fig1"><b>${P.d.toFixed(1)}${T([' tiles',' 칸'])}</b><span>${T(['Centre-to-centre spacing','기지 중심 간격'])}</span></div></div>
+  ${P.pts.length<n?`<p class="flag" style="margin:10px 0 0">${T(['Not enough room in this area for everyone: put the rest just outside it.','이 구역에 전원이 들어가지 않습니다. 나머지는 구역 바로 바깥에 배치하세요.'])}</p>`:P.gap<4?`<p class="flag" style="margin:10px 0 0">${T(['Gap is under 4 tiles: one Sandworm Bomb could hit two bases. Use a larger area if possible.','빈 칸이 4칸 미만이라 샌드웜 폭탄 하나에 2명이 맞을 수 있습니다. 가능하면 더 넓은 구역을 쓰세요.'])}</p>`:''}
+  <p class="note" style="margin:10px 0 0">${T(['Scale is taken from the red grid in the screenshot (1 square = 1 tile, about 75 × 71 tiles in view). Red dashed boxes are the no-build zones around mountains and rubble. Rows are staggered by half a step, so every neighbour (side and diagonal) keeps the same number of empty tiles.','축척은 사진의 빨간 격자 한 칸 = 1칸으로 맞췄습니다(사진 범위 약 75×71칸). 빨간 점선은 산·잔해 주변 이전 불가 구역입니다. 줄마다 반 칸씩 엇갈려서 옆·대각선 이웃 모두 같은 빈 칸 수를 유지합니다.'])}</p></div>
+ <div class="panel warn" style="margin-top:18px"><h2 style="color:var(--red)">${T(['Rules','배치 원칙'])}</h2>${UL(['<b>Spread as far as the land allows.</b> A Sandworm Bomb hits every enemy base within 3 tiles, so keep at least 4 empty tiles between bases.|<b>Stagger the rows</b> (offset each row by half a gap): the same area gives more distance than a straight grid.|<b>Leave 3 tiles clear around the Alliance Center (9×9) and the Marshal (3×3)</b> for rallies and spawning.|<b>Avoid the red grid</b> around mountains and rubble: you cannot place a base there.|<b>Strong accounts at the front</b>, backbone in the middle, farming / new accounts at the back.|Area skills like Flame Storm, Thunder Pulse and Sandworm Hive hurt more the denser we are.','<b>땅이 허락하는 만큼 최대한 넓게.</b> 샌드웜 폭탄은 3칸 안의 적 기지를 모두 때리므로, 기지 사이 빈 칸을 최소 4칸 이상 두세요.|<b>줄을 엇갈리게</b>(앞줄과 반 칸씩 어긋나게). 바둑판보다 같은 넓이에서 간격이 더 벌어집니다.|<b>연맹 센터(9×9)와 마셜(3×3) 주변 3칸은 비우기.</b> 집결·소환 공간입니다.|<b>빨간 격자 피하기.</b> 산·잔해 주변 빨간 격자는 이전 불가 구역입니다.|<b>강한 계정은 전방</b>, 중견은 가운데, 파밍·신규 계정은 후방.|화염 폭풍·번개 파동·샌드웜 둥지 같은 범위 스킬은 밀집할수록 피해가 커집니다.'])}</div>
  <div class="grid2" style="margin-top:18px">
   <div class="panel"><h3>${T(['Assign members (optional)','연맹원 배정 (선택)'])}</h3><p class="note" style="margin:4px 0 8px">${T(['Paste names one per line, strongest first. Slot 1 is the front. Saved on this device only.','한 줄에 한 명씩, 강한 순서로 붙여넣으세요. 1번이 전방입니다. 이 기기에만 저장됩니다.'])}</p><textarea id="roster" placeholder="${T(['e.g. player names, one per line','예) 닉네임을 한 줄에 하나씩'])}">${esc(names.join('\n'))}</textarea></div>
-  <div class="panel"><h3>${T(['Slot list','자리 목록'])}</h3>${P.pts.length?`<ol class="slist">${P.pts.map((q,i)=>`<li><b style="color:${ROLEC[roleOf(i,P.pts.length)][0]}">${i+1}</b> ${names[i]?esc(names[i]):`<span class="note">${T(ROLEC[roleOf(i,P.pts.length)][1])}</span>`}</li>`).join('')}</ol>`:`<p class="note">${T(['Mark our land on the Map tab first.','먼저 지도 탭에 우리 땅을 표시하세요.'])}</p>`}</div>
+  <div class="panel"><h3>${T(['Slot list','자리 목록'])}</h3><ol class="slist">${P.pts.map((q,i)=>`<li><b style="color:${ROLEC[roleOf(i,P.pts.length)][0]}">${i+1}</b> ${names[i]?esc(names[i]):`<span class="note">${T(ROLEC[roleOf(i,P.pts.length)][1])}</span>`}</li>`).join('')}</ol></div>
  </div>
- ${gal('base',['Reference','참고 이미지'])}
+ ${gal('base',['Original screenshot','원본 사진'])}
 </div></section>`;
 };
 let RBT=0;function rerenderBase(){clearTimeout(RBT);RBT=setTimeout(()=>{if(route()==='base'){const y=scrollY;render();scrollTo(0,y)}},0)}
 function initBase(){const s=$('#bmap');if(!s)return;
- $$('#bmap [data-id]').forEach(el=>{const id=el.dataset.id,o=id in OWN,d=!!OWN[id];el.classList.toggle('own',o&&!d);el.classList.toggle('drop',d)});
- let a=oursBox()||[-10,-10,MW+10,MW+10];s.setAttribute('viewBox',`${a[0]} ${a[1]} ${a[2]-a[0]} ${a[3]-a[1]}`);
  s.addEventListener('click',e=>{const g=e.target.closest('.slot');if(!g)return;const i=+g.dataset.slot,n=$$('#bmap .slot').length,names=rosterArr();$$('#bmap .slot').forEach(x=>x.classList.toggle('sel',x===g));
   $('#bchip').innerHTML=`<b>${T(['Slot ','자리 '])}${i+1}</b>${names[i]?' · '+esc(names[i]):''} <span class="st" style="background:${ROLEC[roleOf(i,n)][0]};color:#fff">${T(ROLEC[roleOf(i,n)][1])}</span>`})}
 V.temples=()=>`<section class="band"><div class="wrap">
@@ -1325,6 +1335,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  if(e.target.id==='bn'){BN_=Math.max(1,Math.min(100,+e.target.value||70));save('d1j-bn',BN_);rerenderBase();return}
  if(e.target.id==='bclr'){BCLR=e.target.checked;save('d1j-bclr',BCLR);rerenderBase();return}
+ if(e.target.id==='bdir'){BDIR=e.target.value;save('d1j-bdir',BDIR);rerenderBase();return}
  if(e.target.id==='roster'){save('d1j-roster',e.target.value);rerenderBase();return}
  if(e.target.id==='dropt'){const id=e.target.dataset.oid,v=e.target.value;setOwn(()=>{OWN[id]=v?v.slice(0,16):''});return}
  if(e.target.id==='sdate'){START=e.target.value;save('d1j-start',START);const d=autoDay();if(d!=null)setDay(d);$('#startbox').innerHTML=startBox();return}
