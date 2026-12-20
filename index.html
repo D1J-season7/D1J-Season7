@@ -269,29 +269,12 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:8px 0 4p
 .gmap{}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;margin:10px 0 0}
 .mleg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
-.bctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px}
-.bctl label{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500}
-.bctl input[type=number]{width:84px;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.bctl input[type=checkbox]{width:20px;height:20px;accent-color:#7b3fe4}
 .gmap .slot circle{stroke:#fff;stroke-width:2.5}
 .gmap .slot text,#bmap text{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:15px;text-anchor:middle;fill:#fff;pointer-events:none}
-#bmap text.big{font-size:17px;fill:#ffd166}
-@media(max-width:900px){.gmap.bwrap{overflow-x:auto}.gmap.bwrap svg{min-width:880px;max-height:none}}
-#bmap text.gl{font-size:9px;font-weight:700;fill:#3a2a10;text-anchor:start;paint-order:stroke;stroke:#f6ead0;stroke-width:3px}
-#bmap .slot text{font-size:13px}
 .gmap .slot.sel rect{stroke:#1d1810;stroke-width:4}
 .gmap .slot text{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:11px;fill:#fff;text-anchor:middle;pointer-events:none}
 .gmap .slot.sel circle{stroke:#1d1810;stroke-width:4}
 .gmap .mclr{fill:rgba(255,255,255,.28);stroke:#ffd166;stroke-width:2.5;stroke-dasharray:7 6}
-.rolek{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0}
-.rolek i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
-.bstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
-#roster{width:100%;min-height:140px;font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.slist{columns:3 200px;column-gap:20px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}
-.slist li{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
-.slist li b{display:inline-block;min-width:3em}
-.bsw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-.blg i{border-radius:3px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .legend button{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
 .legend button i{width:12px;height:12px;border-radius:3px;background:var(--c);border:1px solid rgba(0,0,0,.3)}
@@ -497,7 +480,6 @@ const META=[
  ['c8474c14','tactics',['Combat plans: Attack','전투 계획: 공격']],['73e1c593','tactics',['Combat plans: Defense','전투 계획: 방어']],['ab484a38','tactics',['Combat plans: Support','전투 계획: 지원']],
  ['ac1c0881','heroes',['Hero Awakening guide','영웅 각성 가이드']],['67b5de13','heroes',['Season rewards · trophy 1','시즌 보상 · 트로피 1']],['2039605e','heroes',['Season rewards · trophy 2','시즌 보상 · 트로피 2']],['72c1d892','heroes',['Season rewards · trophy 3','시즌 보상 · 트로피 3']],['b6125603','heroes',['Season rewards · trophy 4','시즌 보상 · 트로피 4']],['96ac427d','heroes',['Faction member rewards','진영 멤버 보상']],
  ['905bdb50','intel',['8-server power analysis report','8개 서버전 전력 분석 리포트']],
- ['basezone','base',['No-build zones (red grid) when relocating','이전 불가 구역(빨간 격자)']],
  ['5ea63449','more',['Build an Oasis (greening)','오아시스 만들기 (녹화)']],['bef3d5ec','more',['Season 3 vs 7: differences','시즌 3 vs 7: 차이점']],['cb32b5cb','more',['Season 3 vs 7: fighting & factions','시즌 3 vs 7: 전투·진영']],['5f28dd9e','more',['War Merit guide: all confirmed sources','전쟁 공훈 획득 가이드']],['95a41104','more',['War Merit Shop: what to buy (Korean)','전쟁 공훈 상점: 무엇을 살까']],['ef356b5c','more',['Warriors Monument','전사 기념비']],['303bb899','more',['DJ Cat Base','DJ 캣 기지']]
 ];
 const CAP=Object.fromEntries(META.map(m=>[m[0],m[2]]));CAP.landplan=['D1J land-grab plan','D1J 땅따먹기 계획'];
@@ -509,7 +491,7 @@ function gal(g,title,sq){
  return `<div class="galhead"><h2>${T(title||['Original guide images','원본 가이드 이미지'])}</h2><div class="gnav"><button data-gs="-1" aria-label="Scroll left">‹</button><button data-gs="1" aria-label="Scroll right">›</button></div></div><div class="thumbs">${ids.map(id=>th(id,g,sq?'sq':'')).join('')}</div>`;
 }
 
-const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['worm',['Sandworm Crisis','모래벌레 위기'],'794db32e_t'],['heroes',['Heroes & Rewards','영웅·보상'],'ac1c0881_t'],['base',['Base Layout','기지 배치'],'basezone_t'],['intel',['Server Analysis','서버 분석'],'905bdb50_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
+const TABS=[['home',['Overview','개요'],'4946cd17_t'],['schedule',['8-Week Schedule','8주 일정'],'cd81f2e5_t'],['start',['Day 1 & Start','시작 가이드'],'73ddf957_t'],['map',['Map','지도'],'70070ffe_t'],['temples',['Temples & Skills','신전·연맹 스킬'],'cefb8923_t'],['lab',['Combat Lab','전투 연구소'],'4c33f143_t'],['tactics',['Combat Plans','전투 운용'],'c8474c14_t'],['worm',['Sandworm Crisis','모래벌레 위기'],'794db32e_t'],['heroes',['Heroes & Rewards','영웅·보상'],'ac1c0881_t'],['intel',['Server Analysis','서버 분석'],'905bdb50_t'],['more',['Greening & More','녹화·기타'],'5ea63449_t'],['gallery',['Image Library','자료실'],'f6d4fc7b_t']];
 const TABN=Object.fromEntries(TABS.map(t=>[t[0],t[1]]));
 
 /* ---------- season events ---------- */
@@ -756,7 +738,7 @@ function statusTiles(){
 
 /* ---------- views ---------- */
 const V={};
-const TILE={base:['basezone',['72 members by power rank','72명 전투력 순위 배치도']],worm:['794db32e',['Shockwave, small/large worms, rewards','충격파·소형/대형 벌레·보상']],schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],intel:['905bdb50',['8-server tiers, whales, counters, #794 strategy','8개 서버 티어·고래·상성·#794 전략']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
+const TILE={worm:['794db32e',['Shockwave, small/large worms, rewards','충격파·소형/대형 벌레·보상']],schedule:['4946cd17',['Week-by-week events, days 1–56','주차별 이벤트, 1~56일']],start:['73ddf957',['Day 1 checklist and upgrade order','1일차 체크리스트·업그레이드 순서']],map:['70070ffe',['12×12 realm, outputs, hold limits','12×12 지도·생산량·보유 상한']],temples:['cefb8923',['7 temples, alliance skills, unlock days','신전 7종·연맹 스킬·개방일']],lab:['4c33f143',['All 30 plans by your lab level','연구소 레벨별 계획 30종']],tactics:['c8474c14',['Attack, defense and support roles','공격·방어·지원 역할 운용']],heroes:['ac1c0881',['Hero Awakening skills, season rewards','영웅 각성 스킬·시즌 보상']],intel:['905bdb50',['8-server tiers, whales, counters, #794 strategy','8개 서버 티어·고래·상성·#794 전략']],more:['5ea63449',['Greening, Goldust, cosmetics, notes','녹화·금가루·꾸미기·참고']],gallery:['f6d4fc7b',['All 29 original guide images','원본 가이드 이미지 29장']]};
 V.home=()=>`
 <section class="band hero"><div class="bgimg" style="background-image:url(${IMGF('4946cd17')})"></div><div class="wrap">
  <div class="hgrid">
@@ -975,52 +957,6 @@ V.map=()=>{
  </div></section>`;
 };
 
-/* ---------- base layout ---------- */
-/* 72-member layout by power rank, drawn on the alliance draft grid (74 × 70 tiles, top-left = 0,0) */
-const BW=74,BH=70,BT=12;
-const BRED=[[62,4,74,18],[34,13,50,27],[9,18,25,32],[26,42,42,56]];
-const BHQR=[30,31,39,40],BMSR=[42,32,45,35],BVL=[31,39],BHL=[32,39],BEN={x:12,y:15,d:19.8};
-const BPTS=[[39,32,0.0],[39,27,1.0],[34,27,1.0],[25,28,2.0],[30,26,2.0],[25,33,2.0],[41,37,2.0],[25,38,2.0],[44,27,5.1],[25,23,5.4],[44,42,5.4],[23,43,5.0],[30,21,7.0],[20,33,7.0],[46,37,7.0],[20,38,7.0],[47,32,8.0],[42,47,7.6],[18,43,9.5],[49,27,10.0],[25,18,10.2],[49,42,10.2],[21,48,10.0],[47,47,10.6],[30,16,12.0],[15,33,12.0],[51,37,12.0],[15,38,12.0],[52,32,13.0],[44,52,13.0],[50,22,12.5],[13,43,14.3],[21,53,14.3],[16,48,13.6],[54,27,15.0],[25,13,15.1],[54,42,15.1],[52,47,14.8],[49,52,15.6],[51,17,16.3],[30,11,17.0],[10,33,17.0],[56,37,17.0],[10,38,17.0],[55,22,17.1],[20,13,16.6],[16,53,17.0],[57,32,18.0],[30,58,18.0],[35,58,18.0],[40,58,18.0],[25,58,18.1],[44,57,17.7],[11,48,17.9],[8,43,19.2],[57,47,19.3],[20,58,19.3],[15,13,19.2],[54,52,19.2],[35,8,20.0],[40,8,20.0],[59,27,20.0],[25,8,20.1],[59,42,20.1],[49,57,19.7],[56,17,20.2],[51,12,20.0],[45,8,20.9],[20,8,21.2],[11,53,20.6],[60,22,21.8],[15,58,21.6]];
-const BTOP=['#FFD400','#FF8A00','#FF3D9A','#B04DFF','#2F6BFF','#00B7FF','#00C2A0','#4CC417','#A8D400','#C08552'];
-const BTIER=[[11,30,'#8E7CC3'],[31,50,'#6FA8DC'],[51,72,'#B7B7B7']];
-const bcol=r=>r<=10?BTOP[r-1]:BTIER.find(t=>r<=t[1])[2];
-const btxt=r=>(r<=10&&r!==4&&r!==5)||r>50?'#1d1810':'#fff';
-function bzone(p){const cx=p[0]+1.5,cy=p[1]+1.5,a=cx<BVL[0]?['W','서']:cx<BVL[1]?['','']:['E','동'],n=cy<BHL[0]?['N','북']:cy<BHL[1]?['','']:['S','남'];return (n[0]+a[0])?T([n[0]+a[0],n[1]+a[1]]):T(['Center','중앙'])}
-function rosterArr(){return String(load('d1j-roster','')).split(/\n/).map(s=>s.trim()).filter(Boolean)}
-const BR=r=>`x="${r[0]*BT}" y="${r[1]*BT}" width="${(r[2]-r[0])*BT}" height="${(r[3]-r[1])*BT}"`;
-function bgrid(){let p='';for(let x=0;x<=BW;x++)p+=`M${x*BT} 0V${BH*BT}`;for(let y=0;y<=BH;y++)p+=`M0 ${y*BT}H${BW*BT}`;
- let m='';for(let x=0;x<=BW;x+=5)m+=`M${x*BT} 0V${BH*BT}`;for(let y=0;y<=BH;y+=5)m+=`M0 ${y*BT}H${BW*BT}`;
- let l='';for(let x=5;x<BW;x+=5)l+=`<text class="gl" x="${x*BT+2}" y="9">${x}</text>`;for(let y=5;y<BH;y+=5)l+=`<text class="gl" x="2" y="${y*BT+9}">${y}</text>`;
- return `<rect x="0" y="0" width="${BW*BT}" height="${BH*BT}" fill="#f7eeda"/><path d="${p}" stroke="rgba(120,95,45,.28)" stroke-width=".7" fill="none"/><path d="${m}" stroke="rgba(120,95,45,.55)" stroke-width="1.1" fill="none"/>${l}`}
-V.base=()=>{
- const names=rosterArr();
- const red=BRED.map(z=>`<rect ${BR(z)} fill="#e5483e" stroke="#b9342b" stroke-width="1.5"/>`).join('');
- const nav=BVL.map(x=>`M${x*BT} 0V${BH*BT}`).join('')+BHL.map(y=>`M0 ${y*BT}H${BW*BT}`).join('')+`M${BW*BT} 0V${BH*BT}`;
- const hq=`<rect ${BR(BHQR)} fill="#2b3a55" stroke="#1d1810" stroke-width="2"/><text class="big" x="${(BHQR[0]+4.5)*BT}" y="${(BHQR[1]+4.5)*BT-4}">${T(['Alliance','연맹'])}</text><text class="big" x="${(BHQR[0]+4.5)*BT}" y="${(BHQR[1]+4.5)*BT+14}">${T(['Center','센터'])}</text><rect ${BR(BMSR)} fill="#5a3e1b" stroke="#1d1810" stroke-width="2"/><text x="${(BMSR[0]+1.5)*BT}" y="${(BMSR[1]+1.5)*BT+4}" style="font-size:10px">${T(['M','마셜'])}</text>`;
- const en=`<rect ${BR([BEN.x,BEN.y,BEN.x+3,BEN.y+3])} fill="#fff" stroke="#d10000" stroke-width="3"/><text x="${(BEN.x+1.5)*BT}" y="${(BEN.y+1.5)*BT+5}" style="fill:#d10000">${T(['E','적'])}</text>`;
- const sq=BPTS.map((p,i)=>{const r=i+1;return `<g class="slot" data-slot="${i}"><title>${r}${T(['',' 위'])}${names[i]?' · '+esc(names[i]):''}</title><rect ${BR([p[0],p[1],p[0]+3,p[1]+3])} fill="${bcol(r)}" stroke="#1d1810" stroke-width="1.5"/><text x="${(p[0]+1.5)*BT}" y="${(p[1]+1.5)*BT+5}" style="fill:${btxt(r)};font-size:${r<10?15:13}px">${r}</text></g>`}).join('');
- const leg=BTOP.map((c,i)=>`<span><i style="background:${c}"></i>${i+1}${T(['','위'])}</span>`).join('')+BTIER.map(t=>`<span><i style="background:${t[2]}"></i>${t[0]}~${t[1]}${T(['','위'])}</span>`).join('')+
-  `<span><i style="background:#2b3a55"></i>${T(['Alliance Center 9×9','연맹센터 9×9'])}</span><span><i style="background:#5a3e1b"></i>${T(['Marshal 3×3','마셜 3×3'])}</span><span><i style="background:#e5483e"></i>${T(['No entry','진입 불가'])}</span><span><i style="background:#13267a;height:4px;width:22px;border:0;box-shadow:none;border-radius:0;vertical-align:3px"></i>${T(['Zone line (missile knock-back)','구역 경계 (미사일 이동선)'])}</span><span><i style="background:#fff;border:2px solid #d10000"></i>${T(['Closest spot an enemy can land','적이 붙을 수 있는 가장 가까운 칸'])}</span>`;
- return `<section class="band"><div class="wrap">
- <div class="pagehead"><div><h1>${T(['Base layout · 72 by power','기지 배치 · 72명 전투력 순위'])}</h1><p class="lede">${T(['Defensive layout around the Alliance Center, drawn on our alliance draft grid. Bases 3×3 with 2 empty tiles between, Alliance Center 9×9, Marshal 3×3. The number on each base is the member’s power rank.','연맹 초안 격자 위에 그린 연맹센터 방어 배치도입니다. 기지 3×3칸, 기지 사이 2칸, 연맹센터 9×9칸, 마셜 3×3칸. 기지 안 숫자 = 전투력 순위.'])}</p></div></div>
- <div class="panel"><div class="bctl"><a class="tag" href="D1J_72명_최적배치.xlsx" download style="min-height:38px;font-size:14px;display:inline-flex;align-items:center">${T(['Download Excel (plan + roster + blank grid)','엑셀 다운로드 (배치도·명단·직접 배치 격자)'])}</a></div>
-  <div class="gmap bwrap"><svg id="bmap" viewBox="0 0 ${BW*BT+2} ${BH*BT+2}" role="img" aria-label="${T(['Base layout','기지 배치도'])}">${bgrid()}${red}<path d="${nav}" stroke="#13267a" stroke-width="3" fill="none"/>${hq}${en}${sq}</svg></div>
-  <div class="mchip" id="bchip">${T(['Tap a base to see who goes there. Thin line = 1 tile, thick line = 5 tiles. On a phone, swipe the map sideways.','기지를 누르면 자리 정보가 나옵니다. 가는 선 = 1칸, 굵은 선 = 5칸. 휴대폰에서는 지도를 옆으로 밀어서 보세요.'])}</div>
-  <div class="rolek blg">${leg}</div>
-  <div class="bstat"><div class="fig1"><b>72${T(['',' 명'])}</b><span>${T(['Bases placed (3×3)','배치한 기지 (3×3)'])}</span></div><div class="fig1"><b>2${T([' tiles',' 칸'])}</b><span>${T(['Gap between bases (no room for an enemy 3×3)','기지 사이 간격 (적 3×3 진입 불가)'])}</span></div><div class="fig1"><b>${BEN.d}${T([' tiles',' 칸'])}</b><span>${T(['Closest an enemy can land to the Center (draft: about 15)','적이 센터에 붙을 수 있는 최소 거리 (초안: 약 15칸)'])}</span></div></div></div>
- <div class="panel warn" style="margin-top:18px"><h2 style="color:var(--red)">${T(['Rules','배치 원칙'])}</h2>${UL(['<b>2 empty tiles between bases.</b> A 3×3 enemy base cannot fit into a 2-tile gap, so enemies cannot relocate in between us.|<b>Fill from the Center outward.</b> Every free 3×3 spot nearest the Center is blocked first, so the closest an enemy can land is about 20 tiles away.|<b>Strongest next to the Center.</b> A successful enemy missile knocks a base across the navy line into another zone and leaves a hole. A hole next to the Center is the most dangerous, so ranks 1–10 sit around it and are the hardest to knock away.|<b>Refill holes at once.</b> If a base is knocked away, the next base outward moves into the empty spot before an enemy can land there.|<b>Red tiles are no-entry</b> for everyone, so they also act as walls on our flanks.|At equal distance, higher ranks take the spots away from the navy lines.','<b>기지 사이 2칸 간격.</b> 2칸 틈에는 적 3×3 기지가 들어올 수 없어서 우리 사이로 이전해 들어오지 못합니다.|<b>센터부터 바깥으로 채우기.</b> 센터에서 가장 가까운 빈 3×3 자리부터 계속 막아서, 적이 내려앉을 수 있는 가장 가까운 자리를 약 20칸 밖으로 밀어냈습니다.|<b>강한 기지가 센터 옆.</b> 적 미사일 스킬이 성공하면 우리 기지가 남색선 너머 다른 구역으로 날아가 그 자리가 구멍이 됩니다. 센터 바로 옆 구멍이 가장 위험하므로 1~10위를 센터 둘레에 둡니다 (가장 안 밀리는 기지).|<b>구멍은 즉시 메우기.</b> 기지가 날아가면 바로 바깥쪽 기지가 빈자리로 이동해서 적이 들어오기 전에 막습니다.|<b>빨간 칸은 진입 불가</b>라 우리 옆구리를 막아 주는 벽 역할도 합니다.|같은 거리라면 남색선에서 먼 자리를 높은 순위에 배정했습니다.'])}</div>
- <div class="grid2" style="margin-top:18px">
-  <div class="panel"><h3>${T(['Assign members (optional)','연맹원 배정 (선택)'])}</h3><p class="note" style="margin:4px 0 8px">${T(['Paste names one per line in power order (rank 1 first). Saved on this device only.','전투력 순서대로 한 줄에 한 명씩 붙여넣으세요 (1위부터). 이 기기에만 저장됩니다.'])}</p><textarea id="roster" placeholder="${T(['e.g. player names, one per line','예) 닉네임을 한 줄에 하나씩'])}">${esc(names.join('\n'))}</textarea></div>
-  <div class="panel"><h3>${T(['Slot list','자리 목록'])}</h3><ol class="slist">${BPTS.map((p,i)=>`<li><b><i class="bsw" style="background:${bcol(i+1)}"></i>${i+1}</b> ${names[i]?esc(names[i]):''} <span class="note">(${p[0]},${p[1]}) · ${bzone(p)}</span></li>`).join('')}</ol><p class="note" style="margin-top:8px">${T(['(x, y) = top-left tile of the base, counted from the top-left of the grid.','(x, y) = 기지 왼쪽 위 칸, 격자 왼쪽 위부터 센 칸 번호.'])}</p></div>
- </div>
- ${gal('base',['Original screenshot','원본 사진'])}
-</div></section>`;
-};
-let RBT=0;function rerenderBase(){clearTimeout(RBT);RBT=setTimeout(()=>{if(route()==='base'){const y=scrollY;render();scrollTo(0,y)}},0)}
-function initBase(){const s=$('#bmap');if(!s)return;
- s.addEventListener('click',e=>{
-  const g=e.target.closest('.slot');if(!g)return;const i=+g.dataset.slot,p=BPTS[i],names=rosterArr();$$('#bmap .slot').forEach(x=>x.classList.toggle('sel',x===g));
-  $('#bchip').innerHTML=`<b>${i+1}${T(['','위'])}</b>${names[i]?' · '+esc(names[i]):''} <span class="st" style="background:${bcol(i+1)};color:${btxt(i+1)}">${i<10?T(['Top 10','상위 10']):BTIER.find(t=>i+1<=t[1]).slice(0,2).join('~')+T(['','위'])}</span> <span class="note">x ${p[0]}~${p[0]+2}, y ${p[1]}~${p[1]+2} · ${bzone(p)} · ${p[2]?T(['Center','센터까지'])+' '+p[2]+T([' tiles','칸']):T(['right next to the Center','센터 바로 옆'])}</span>`})}
 V.temples=()=>`<section class="band"><div class="wrap">
  <div class="pagehead"><div><h1>${T(['Temples and alliance skills','신전과 연맹 스킬'])}</h1><p class="lede">${T(['30 temples of 7 types grant active alliance skills. Temples open in four tiers during Temple Conquest; an alliance holds at most 3.','7종 30개의 신전이 연맹 액티브 스킬을 줍니다. 신전 정복전 동안 4단계로 개방되며, 연맹당 최대 3개 보유.'])}</p></div></div>
  <div class="grid2" style="margin-bottom:18px">
@@ -1192,7 +1128,7 @@ V.heroes=()=>`<section class="band"><div class="wrap">
   <div class="scroll"><table style="min-width:420px"><tr><th></th>${icoRow('fa',6)}</tr>${FW.map((r,i)=>`<tr><td><b>${T(['Reward ','보상 '])}${i+1}</b></td>${r.map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('')}</table></div></div>
  ${gal('heroes')}
 </div></section>`;
-const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],worm:['Sandworm Crisis','모래벌레 위기'],heroes:['Heroes & rewards','영웅·보상'],base:['Base layout','기지 배치'],intel:['Server analysis','서버 분석'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
+const GN={schedule:['8-week schedule','8주 일정'],start:['Day 1 & season start','시작 가이드'],map:['Map','지도'],temples:['Temples & alliance skills','신전·연맹 스킬'],lab:['Combat Lab','전투 연구소'],tactics:['Combat plans','전투 운용'],worm:['Sandworm Crisis','모래벌레 위기'],heroes:['Heroes & rewards','영웅·보상'],intel:['Server analysis','서버 분석'],more:['Greening, S3 vs S7, cosmetics','녹화·시즌 비교·꾸미기']};
 V.gallery=()=>`<section class="band"><div class="wrap">
  <div class="pagehead"><div><h1>${T(['Image library','자료실'])}</h1></div><span class="tag">${META.length} ${T(['images','장'])}</span></div>
  ${Object.keys(GN).map(g=>`<h2 style="margin:26px 0 12px">${T(GN[g])}</h2><div class="galgrid">${grp(g).map(id=>th(id,g)).join('')}</div>`).join('')}
@@ -1223,7 +1159,6 @@ function buildIdx(){
  CARDS.forEach(c=>add('lab',[c[2][0],c[2][1]+' ('+c[2][0]+')'],c[3]));LS.forEach(s=>add('lab',s[0],s[1]));
  Object.values(PLANS).flat().forEach(p=>add('tactics',p[0],p[3]));
  MSRC.forEach(m=>add('more',['War Merit source','전쟁 공훈 획득처'],m));add('more',['War Merit tips','전쟁 공훈 팁'],MTIP);
- add('base',['72-member base layout by power rank','72명 전투력 순위 기지 배치'],['2-tile gaps, strongest next to the Alliance Center, zone lines, missile knock-back, refill holes, Excel download','2칸 간격, 강한 기지가 연맹센터 옆, 구역선, 미사일, 구멍 메우기, 엑셀 다운로드']);
  WSTEP.forEach(s=>add('worm',s[1],s[2]));add('worm',['Small Sandworm golden rule','소형 모래벌레 황금 규칙'],['Never teleport when a Small Sandworm grabs your base','소형 모래벌레가 기지를 휘감으면 절대 순간이동 금지']);add('worm',['Sandworm rewards','모래벌레 보상'],['400 merit per day, 7,200 merit from objectives','하루 공훈 400, 누적 목표 공훈 7,200']);add('start',['Profession skill builds','직업 스킬 빌드'],['Engineer, War Leader (SAKIS2011)','엔지니어, 전쟁 지도자 (SAKIS2011)']);
  OASIS.forEach(s=>add('more',s[0],s[1]));COSM.forEach(s=>add('more',s[0],s[1]));add('more',['Goldust Conquest','금가루 정복전'],GOLD1);add('more',['War Merit Shop priority','전쟁 공훈 상점 우선순위'],[SHOP.map(s=>s.slice(2).map(x=>x[0][0]).join(', ')).join(' · '),SHOP.map(s=>s.slice(2).map(x=>x[0][1]).join(', ')).join(' · ')]);add('more',['Notes','정보 차이 참고'],NOTES);
  HSK.forEach(h=>add('heroes',h[1],h[3]));add('heroes',['Hero Awakening','영웅 각성'],HWHAT);add('heroes',['Awakening tips','각성 팁'],HTIP);add('heroes',['Season rewards','시즌 보상'],['Alliance ranking rewards, faction member rewards','연맹 순위 보상, 진영 멤버 보상']);
@@ -1262,7 +1197,6 @@ function render(){
  $('#foot').innerHTML=`<div class="cta" style="margin:0 0 14px"><button data-act="share">${T(['Share this site','홈페이지 링크 공유'])}</button><button data-act="menu">${T(['Search','검색'])}</button></div>`+T(["<p><b>D1J alliance</b> · Last War Season 7 prep hub. Unofficial fan guide, not affiliated with the game's publisher.</p><p>Compiled from community guides and images by @Squidneyy, Opramax and the #335Strong map guide. Values can change; always check in-game descriptions.</p>",'<p><b>D1J 연맹</b> · 라스트 워 시즌 7 대비 허브. 비공식 팬 가이드이며 게임사와 무관합니다.</p><p>@Squidneyy, Opramax, #335Strong 지도 가이드 등 커뮤니티 자료와 이미지를 정리했습니다. 수치는 바뀔 수 있으니 항상 인게임 설명을 확인하세요.</p>']+'<p class="madeby">made by 큰구름</p>');
  if(cur==='lab')labCards();
  if(cur==='map'){bindMap();setView();refreshOwn()}
- if(cur==='base')initBase();
  IDX=null;if(!$('#menu').hidden)search($('#q').value);
  const a=document.querySelector('nav.tabs a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -1323,7 +1257,6 @@ document.addEventListener('input',e=>{
  if(e.target.id==='q')search(e.target.value);
 });
 document.addEventListener('change',e=>{
- if(e.target.id==='roster'){save('d1j-roster',e.target.value);rerenderBase();return}
  if(e.target.id==='dropt'){const id=e.target.dataset.oid,v=e.target.value;setOwn(()=>{OWN[id]=v?v.slice(0,16):''});return}
  if(e.target.id==='sdate'){START=e.target.value;save('d1j-start',START);const d=autoDay();if(d!=null)setDay(d);$('#startbox').innerHTML=startBox();return}
  const i=e.target.dataset&&e.target.dataset.ck;if(i==null)return;
